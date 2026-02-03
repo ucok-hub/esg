@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WIKA ESG Locale Admin</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .scrollbar::-webkit-scrollbar { width: 10px; height: 10px; }
+    .scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .scrollbar::-webkit-scrollbar-track { background: #f8fafc; }
+    .text-cell { min-height: 100px; max-height: 200px; resize: vertical; }
+  </style>
+</head>
+<body class="h-full bg-slate-50 text-slate-900">
+  <div class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center gap-3 justify-between">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-slate-500">WIKA ESG</p>
+          <h1 class="text-2xl font-semibold text-slate-900">Locale Admin</h1>
+          <p class="text-sm text-slate-500">Excel-like grid for assets/locales/id.json and assets/locales/en.json.</p>
+        </div>
+        <div class="flex items-center gap-2 text-sm">
+          <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700">Total keys: <span id="total-keys">0</span></span>
+          <span class="px-3 py-1 rounded-full bg-red-100 text-red-700">Missing EN: <span id="missing-count">0</span></span>
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-700">Dirty: <span id="dirty-count">0</span></span>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-3 items-center">
+        <div class="relative flex-1 min-w-[220px]">
+          <input id="search-input" type="search" placeholder="Search key or text" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 pl-10 text-sm focus:border-slate-400 focus:outline-none shadow-sm" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg>
+        </div>
+        <select id="namespace-filter" class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-slate-400 focus:outline-none shadow-sm">
+          <option value="all">All namespaces</option>
+        </select>
+        <div class="flex items-center gap-2 text-sm">
+          <label class="flex items-center gap-1"><input id="toggle-id" type="checkbox" checked class="accent-slate-900" /> <span>ID</span></label>
+          <label class="flex items-center gap-1"><input id="toggle-en" type="checkbox" checked class="accent-slate-900" /> <span>EN</span></label>
+        </div>
+        <button id="save-files" class="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-3 py-2 text-sm font-medium text-white shadow hover:bg-emerald-500">Save (download)</button>
+        <button id="copy-id" class="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white shadow hover:bg-slate-800">Copy ID JSON</button>
+        <button id="copy-en" class="inline-flex items-center gap-2 rounded-lg bg-slate-100 px-3 py-2 text-sm font-medium text-slate-900 border border-slate-200 hover:bg-slate-200">Copy EN JSON</button>
+        <button id="clear-cache" class="inline-flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-sm font-medium text-slate-700 border border-slate-200 hover:bg-slate-100">Clear Draft</button>
+        <span id="autosave-indicator" class="text-xs text-slate-500">Autosave: idle</span>
+      </div>
+      <div class="flex flex-wrap gap-2 items-center text-sm" id="pagination-controls">
+        <button id="prev-page" class="px-3 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100">Prev</button>
+        <span id="page-info" class="text-slate-700">Page 1 / 1 (by top-level keys)</span>
+        <button id="next-page" class="px-3 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100">Next</button>
+      </div>
+      <div id="namespace-tabs" class="flex flex-wrap gap-2 text-sm"></div>
+    </div>
+  </div>
+
+  <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
+    <div class="mb-4 text-sm text-slate-600">Red = missing EN, Yellow = dirty, HTML badge = contains tags. Use tabs to jump namespaces, collapse groups to focus.</div>
+    <div class="overflow-auto rounded-xl border border-slate-200 shadow-sm bg-white">
+      <table class="min-w-full text-sm">
+        <thead class="bg-slate-50 sticky" style="top: 180px; z-index: 10;">
+          <tr class="border-b border-slate-200">
+            <th class="w-1/4 px-3 py-2 text-left font-semibold text-slate-700">Key / Group</th>
+            <th class="w-1/3 px-3 py-2 text-left font-semibold text-slate-700 lang-col lang-id">ID</th>
+            <th class="w-1/3 px-3 py-2 text-left font-semibold text-slate-700 lang-col lang-en">EN</th>
+          </tr>
+        </thead>
+        <tbody id="grid-body" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+  </main>
+  <template id="item-row">
+    <tr class="bg-white">
+      <td class="px-3 py-2 align-top">
+        <div class="flex items-center gap-2">
+          <span class="indent-dot text-slate-300">•</span>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-slate-900 font-medium text-sm key-label"></span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 html-badge hidden">HTML</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dirty-badge hidden">Dirty</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-red-100 text-red-700 missing-badge hidden">Missing EN</span>
+          </div>
+        </div>
+      </td>
+      <td class="px-3 py-2 align-top lang-col lang-id">
+        <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1"><span>ID</span><span class="id-count"></span></div>
+        <textarea class="id-textarea text-cell w-full rounded border border-slate-200 bg-white px-3 py-2 text-sm leading-relaxed focus:border-slate-400 focus:outline-none"></textarea>
+      </td>
+      <td class="px-3 py-2 align-top lang-col lang-en">
+        <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1"><span>EN</span><span class="en-count"></span></div>
+        <textarea class="en-textarea text-cell w-full rounded border border-slate-200 bg-white px-3 py-2 text-sm leading-relaxed focus:border-slate-400 focus:outline-none"></textarea>
+      </td>
+    </tr>
+  </template>
+
+  <script>
+    const state = {
+      rows: [],
+      filterText: '',
+      filterNamespace: 'all',
+      dirty: new Set(),
+      draftKey: 'wika-locale-admin-draft',
+      autosaveTimer: null,
+      showId: true,
+      showEn: true,
+      page: 1,
+      pageSizeNamespaces: 5,
+    };
+
+    const gridBody = document.getElementById('grid-body');
+    const searchInput = document.getElementById('search-input');
+    const nsSelect = document.getElementById('namespace-filter');
+    const totalKeysEl = document.getElementById('total-keys');
+    const missingEl = document.getElementById('missing-count');
+    const dirtyEl = document.getElementById('dirty-count');
+    const copyIdBtn = document.getElementById('copy-id');
+    const copyEnBtn = document.getElementById('copy-en');
+    const clearCacheBtn = document.getElementById('clear-cache');
+    const autosaveIndicator = document.getElementById('autosave-indicator');
+    const saveBtn = document.getElementById('save-files');
+    const toggleId = document.getElementById('toggle-id');
+    const toggleEn = document.getElementById('toggle-en');
+    const namespaceTabs = document.getElementById('namespace-tabs');
+    const prevPageBtn = document.getElementById('prev-page');
+    const nextPageBtn = document.getElementById('next-page');
+    const pageInfo = document.getElementById('page-info');
+
+    const hasHTML = (text) => /<[^>]+>/.test(text || '');
+
+    const flatten = (obj, prefix = '', bucket = []) => {
+      Object.keys(obj || {}).forEach((key) => {
+        const value = obj[key];
+        const path = prefix ? `${prefix}.${key}` : key;
+        if (value && typeof value === 'object' && !Array.isArray(value)) {
+          flatten(value, path, bucket);
+        } else {
+          bucket.push({ key: path, value: value ?? '' });
+        }
+      });
+      return bucket;
+    };
+
+    const unflatten = (entries) => {
+      const root = {};
+      entries.forEach(({ key, value }) => {
+        const parts = key.split('.');
+        let cur = root;
+        parts.forEach((part, idx) => {
+          if (idx === parts.length - 1) {
+            cur[part] = value;
+          } else {
+            if (!cur[part] || typeof cur[part] !== 'object') cur[part] = {};
+            cur = cur[part];
+          }
+        });
+      });
+      return root;
+    };
+
+    const autoResize = (el) => {
+      const lineHeight = parseFloat(getComputedStyle(el).lineHeight) || 20;
+      const minH = 100;
+      const maxH = 200;
+      el.style.height = 'auto';
+      const target = Math.min(maxH, Math.max(minH, el.scrollHeight));
+      el.style.height = `${target}px`;
+    };
+
+    const loadDraft = () => {
+      const raw = localStorage.getItem(state.draftKey);
+      if (!raw) return null;
+      try {
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    };
+
+    const saveDraft = () => {
+      clearTimeout(state.autosaveTimer);
+      autosaveIndicator.textContent = 'Autosave: saving...';
+      state.autosaveTimer = setTimeout(() => {
+        const entriesId = state.rows.map((row) => ({ key: row.key, value: row.id }));
+        const entriesEn = state.rows.map((row) => ({ key: row.key, value: row.en }));
+        const payload = {
+          id: entriesId,
+          en: entriesEn,
+          dirty: Array.from(state.dirty),
+          savedAt: new Date().toISOString(),
+        };
+        localStorage.setItem(state.draftKey, JSON.stringify(payload));
+        autosaveIndicator.textContent = 'Autosave: saved';
+      }, 400);
+    };
+
+    const clearDraft = () => {
+      localStorage.removeItem(state.draftKey);
+      autosaveIndicator.textContent = 'Autosave: cleared';
+    };
+
+    const buildRows = (idFlat, enFlat) => {
+      const order = [...idFlat.map((r) => r.key)];
+      enFlat.forEach((r) => { if (!order.includes(r.key)) order.push(r.key); });
+      const mapId = Object.fromEntries(idFlat.map((r) => [r.key, r.value]));
+      const mapEn = Object.fromEntries(enFlat.map((r) => [r.key, r.value]));
+      const draft = loadDraft();
+      const draftId = draft?.id ? Object.fromEntries(draft.id.map((r) => [r.key, r.value])) : {};
+      const draftEn = draft?.en ? Object.fromEntries(draft.en.map((r) => [r.key, r.value])) : {};
+      const draftDirty = draft?.dirty ? new Set(draft.dirty) : new Set();
+
+      state.rows = order.map((key) => {
+        const parts = key.split('.');
+        const level1 = parts[0];
+        const idVal = draftId[key] ?? mapId[key] ?? '';
+        const enVal = draftEn[key] ?? mapEn[key] ?? '';
+        const missing = !enVal || enVal.trim() === '';
+        if (draftDirty.has(key)) state.dirty.add(key);
+        return { key, level1, id: idVal, en: enVal, missing, hasHTML: hasHTML(idVal) || hasHTML(enVal) };
+      });
+    };
+
+    const renderNamespaceOptions = () => {
+      const namespaces = Array.from(new Set(state.rows.map((r) => r.level1)));
+      nsSelect.innerHTML = '<option value="all">All namespaces</option>' + namespaces.map((ns) => `<option value="${ns}">${ns}</option>`).join('');
+    };
+
+    const renderNamespaceTabs = () => {
+      const namespaces = Array.from(new Set(state.rows.map((r) => r.level1)));
+      namespaceTabs.innerHTML = namespaces.map((ns) => {
+        const active = state.filterNamespace === ns ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200';
+        return `<button data-ns="${ns}" class="ns-tab px-3 py-1 rounded-full text-sm ${active}">${ns}</button>`;
+      }).join('') + (namespaces.length ? '<button data-ns="all" class="ns-tab px-3 py-1 rounded-full text-sm bg-white text-slate-700 border border-slate-200">Reset</button>' : '');
+    };
+
+    const currentNamespaces = (namespaces) => {
+      if (state.filterNamespace !== 'all') return [state.filterNamespace];
+      const start = (state.page - 1) * state.pageSizeNamespaces;
+      return namespaces.slice(start, start + state.pageSizeNamespaces);
+    };
+
+    const renderPagination = (namespaces) => {
+      const totalPages = state.filterNamespace === 'all' ? Math.max(1, Math.ceil(namespaces.length / state.pageSizeNamespaces)) : 1;
+      if (state.page > totalPages) state.page = totalPages;
+      pageInfo.textContent = `Page ${state.page} / ${totalPages} (by top-level keys)`;
+      prevPageBtn.disabled = state.page <= 1 || totalPages === 1;
+      nextPageBtn.disabled = state.page >= totalPages || totalPages === 1;
+    };
+
+    const renderStats = () => {
+      totalKeysEl.textContent = state.rows.length;
+      missingEl.textContent = state.rows.filter((r) => !r.en || r.en.trim() === '').length;
+      dirtyEl.textContent = state.dirty.size;
+    };
+
+    const rowMatchesFilter = (row, termLower) => {
+      const matchText = row.key.toLowerCase().includes(termLower) || row.id.toLowerCase().includes(termLower) || row.en.toLowerCase().includes(termLower);
+      const matchNs = state.filterNamespace === 'all' || row.level1 === state.filterNamespace;
+      return matchText && matchNs;
+    };
+
+    const applyColumnToggles = () => {
+      document.querySelectorAll('.lang-col.lang-id').forEach((el) => {
+        el.style.display = state.showId ? '' : 'none';
+      });
+      document.querySelectorAll('.lang-col.lang-en').forEach((el) => {
+        el.style.display = state.showEn ? '' : 'none';
+      });
+    };
+
+    const renderRows = () => {
+      gridBody.innerHTML = '';
+      const term = state.filterText.toLowerCase();
+      const namespaces = Array.from(new Set(state.rows.map((r) => r.level1)));
+      const allowedNamespaces = currentNamespaces(namespaces);
+      const filteredItems = state.rows.filter((row) => rowMatchesFilter(row, term) && allowedNamespaces.includes(row.level1));
+      renderPagination(namespaces);
+      if (!filteredItems.length) {
+        gridBody.innerHTML = '<tr><td class="px-3 py-3 text-sm text-slate-500" colspan="3">No keys match your filters.</td></tr>';
+        applyColumnToggles();
+        return;
+      }
+
+      const itemTpl = document.getElementById('item-row');
+      filteredItems.forEach((row) => {
+        const item = itemTpl.content.cloneNode(true);
+        const tr = item.querySelector('tr');
+        const keyLabel = item.querySelector('.key-label');
+        const htmlBadge = item.querySelector('.html-badge');
+        const dirtyBadge = item.querySelector('.dirty-badge');
+        const missingBadge = item.querySelector('.missing-badge');
+        const idCount = item.querySelector('.id-count');
+        const enCount = item.querySelector('.en-count');
+        const idTextarea = item.querySelector('.id-textarea');
+        const enTextarea = item.querySelector('.en-textarea');
+
+        keyLabel.textContent = row.key;
+        if (row.hasHTML) htmlBadge.classList.remove('hidden');
+        if (state.dirty.has(row.key)) dirtyBadge.classList.remove('hidden');
+        if (!row.en || row.en.trim() === '') missingBadge.classList.remove('hidden');
+
+        idTextarea.value = row.id;
+        enTextarea.value = row.en;
+        autoResize(idTextarea);
+        autoResize(enTextarea);
+
+        const setRowBg = () => {
+          tr.className = 'bg-white';
+          if (!row.en || row.en.trim() === '') tr.className = 'bg-red-50';
+          if (state.dirty.has(row.key)) tr.className = 'bg-amber-50';
+          if (!row.en || row.en.trim() === '') tr.classList.add('border-l-4', 'border-red-200');
+          if (state.dirty.has(row.key)) tr.classList.add('border-l-4', 'border-amber-300');
+        };
+        setRowBg();
+
+        const updateCounts = () => {
+          idCount.textContent = `${(idTextarea.value || '').length} chars`;
+          enCount.textContent = `${(enTextarea.value || '').length} chars`;
+        };
+        updateCounts();
+
+        const handleInput = (lang, value) => {
+          row[lang] = value;
+          row.missing = !row.en || row.en.trim() === '';
+          row.hasHTML = hasHTML(row.id) || hasHTML(row.en);
+          state.dirty.add(row.key);
+          saveDraft();
+          renderStats();
+          setRowBg();
+          dirtyBadge.classList.remove('hidden');
+          if (row.hasHTML) htmlBadge.classList.remove('hidden'); else htmlBadge.classList.add('hidden');
+          if (row.missing) missingBadge.classList.remove('hidden'); else missingBadge.classList.add('hidden');
+          updateCounts();
+        };
+
+        idTextarea.addEventListener('input', (e) => { handleInput('id', e.target.value); autoResize(idTextarea); });
+        enTextarea.addEventListener('input', (e) => { handleInput('en', e.target.value); autoResize(enTextarea); });
+
+        gridBody.appendChild(item);
+      });
+
+      applyColumnToggles();
+    };
+
+    const copyJSON = (lang) => {
+      const entries = state.rows.map((row) => ({ key: row.key, value: lang === 'id' ? row.id : row.en }));
+      const nested = unflatten(entries);
+      const text = JSON.stringify(nested, null, 2);
+      navigator.clipboard.writeText(text).then(() => {
+        autosaveIndicator.textContent = `${lang.toUpperCase()} copied to clipboard`;
+      });
+    };
+
+    const downloadJSON = (lang) => {
+      const entries = state.rows.map((row) => ({ key: row.key, value: lang === 'id' ? row.id : row.en }));
+      const nested = unflatten(entries);
+      const blob = new Blob([JSON.stringify(nested, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${lang}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    };
+
+    const initEvents = () => {
+      searchInput.addEventListener('input', (e) => { state.filterText = e.target.value; renderRows(); });
+      nsSelect.addEventListener('change', (e) => { state.filterNamespace = e.target.value; renderRows(); });
+      copyIdBtn.addEventListener('click', () => copyJSON('id'));
+      copyEnBtn.addEventListener('click', () => copyJSON('en'));
+      clearCacheBtn.addEventListener('click', () => { state.dirty.clear(); clearDraft(); renderStats(); renderRows(); });
+      saveBtn.addEventListener('click', () => { downloadJSON('id'); downloadJSON('en'); autosaveIndicator.textContent = 'Saved (downloaded id.json & en.json)'; });
+      toggleId.addEventListener('change', (e) => { state.showId = e.target.checked; applyColumnToggles(); });
+      toggleEn.addEventListener('change', (e) => { state.showEn = e.target.checked; applyColumnToggles(); });
+      namespaceTabs.addEventListener('click', (e) => {
+        if (!e.target.classList.contains('ns-tab')) return;
+        const ns = e.target.dataset.ns;
+        state.filterNamespace = ns;
+        state.page = 1;
+        renderNamespaceTabs();
+        renderRows();
+      });
+      prevPageBtn.addEventListener('click', () => {
+        if (state.page > 1) { state.page -= 1; renderRows(); }
+      });
+      nextPageBtn.addEventListener('click', () => {
+        state.page += 1;
+        renderRows();
+      });
+    };
+
+    const init = async () => {
+      try {
+        const [idResp, enResp] = await Promise.all([
+          fetch('assets/locales/id.json'),
+          fetch('assets/locales/en.json'),
+        ]);
+        const [idData, enData] = await Promise.all([idResp.json(), enResp.json()]);
+        const idFlat = flatten(idData);
+        const enFlat = flatten(enData);
+        buildRows(idFlat, enFlat);
+        renderNamespaceOptions();
+        renderNamespaceTabs();
+        renderStats();
+        renderRows();
+        autosaveIndicator.textContent = 'Autosave: ready';
+      } catch (err) {
+        gridBody.innerHTML = `<tr><td class="px-3 py-3 text-sm text-red-600" colspan="3">Failed to load locale files: ${err.message}</td></tr>`;
+      }
+    };
+
+    initEvents();
+    init();
+  </script>
+</body>
+</html>
