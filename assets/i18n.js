@@ -16,6 +16,11 @@
 let translationResources = {
   id: null,
   en: null,
+  ja: null,
+  de: null,
+  ko: null,
+  ru: null,
+  zh: null,
 };
 
 // Regex pattern to detect HTML tags in translations
@@ -191,7 +196,7 @@ async function initI18n() {
  * @param {string} lang - Language code ('id' or 'en')
  */
 async function changeLanguage(lang) {
-  if (!["id", "en"].includes(lang)) {
+  if (!["id", "en", "ja", "de", "ko", "ru", "zh"].includes(lang)) {
     console.error("Unsupported language:", lang);
     return;
   }
