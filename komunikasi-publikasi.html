@@ -1,0 +1,3791 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WIKA Hero Section Replica</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <!-- Swiper CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link rel="stylesheet" href="assets/style.css" />
+    <!-- i18next for internationalization -->
+    <script src="https://unpkg.com/i18next/dist/umd/i18next.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+            colors: {
+              wikaBlue: "#00A9E0",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body
+    class="font-sans antialiased overflow-x-hidden"
+    data-i18n-title-page="communication.pageTitle"
+  >
+    <!-- Header -->
+    <header
+      class="bg-white fixed w-full top-0 z-50 shadow-sm transition-all duration-300"
+    >
+      <div
+        class="max-w-[1536px] mx-auto px-4 sm:px-6 xl:px-[140px] h-20 flex items-center justify-between"
+      >
+        <a href="index.html" class="flex items-center gap-4">
+          <img
+            src="images/Wika.png"
+            alt="WIKA Logo"
+            class="h-10 w-auto object-contain"
+          />
+          <div class="h-8 w-px bg-gray-300 mx-1"></div>
+          <img
+            src="images/esg-logo.png"
+            alt="ESG"
+            class="h-10 w-auto object-contain"
+          />
+        </a>
+
+        <nav
+          class="hidden lg:flex items-center gap-8 text-[15px] font-medium text-gray-600"
+        >
+          <a
+            href="lingkungan.html"
+            class="hover:text-wikaBlue transition-colors"
+            data-i18n="nav.environment"
+            >Lingkungan</a
+          >
+          <a
+            href="sosial.html"
+            class="hover:text-wikaBlue transition-colors"
+            data-i18n="nav.social"
+            >Sosial</a
+          >
+          <a
+            href="tata-kelola.html"
+            class="hover:text-wikaBlue transition-colors"
+            data-i18n="nav.governance"
+            >Tata Kelola Perusahaan yang Baik</a
+          >
+          <a
+            href="komunikasi-publikasi.html"
+            class="gap-2 bg-blue-50 text-blue-500 px-4 py-2 rounded-lg font-medium text-sm transition-colors"
+            data-i18n="nav.communication"
+            >Komunikasi & Publikasi</a
+          >
+          <a
+            href="inovasi-keberlanjutan.html"
+            class="hover:text-wikaBlue transition-colors"
+            data-i18n="nav.innovation"
+            >Inovasi Berkelanjutan</a
+          >
+        </nav>
+
+        <div class="flex items-center gap-4">
+          <!-- Language Selector -->
+          <!-- Language Selector -->
+          <div class="relative group">
+            <button
+              id="lang-menu-button"
+              class="flex items-center gap-2 border border-gray-200 rounded-full px-4 py-1.5 hover:bg-gray-50 transition-colors"
+            >
+              <span id="current-flag" class="flex items-center">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-6 rounded-sm shadow-sm"
+                  viewBox="0 0 640 480"
+                >
+                  <g fill-rule="evenodd" stroke-width="1pt">
+                    <path fill="#e11d2d" d="M0 0h640v240H0z" />
+                    <path fill="#fff" d="M0 240h640v240H0z" />
+                  </g>
+                </svg>
+              </span>
+              <span
+                id="current-lang"
+                class="text-sm font-semibold text-gray-700"
+                >ID</span
+              >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="2"
+                stroke="currentColor"
+                class="w-4 h-4 text-gray-400"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M19.5 8.25l-7.5 7.5-7.5-7.5"
+                />
+              </svg>
+            </button>
+
+            <div
+              class="absolute right-0 mt-2 w-40 bg-white border border-gray-100 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 p-1"
+            >
+              <!-- English Option -->
+              <a
+                href="javascript:void(0)"
+                onclick="setLanguage('en')"
+                id="opt-en"
+                class="flex items-center gap-3 px-4 py-2 text-sm hover:bg-gray-50 text-gray-700 rounded-lg transition-colors"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 60 30"
+                  class="h-3 w-5 rounded-sm shadow-sm shrink-0"
+                >
+                  <clipPath id="s">
+                    <path d="M0,0v30h60v-30z" />
+                  </clipPath>
+                  <clipPath id="t">
+                    <path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z" />
+                  </clipPath>
+                  <g clip-path="url(#s)">
+                    <path d="M0,0v30h60v-30z" fill="#012169" />
+                    <path
+                      d="M0,0l60,30m0-30l-60,30"
+                      stroke="#fff"
+                      stroke-width="6"
+                    />
+                    <path
+                      d="M0,0l60,30m0-30l-60,30"
+                      clip-path="url(#t)"
+                      stroke="#C8102E"
+                      stroke-width="4"
+                    />
+                    <path
+                      d="M30,0v30m-30-15h60"
+                      stroke="#fff"
+                      stroke-width="10"
+                    />
+                    <path
+                      d="M30,0v30m-30-15h60"
+                      stroke="#C8102E"
+                      stroke-width="6"
+                    />
+                  </g>
+                </svg>
+                English
+              </a>
+
+              <!-- Indonesia Option (Hidden by default) -->
+              <a
+                href="javascript:void(0)"
+                onclick="setLanguage('id')"
+                id="opt-id"
+                class="hidden flex items-center gap-3 px-4 py-2 text-sm hover:bg-gray-50 text-gray-700 rounded-lg transition-colors"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-3 w-5 rounded-sm shadow-sm shrink-0"
+                  viewBox="0 0 640 480"
+                >
+                  <g fill-rule="evenodd" stroke-width="1pt">
+                    <path fill="#e11d2d" d="M0 0h640v240H0z" />
+                    <path fill="#fff" d="M0 240h640v240H0z" />
+                  </g>
+                </svg>
+                Indonesia
+              </a>
+            </div>
+          </div>
+
+          <!-- Hamburger Button (Mobile) -->
+          <button
+            id="mobile-menu-btn"
+            class="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-200"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div
+        id="mobile-menu"
+        class="hidden lg:hidden absolute top-20 left-0 w-full bg-white shadow-lg border-t border-gray-100 z-40"
+      >
+        <nav class="flex flex-col p-6 space-y-4 font-medium text-gray-600">
+          <a
+            href="lingkungan.html"
+            class="hover:text-wika-blue transition-colors block py-2 border-b border-gray-50"
+            data-i18n="nav.environment"
+            >Lingkungan</a
+          >
+          <a
+            href="sosial.html"
+            class="hover:text-wika-blue transition-colors block py-2 border-b border-gray-50"
+            data-i18n="nav.social"
+            >Sosial</a
+          >
+          <a
+            href="tata-kelola.html"
+            class="hover:text-wika-blue transition-colors block py-2 border-b border-gray-50"
+            data-i18n="nav.governance"
+            >Tata Kelola Perusahaan yang Baik</a
+          >
+          <a
+            href="komunikasi-publikasi.html"
+            class="bg-blue-50 text-blue-500 px-4 py-2 rounded-lg font-bold transition-colors block border-b border-gray-50"
+            data-i18n="nav.communication"
+            >Komunikasi & Publikasi</a
+          >
+          <a
+            href="inovasi-keberlanjutan.html"
+            class="hover:text-wika-blue transition-colors block py-2"
+            data-i18n="nav.innovation"
+            >Inovasi Berkelanjutan</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section
+      class="relative h-[550px] bg-cover bg-center"
+      style="
+        background-image: url(&quot;./images/komunikasi-publikasi/Komunikasi\ &\ Publikasi\ Berkelanjutan.jpg&quot;);
+      "
+    >
+      <div class="absolute inset-0 bg-black/60"></div>
+      <div
+        class="relative z-10 h-full max-w-[1440px] mx-auto px-6 flex flex-col items-center justify-center text-center text-white"
+      >
+        <h1
+          class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight leading-tight"
+          data-i18n="communication.heroTitle"
+        >
+          Komunikasi & Publikasi Berkelanjutan
+        </h1>
+
+        <p
+          class="max-w-4xl text-base md:text-lg text-gray-100 font-light leading-relaxed"
+        >
+          WIKA mengelola Komunikasi dan Publikasi mengenai keberlanjutan secara
+          akurat dan transparan demi akuntabilitas Perusahaan.
+        </p>
+      </div>
+    </section>
+
+    <!-- Laporan Keberlanjutan -->
+    <section class="bg-white text-slate-800 py-20 px-4">
+      <div class="max-w-[1300px] mx-auto">
+        <div class="text-center mb-16">
+          <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-3">
+            Laporan Keberlanjutan
+          </h1>
+          <p class="text-slate-500 font-normal text-sm md:text-base">
+            Pelaporan transparan tentang perjalanan dan pencapaian keberlanjutan
+            kami
+          </p>
+        </div>
+
+        <div
+          class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 md:gap-8 mb-20 justify-items-center"
+        >
+          <div class="flex flex-col items-center group w-full max-w-[220px]">
+            <div
+              class="w-full aspect-[3/4] mb-5 relative rounded-xl shadow-book overflow-hidden group-hover:-translate-y-2 transition duration-300"
+            >
+              <img
+                src="images/laporan-berkelanjutan/Container.png"
+                class="w-full h-full object-cover"
+                alt="Laporan 2024"
+              />
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">2024</h3>
+            <a
+              href="images/laporan-berkelanjutan/files/BOOK SR WIKA 2024.pdf"
+              download
+              class="text-wikaBlue text-sm font-medium flex items-center gap-1.5 hover:underline mb-2"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                ></path>
+              </svg>
+              Unduh
+            </a>
+            <span class="text-[10px] text-slate-400">Frekuensi unduh: 0</span>
+          </div>
+
+          <div class="flex flex-col items-center group w-full max-w-[220px]">
+            <div
+              class="w-full aspect-[3/4] mb-5 relative rounded-xl shadow-book overflow-hidden group-hover:-translate-y-2 transition duration-300"
+            >
+              <img
+                src="images/laporan-berkelanjutan/Container-1.png"
+                class="w-full h-full object-cover"
+                alt="Laporan 2023"
+              />
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">2023</h3>
+            <a
+              href="images/laporan-berkelanjutan/files/BOOK SR WIKA 2023.pdf"
+              download
+              class="text-wikaBlue text-sm font-medium flex items-center gap-1.5 hover:underline mb-2"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                ></path>
+              </svg>
+              Unduh
+            </a>
+            <span class="text-[10px] text-slate-400">Frekuensi unduh: 0</span>
+          </div>
+
+          <div class="flex flex-col items-center group w-full max-w-[220px]">
+            <div
+              class="w-full aspect-[3/4] mb-5 relative rounded-xl shadow-book overflow-hidden group-hover:-translate-y-2 transition duration-300"
+            >
+              <img
+                src="images/laporan-berkelanjutan/Container-2.png"
+                class="w-full h-full object-cover"
+                alt="Laporan 2022"
+              />
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">2022</h3>
+            <a
+              href="images/laporan-berkelanjutan/files/BOOK SR WIKA 2022.pdf"
+              download
+              class="text-wikaBlue text-sm font-medium flex items-center gap-1.5 hover:underline mb-2"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                ></path>
+              </svg>
+              Unduh
+            </a>
+            <span class="text-[10px] text-slate-400">Frekuensi unduh: 0</span>
+          </div>
+
+          <div class="flex flex-col items-center group w-full max-w-[220px]">
+            <div
+              class="w-full aspect-[3/4] mb-5 relative rounded-xl shadow-book overflow-hidden group-hover:-translate-y-2 transition duration-300"
+            >
+              <img
+                src="images/laporan-berkelanjutan/Container-3.png"
+                class="w-full h-full object-cover"
+                alt="Laporan 2021"
+              />
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">2021</h3>
+            <a
+              href="images/laporan-berkelanjutan/files/BOOK SR WIKA 2021.pdf"
+              download
+              class="text-wikaBlue text-sm font-medium flex items-center gap-1.5 hover:underline mb-2"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                ></path>
+              </svg>
+              Unduh
+            </a>
+            <span class="text-[10px] text-slate-400">Frekuensi unduh: 0</span>
+          </div>
+
+          <div class="flex flex-col items-center group w-full max-w-[220px]">
+            <div
+              class="w-full aspect-[3/4] mb-5 relative rounded-xl shadow-book overflow-hidden group-hover:-translate-y-2 transition duration-300"
+            >
+              <img
+                src="images/laporan-berkelanjutan/Container-4.png"
+                class="w-full h-full object-cover"
+                alt="Laporan 2020"
+              />
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">2020</h3>
+            <a
+              href="images/laporan-berkelanjutan/files/BOOK SR WIKA 2020.pdf"
+              download
+              class="text-wikaBlue text-sm font-medium flex items-center gap-1.5 hover:underline mb-2"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                ></path>
+              </svg>
+              Unduh
+            </a>
+            <span class="text-[10px] text-slate-400">Frekuensi unduh: 0</span>
+          </div>
+        </div>
+
+        <div
+          class="bg-gray-50 border border-slate-100 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row justify-between items-center gap-6 shadow-sm"
+        >
+          <div class="flex items-center gap-5">
+            <div
+              class="w-12 h-12 bg-sky-100 rounded-xl flex items-center justify-center text-wikaBlue flex-shrink-0"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                ></path>
+              </svg>
+            </div>
+            <div class="text-center md:text-left">
+              <h3 class="text-lg font-bold text-slate-900">Arsip Laporan</h3>
+              <p class="text-slate-500 text-sm">
+                Akses laporan keberlanjutan tahun-tahun sebelumnya.
+              </p>
+            </div>
+          </div>
+
+          <button
+            class="px-6 py-2.5 rounded-lg border border-wikaBlue text-wikaBlue font-semibold text-sm hover:bg-sky-50 transition duration-300 w-full md:w-auto text-center"
+          >
+            Lihat Arsip
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- end Laporan Keberlanjutan -->
+
+    <!-- Laporan Lainnya -->
+    <section
+      class="bg-gray-50 text-slate-800 py-20 px-4 border-t border-slate-200"
+    >
+      <div class="max-w-[1100px] mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl font-bold text-slate-900 mb-2">
+            Laporan-Laporan
+          </h2>
+          <p class="text-slate-500 text-sm">
+            Pelaporan transparan tentang perjalanan dan pencapaian keberlanjutan
+            kami
+          </p>
+        </div>
+
+        <!-- Laporan Lingkungan (Swiper) -->
+        <div class="mb-20 relative px-4 md:px-12 group">
+          <h3 class="text-xl font-bold text-center text-slate-800 mb-10">
+            Laporan Lingkungan
+          </h3>
+
+          <!-- Swiper Container -->
+          <div class="swiper reportSwiper pb-10 px-4">
+            <div class="swiper-wrapper">
+              <!-- Slide 1 -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-lingkungan/1.png"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="NZE Roadmap"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Roadmap NZE & GHG Emission
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Roadmap NZE & GHG Emission',
+                        'images/komunikasi-publikasi/laporan/laporan-lingkungan/1.png',
+                        'images/lingkungan/ENG_GHG Inventory & Roadmap NZE.pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+
+              <!-- Slide 2 -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-lingkungan/2.png"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Environmental Violations"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Environmental Violations
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Environmental Violations',
+                        'images/komunikasi-publikasi/laporan/laporan-lingkungan/2.png',
+                        'images/komunikasi-publikasi/laporan/files-sroi/Laporan Survei Kepuasan Masyarakat Penerima Manfaat - Donor Darah Juni 2025 (1).pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+
+              <!-- Slide 3 -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-lingkungan/3.png"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="TCFD Report"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Task Force on Climate-related<br />Financial Disclosures
+                    (TCFD)<br />Report
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Task Force on Climate-related Financial Disclosures (TCFD) Report',
+                        'images/komunikasi-publikasi/laporan/laporan-lingkungan/3.png',
+                        'images/komunikasi-publikasi/laporan/laporan-lingkungan/ENG_Laporan TCFD_WIKA 2025 (Fix).pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+
+              <!-- Slide 4 - Biodiversity Management Report -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-lingkungan/Biodiversity Management Report.png"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Biodiversity Management Report"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Biodiversity Management<br />Report
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Biodiversity Management Report',
+                        'images/komunikasi-publikasi/laporan/laporan-lingkungan/Biodiversity Management Report.png',
+                        '',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+
+              <!-- Slide 5 - Internal Carbon Pricing -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-lingkungan/Internal Carbon Pricing.png"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Internal Carbon Pricing"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Internal Carbon Pricing
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Internal Carbon Pricing',
+                        'images/komunikasi-publikasi/laporan/laporan-lingkungan/Internal Carbon Pricing.png',
+                        'images/komunikasi-publikasi/laporan/laporan-lingkungan/ENG_Internal Carbon Pricing.pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+
+              <!-- Slide 6 - Rainwater Harvesting -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-lingkungan/Rainwater Harvesting.png"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Rainwater Harvesting"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Rainwater Harvesting
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Rainwater Harvesting',
+                        'images/komunikasi-publikasi/laporan/laporan-lingkungan/Rainwater Harvesting.png',
+                        'images/komunikasi-publikasi/laporan/laporan-lingkungan/ENG_Rainwater Harvesting.pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+
+              <!-- Slide 7 - Sustainable Revenues & List Sustainable Products -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-lingkungan/Sustainable Revenue & Products.png"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Sustainable Revenues & List Sustainable Products"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Sustainable Revenues &<br />List Sustainable Products
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Sustainable Revenues & List Sustainable Products',
+                        'images/komunikasi-publikasi/laporan/laporan-lingkungan/Sustainable Revenue & Products.png',
+                        'images/komunikasi-publikasi/laporan/laporan-lingkungan/ENG_Sustainable Revenues.pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+            </div>
+            <!-- Pagination (optional) -->
+            <!-- <div class="swiper-pagination"></div> -->
+          </div>
+
+          <!-- Custom Navigation Buttons -->
+          <button
+            class="swiper-prev-custom hidden md:flex w-12 h-12 rounded-full bg-white shadow-low border border-slate-100 items-center justify-center text-slate-400 hover:text-wikaBlue hover:shadow-md transition absolute left-0 top-1/2 -translate-y-1/2 z-10 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 19l-7-7 7-7"
+              ></path>
+            </svg>
+          </button>
+          <button
+            class="swiper-next-custom hidden md:flex w-12 h-12 rounded-full bg-white shadow-low border border-slate-100 items-center justify-center text-slate-400 hover:text-wikaBlue hover:shadow-md transition absolute right-0 top-1/2 -translate-y-1/2 z-10 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5l7 7-7 7"
+              ></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Laporan Sosial -->
+        <div class="mb-20">
+          <h3 class="text-xl font-bold text-center text-slate-800 mb-10">
+            Laporan Sosial
+          </h3>
+          <div class="flex flex-wrap justify-center gap-8 md:gap-16">
+            <!-- Card 1 -->
+            <div class="flex flex-col items-center w-full max-w-[220px] group">
+              <div
+                class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover:-translate-y-2 transition duration-300 relative border border-slate-50"
+              >
+                <img
+                  src="images/komunikasi-publikasi/laporan/laporan-sosial/HRDD.jpeg"
+                  class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition"
+                  alt="Human Rights"
+                />
+              </div>
+              <h4
+                class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+              >
+                Human Rights Due Diligence<br />(HRDD)
+              </h4>
+              <button
+                onclick="
+                  openDocPreviewModal(
+                    'Human Rights Due Diligence (HRDD)',
+                    'images/komunikasi-publikasi/laporan/laporan-sosial/HRDD.jpeg',
+                    'images/komunikasi-publikasi/laporan/laporan-sosial/Human Rights Risk Assessment WIKA_ENG 2025.pdf',
+                  )
+                "
+                class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+              >
+                <svg
+                  class="w-3.5 h-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                  ></path>
+                </svg>
+                Unduh
+              </button>
+              <span class="text-[10px] text-slate-400 mt-2"
+                >Frekuensi unduh: 1432</span
+              >
+            </div>
+
+            <!-- Card 2 -->
+            <div class="flex flex-col items-center w-full max-w-[220px] group">
+              <div
+                class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover:-translate-y-2 transition duration-300 relative border border-slate-50"
+              >
+                <img
+                  src="images/komunikasi-publikasi/laporan/laporan-sosial/CLA.jpeg"
+                  class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition"
+                  alt="Collective Labor Agreement"
+                />
+              </div>
+              <h4
+                class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+              >
+                Collective Labor Agreement
+              </h4>
+              <button
+                onclick="
+                  openDocPreviewModal(
+                    'Collective Labor Agreement',
+                    'images/komunikasi-publikasi/laporan/laporan-sosial/CLA.jpeg',
+                    'images/komunikasi-publikasi/laporan/laporan-sosial/Perjanjian Kerja Bersama PT. Wijaya Karya (Persero) Tbk 2025-2026.pdf',
+                  )
+                "
+                class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+              >
+                <svg
+                  class="w-3.5 h-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                  ></path>
+                </svg>
+                Unduh
+              </button>
+              <span class="text-[10px] text-slate-400 mt-2"
+                >Frekuensi unduh: 1432</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Laporan SROI (Swiper) -->
+        <div class="mb-20 relative px-4 md:px-12 group">
+          <!-- Swiper Container -->
+          <div class="swiper sroiSwiper pb-10 px-4">
+            <div class="swiper-wrapper">
+              <!-- Slide 1 - Program Kolaborasi TJSL Likupang -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-sroi/Program Kolaborasi TJSL Likupang.png"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Program Kolaborasi TJSL Likupang"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Program Kolaborasi TJSL Likupang
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Program Kolaborasi TJSL Likupang',
+                        'images/komunikasi-publikasi/laporan/laporan-sroi/Program Kolaborasi TJSL Likupang.png',
+                        'images/komunikasi-publikasi/laporan/laporan-sroi/files/Laporan Final SROI Program Kolaborasi TJSL Likupang (1).pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+
+              <!-- Slide 2 - Program Renovasi Ruang Publik -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-sroi/Program Renovasi Ruang Publik (Landscape) dan Masjid Ar Rayyan Kementerian BUMN .png"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Program Renovasi Ruang Publik"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Program Renovasi Ruang Publik (Landscape) dan Masjid Ar
+                    Rayyan Kementerian BUMN
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Program Renovasi Ruang Publik dan Masjid Ar Rayyan Kementerian BUMN',
+                        'images/komunikasi-publikasi/laporan/laporan-sroi/Program Renovasi Ruang Publik (Landscape) dan Masjid Ar Rayyan Kementerian BUMN .png',
+                        'images/komunikasi-publikasi/laporan/laporan-sroi/files/Laporan SROI - Kolaborasi Program Renovasi Ruang Publik (Landscape) dan Masjid Ar Rayyan Kementerian BUMN rev (2) (1).pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+
+              <!-- Slide 3 - Program Pembangunan Sumur -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-sroi/Program Pembangunan Sumur.png"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Program Pembangunan Sumur"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Program Pembangunan Sumur
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Program Pembangunan Sumur',
+                        'images/komunikasi-publikasi/laporan/laporan-sroi/Program Pembangunan Sumur.png',
+                        'images/komunikasi-publikasi/laporan/laporan-sroi/files/Laporan SROI- Program Pembangunan Sumur Bor (1) (1).pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+
+              <!-- Slide 4 - Program Swasembada Pangan -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-sroi/Program Swasembada Pangan di Desa Grogol, Kabupaten Gunungkidul.png"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Program Swasembada Pangan"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Program Swasembada Pangan di Desa Grogol, Kabupaten
+                    Gunungkidul
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Program Swasembada Pangan di Desa Grogol, Kabupaten Gunungkidul',
+                        'images/komunikasi-publikasi/laporan/laporan-sroi/Program Swasembada Pangan di Desa Grogol, Kabupaten Gunungkidul.png',
+                        'images/komunikasi-publikasi/laporan/laporan-sroi/files/Laporan SROI WIKA - Program Swasembada Pangan di Desa Grogol, Kabupaten Gunungkidul.pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+
+              <!-- Slide 5 - Laporan Final SROI Program Kolaborasi TJSL Likupang -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-sroi/Laporan Final SROI Program Kolaborasi TJSL Likupang.png"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Laporan Final SROI Likupang"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Laporan Final SROI Program Kolaborasi TJSL Likupang
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Laporan Final SROI Program Kolaborasi TJSL Likupang',
+                        'images/komunikasi-publikasi/laporan/laporan-sroi/Laporan Final SROI Program Kolaborasi TJSL Likupang.png',
+                        'images/komunikasi-publikasi/laporan/laporan-sroi/files/Laporan Final SROI Program Kolaborasi TJSL Likupang (1).pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+
+              <!-- Slide 6 - Program Bantuan Sarana Pendidikan -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-sroi/Program Bantuan Sarana Pendidikan Kecamatan Sepaku.png"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Program Bantuan Sarana Pendidikan"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Program Bantuan Sarana Pendidikan Kecamatan Sepaku
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Program Bantuan Sarana Pendidikan Kecamatan Sepaku',
+                        'images/komunikasi-publikasi/laporan/laporan-sroi/Program Bantuan Sarana Pendidikan Kecamatan Sepaku.png',
+                        'images/komunikasi-publikasi/laporan/laporan-sroi/files/Laporan SROI WIKA - Program Bantuan Sarana Pendidikan Kecamatan Sepaku.pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+
+              <!-- Slide 7 - Laporan Survei Kepuasan Masyarakat - Mudik Bersama WIKA 2025 -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-sroi/Laporan Survei Kepuasan Masyarakat - Mudik Bersama WIKA 2025.png"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Laporan Survei Kepuasan Masyarakat"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Laporan Survei Kepuasan Masyarakat - Mudik Bersama WIKA 2025
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Laporan Survei Kepuasan Masyarakat - Mudik Bersama WIKA 2025',
+                        'images/komunikasi-publikasi/laporan/laporan-sroi/Laporan Survei Kepuasan Masyarakat - Mudik Bersama WIKA 2025.png',
+                        'images/komunikasi-publikasi/laporan/laporan-sroi/files/Laporan Survei Kepuasan Masyarakat - Mudik Bersama WIKA 2025 (1).pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+
+              <!-- Slide 8 - Laporan Survei Kepuasan Masyarakat - Sembako Ramadhan 2025 -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-sroi/Laporan Survei Kepuasan Masyarakat - Sembako Ramadhan 2025.png"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Laporan Survei Kepuasan Masyarakat"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Laporan Survei Kepuasan Masyarakat - Sembako Ramadhan 2025
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Laporan Survei Kepuasan Masyarakat - Sembako Ramadhan 2025',
+                        'images/komunikasi-publikasi/laporan/laporan-sroi/Laporan Survei Kepuasan Masyarakat - Sembako Ramadhan 2025.png',
+                        'images/komunikasi-publikasi/laporan/laporan-sroi/files/Laporan Survei Kepuasan Masyarakat - Sembako Ramadhan 2025 (2) (1).pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+
+              <!-- Slide 9 - Laporan Survei Kepuasan Masyarakat Penerima Manfaat - Donor Darah Juni 2025 -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-sroi/Laporan Survei Kepuasan Masyarakat Penerima Manfaat - Donor Darah Juni 2025.png"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Laporan Survei Kepuasan Masyarakat"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Laporan Survei Kepuasan Masyarakat Penerima Manfaat - Donor
+                    Darah Juni 2025
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Laporan Survei Kepuasan Masyarakat Penerima Manfaat - Donor Darah Juni 2025',
+                        'images/komunikasi-publikasi/laporan/laporan-sroi/Laporan Survei Kepuasan Masyarakat Penerima Manfaat - Donor Darah Juni 2025.png',
+                        'images/komunikasi-publikasi/laporan/laporan-sroi/files/Laporan Survei Kepuasan Masyarakat Penerima Manfaat - Donor Darah Juni 2025 (1).pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom Navigation Buttons -->
+          <button
+            class="swiper-prev-sroi hidden md:flex w-12 h-12 rounded-full bg-white shadow-low border border-slate-100 items-center justify-center text-slate-400 hover:text-wikaBlue hover:shadow-md transition absolute left-0 top-1/2 -translate-y-1/2 z-10 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 19l-7-7 7-7"
+              ></path>
+            </svg>
+          </button>
+          <button
+            class="swiper-next-sroi hidden md:flex w-12 h-12 rounded-full bg-white shadow-low border border-slate-100 items-center justify-center text-slate-400 hover:text-wikaBlue hover:shadow-md transition absolute right-0 top-1/2 -translate-y-1/2 z-10 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5l7 7-7 7"
+              ></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Laporan Tata Kelola -->
+        <div class="mb-20 relative px-4 md:px-12 group">
+          <h3 class="text-xl font-bold text-center text-slate-800 mb-10">
+            Laporan Tata Kelola
+          </h3>
+          <div class="swiper tataKelolaSwiper pb-10 px-4">
+            <div class="swiper-wrapper">
+              <!-- Slide 1 - Detail Implementasi Manajemen Risiko -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-tata-kelola/1.png"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Manajemen Risiko"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Detail Implementasi<br />Manajemen Risiko
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Detail Implementasi Manajemen Risiko',
+                        'images/komunikasi-publikasi/laporan/laporan-tata-kelola/1.png',
+                        'images/komunikasi-publikasi/laporan/laporan-tata-kelola/Implementasi Manajemen Risiko - ESG 2025 (Fix).pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+
+              <!-- Slide 2 - Emerging Risk -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-tata-kelola/emerging-risk.jpeg"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Emerging Risk"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Emerging Risk
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Emerging Risk',
+                        'images/komunikasi-publikasi/laporan/laporan-tata-kelola/emerging-risk.jpeg',
+                        'images/komunikasi-publikasi/laporan/laporan-tata-kelola/Identifikasi Emerging Risk.pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+
+              <!-- Slide 3 - Code of Conduct -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-lingkungan/cover Code-of-Conduct-Tahun-2025_page-0001.jpg"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Code of Conduct"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Code of Conduct
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Code of Conduct',
+                        'images/komunikasi-publikasi/laporan/laporan-lingkungan/cover Code-of-Conduct-Tahun-2025_page-0001.jpg',
+                        'images/komunikasi-publikasi/laporan/laporan-lingkungan/Code-of-Conduct-Tahun-2025.pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+
+              <!-- Slide 4 - Whistle Blowing System -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-lingkungan/Whistle Blowing System.jpg"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Whistle Blowing System"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Whistle Blowing System
+                  </h4>
+                  <a
+                    href="https://www.wika.co.id/id/gcg/whistle-blowing-system-dan-pengendalian-gratifikasi"
+                    target="_blank"
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                      ></path>
+                    </svg>
+                    Selengkapnya
+                  </a>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi kunjungan: 1432</span
+                  >
+                </div>
+              </div>
+
+              <!-- Slide 5 - Transparansi Pelaporan Etika dan Kepatuhan -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-tata-kelola/transparansi.png"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Transparansi Pelaporan Etika dan Kepatuhan"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Transparansi Pelaporan<br />Etika dan Kepatuhan
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Transparansi Pelaporan Etika dan Kepatuhan',
+                        'images/komunikasi-publikasi/laporan/laporan-tata-kelola/transparansi.png',
+                        'images/komunikasi-publikasi/laporan/laporan-tata-kelola/Transparansi Pelaporan Etika dan Kepatuhan.pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+
+              <!-- Slide 6 - Keterlibatan Asosiasi dan Keselarasan Iklim -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-tata-kelola/keterlibatan-asosiasi.png"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Keterlibatan Asosiasi dan Keselarasan Iklim"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Keterlibatan Asosiasi dan<br />Keselarasan Iklim
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Keterlibatan Asosiasi dan Keselarasan Iklim',
+                        'images/komunikasi-publikasi/laporan/laporan-tata-kelola/keterlibatan-asosiasi.png',
+                        'images/komunikasi-publikasi/laporan/laporan-tata-kelola/Keterlibatan Asosiasi dan Keselarasan Iklim.pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+
+              <!-- Slide 7 - Panduan Penerapan Tata Kelola Perusahaan -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-tata-kelola/cover CoCG-Edisi-2025_page-0001.jpg"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Panduan Penerapan Tata Kelola Perusahaan"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Panduan Penerapan<br />Tata Kelola Perusahaan
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Panduan Penerapan Tata Kelola Perusahaan',
+                        'images/komunikasi-publikasi/laporan/laporan-tata-kelola/cover CoCG-Edisi-2025_page-0001.jpg',
+                        'images/komunikasi-publikasi/laporan/laporan-tata-kelola/CoCG-Edisi-2025.pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+
+              <!-- Slide 8 - Independensi Dewan Komisaris -->
+              <div class="swiper-slide flex justify-center h-auto">
+                <div
+                  class="flex flex-col items-center w-full max-w-[220px] group/card"
+                >
+                  <div
+                    class="w-full aspect-[3/4] mb-5 bg-white rounded-xl shadow-book overflow-hidden group-hover/card:-translate-y-2 transition duration-300 relative border border-slate-50"
+                  >
+                    <img
+                      src="images/komunikasi-publikasi/laporan/laporan-tata-kelola/lembar-pernyataan.png"
+                      class="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition"
+                      alt="Independensi Dewan Komisaris"
+                    />
+                  </div>
+                  <h4
+                    class="text-[15px] font-bold text-slate-900 text-center mb-1 italic leading-tight min-h-[72px] flex items-center justify-center"
+                  >
+                    Independensi<br />Dewan Komisaris
+                  </h4>
+                  <button
+                    onclick="
+                      openDocPreviewModal(
+                        'Independensi Dewan Komisaris',
+                        'images/komunikasi-publikasi/laporan/laporan-tata-kelola/lembar-pernyataan.png',
+                        'images/komunikasi-publikasi/laporan/laporan-tata-kelola/Pernyataan Independensi Komisaris Independen Tanggal 15 Mei 2024_Ttd (1).pdf',
+                      )
+                    "
+                    class="text-wikaBlue text-xs font-medium flex items-center gap-1.5 hover:underline mt-6 bg-sky-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                      ></path>
+                    </svg>
+                    Unduh
+                  </button>
+                  <span class="text-[10px] text-slate-400 mt-2"
+                    >Frekuensi unduh: 1432</span
+                  >
+                </div>
+              </div>
+            </div>
+            <!-- Pagination -->
+            <!-- <div class="swiper-pagination"></div> -->
+          </div>
+
+          <!-- Custom Navigation Buttons -->
+          <button
+            class="swiper-prev-tatakelola hidden md:flex w-12 h-12 rounded-full bg-white shadow-low border border-slate-100 items-center justify-center text-slate-400 hover:text-wikaBlue hover:shadow-md transition absolute left-0 top-1/2 -translate-y-1/2 z-10 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 19l-7-7 7-7"
+              ></path>
+            </svg>
+          </button>
+          <button
+            class="swiper-next-tatakelola hidden md:flex w-12 h-12 rounded-full bg-white shadow-low border border-slate-100 items-center justify-center text-slate-400 hover:text-wikaBlue hover:shadow-md transition absolute right-0 top-1/2 -translate-y-1/2 z-10 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5l7 7-7 7"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Berita & Pembaruan -->
+    <section
+      class="w-full py-20 px-4 md:px-8 relative overflow-hidden bg-[#F0FBFF]"
+    >
+      <!-- Background Gradients -->
+      <div
+        class="absolute top-0 right-0 w-[500px] h-[500px] bg-cyan-100/40 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2 pointer-events-none"
+      ></div>
+      <div
+        class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-100/40 rounded-full blur-3xl -translate-x-1/2 translate-y-1/2 pointer-events-none"
+      ></div>
+
+      <div class="container mx-auto max-w-7xl relative z-10">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-3">
+            Berita & Pembaruan
+          </h2>
+          <p class="text-slate-500 text-sm md:text-base">
+            Publikasi mengenai kegiatan ESG terkini dari WIKA
+          </p>
+        </div>
+
+        <!-- Featured News (Large Card) -->
+        <div
+          class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 mb-12 items-stretch grid grid-cols-1 lg:grid-cols-2"
+        >
+          <div class="relative h-[300px] lg:h-auto overflow-hidden">
+            <img
+              src="images/berita/1.png"
+              alt="Featured News"
+              class="w-full h-full object-cover"
+            />
+            <span
+              class="absolute top-6 left-6 bg-orange-500 text-white text-xs font-semibold px-4 py-1.5 rounded-full shadow-lg z-10"
+            >
+              Featured
+            </span>
+          </div>
+          <div class="p-8 lg:p-12 flex flex-col justify-center">
+            <div class="flex items-center gap-4 text-slate-400 text-xs mb-4">
+              <div class="flex items-center gap-1.5">
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  ></path>
+                </svg>
+                <span>02 Desember 2025</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <span>5 min read</span>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <span
+                class="bg-yellow-400 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wide"
+              >
+                Awards
+              </span>
+            </div>
+
+            <h3
+              class="text-2xl md:text-3xl font-bold text-slate-900 mb-4 leading-tight"
+            >
+              WIKA Raih Penghargaan Bergengsi di ARA 2024 dan ASRRAT 2025, Bukti
+              Nyata Perkuatan Tata Kelola Perseroan
+            </h3>
+
+            <p class="text-slate-500 text-sm md:text-base leading-relaxed mb-6">
+              PT Wijaya Karya (Persero) Tbk (WIKA) kembali memperoleh apresiasi
+              atas kualitas pelaporan perusahaan yang disusun secara informatif,
+              transparan, serta selaras dengan prinsip Good Corporate Governance
+              (GCG) dan keberlanjutan.
+            </p>
+
+            <a
+              href="https://www.wika.co.id/id/media-dan-informasi/siaran-pers/wika-wins-prestigious-awards-at-ara-2024-and-asrrat-2025-clear-evidence-of-strengthened-corporate-governance"
+              class="inline-flex items-center text-sky-500 font-semibold text-sm hover:text-sky-600 transition-colors group"
+            >
+              Selengkapnya
+              <svg
+                class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5l7 7-7 7"
+                ></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- News Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+          <!-- News Item 1 -->
+          <div
+            class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col h-full group"
+          >
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="images/berita/2.png"
+                alt="News 1"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span
+                class="absolute top-4 left-4 bg-purple-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wide z-10"
+              >
+                Tata Kelola
+              </span>
+            </div>
+            <div class="p-5 flex flex-col flex-grow">
+              <div
+                class="flex items-center gap-3 text-slate-400 text-[10px] mb-3"
+              >
+                <div class="flex items-center gap-1">
+                  <svg
+                    class="w-3 h-3"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    ></path>
+                  </svg>
+                  <span>24 September 2025</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <svg
+                    class="w-3 h-3"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                    ></path>
+                  </svg>
+                  <span>5 min read</span>
+                </div>
+              </div>
+              <h4
+                class="text-base font-bold text-slate-900 mb-3 leading-snug group-hover:text-sky-600 transition-colors"
+              >
+                WIKA Percepat Pembangunan Tol IKN 1B
+              </h4>
+              <p
+                class="text-slate-500 text-xs mb-4 line-clamp-3 leading-relaxed"
+              >
+                PT Wijaya Karya (Persero) Tbk (WIKA) berhasil mencatat progres
+                pembangunan proyek strategis nasional dengan implementasi
+                konstruksi berkelanjutan.
+              </p>
+              <div class="mt-auto pt-4 border-t border-slate-100">
+                <a
+                  href="https://www.wika.co.id/id/media-dan-informasi/siaran-pers/wika-accelerates-construction-of-ikn-1b-toll-road"
+                  class="inline-flex items-center text-sky-500 text-xs font-semibold hover:text-sky-600 group-hover:translate-x-1 transition-transform"
+                >
+                  Selengkapnya
+                  <svg
+                    class="w-3 h-3 ml-1"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 5l7 7-7 7"
+                    ></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- News Item 2 -->
+          <div
+            class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col h-full group"
+          >
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="images/berita/3.jpg"
+                alt="News 2"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span
+                class="absolute top-4 left-4 bg-sky-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wide z-10"
+              >
+                Sosial
+              </span>
+            </div>
+            <div class="p-5 flex flex-col flex-grow">
+              <div
+                class="flex items-center gap-3 text-slate-400 text-[10px] mb-3"
+              >
+                <div class="flex items-center gap-1">
+                  <svg
+                    class="w-3 h-3"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    ></path>
+                  </svg>
+                  <span>10 September 2025</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <svg
+                    class="w-3 h-3"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                    ></path>
+                  </svg>
+                  <span>6 min read</span>
+                </div>
+              </div>
+              <h4
+                class="text-base font-bold text-slate-900 mb-3 leading-snug group-hover:text-sky-600 transition-colors"
+              >
+                WIKA Gelar Donor Darah TJSL Periode ke-3 Tahun 2025, Himpun 194
+                Kantong...
+              </h4>
+              <p
+                class="text-slate-500 text-xs mb-4 line-clamp-3 leading-relaxed"
+              >
+                PT WIJAYA KARYA (Persero) Tbk. (WIKA) kembali menyelenggarakan
+                kegitan donor darah sebagai wujud kepedulian sosial.
+              </p>
+              <div class="mt-auto pt-4 border-t border-slate-100">
+                <a
+                  href="https://www.wika.co.id/id/media-dan-informasi/siaran-pers/wika-holds-tjsl-blood-donation-drive-for-the-third-period-of-2025-collecting-194-bags-of-blood"
+                  class="inline-flex items-center text-sky-500 text-xs font-semibold hover:text-sky-600 group-hover:translate-x-1 transition-transform"
+                >
+                  Selengkapnya
+                  <svg
+                    class="w-3 h-3 ml-1"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 5l7 7-7 7"
+                    ></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- News Item 3 -->
+          <div
+            class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col h-full group"
+          >
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="images/berita/4.png"
+                alt="News 3"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span
+                class="absolute top-4 left-4 bg-emerald-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wide z-10"
+              >
+                Lingkungan
+              </span>
+            </div>
+            <div class="p-5 flex flex-col flex-grow">
+              <div
+                class="flex items-center gap-3 text-slate-400 text-[10px] mb-3"
+              >
+                <div class="flex items-center gap-1">
+                  <svg
+                    class="w-3 h-3"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    ></path>
+                  </svg>
+                  <span>16 September 2025</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <svg
+                    class="w-3 h-3"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                    ></path>
+                  </svg>
+                  <span>4 min read</span>
+                </div>
+              </div>
+              <h4
+                class="text-base font-bold text-slate-900 mb-3 leading-snug group-hover:text-sky-600 transition-colors"
+              >
+                WIKA Sulap Lahan Bekas Proyek Jadi Penyerap 4,84 ton Karbon
+                Dioksida
+              </h4>
+              <p
+                class="text-slate-500 text-xs mb-4 line-clamp-3 leading-relaxed"
+              >
+                PT Wijaya Karya (Persero) Tbk (WIKA) merayakan Hari Ozon Sedunia
+                dengan aksi nyata penghijauan dan rehabilitasi lahan.
+              </p>
+              <div class="mt-auto pt-4 border-t border-slate-100">
+                <a
+                  href="https://www.wika.co.id/id/media-dan-informasi/siaran-pers/wika-transforms-former-project-site-into-carbon-dioxide-absorber-capable-of-absorbing-484-tons"
+                  class="inline-flex items-center text-sky-500 text-xs font-semibold hover:text-sky-600 group-hover:translate-x-1 transition-transform"
+                >
+                  Selengkapnya
+                  <svg
+                    class="w-3 h-3 ml-1"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 5l7 7-7 7"
+                    ></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- News Item 4 -->
+          <div
+            class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col h-full group"
+          >
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="images/berita/5.png"
+                alt="News 4"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span
+                class="absolute top-4 left-4 bg-pink-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wide z-10"
+              >
+                Ekonomi
+              </span>
+            </div>
+            <div class="p-5 flex flex-col flex-grow">
+              <div
+                class="flex items-center gap-3 text-slate-400 text-[10px] mb-3"
+              >
+                <div class="flex items-center gap-1">
+                  <svg
+                    class="w-3 h-3"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    ></path>
+                  </svg>
+                  <span>September 5, 2025</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <svg
+                    class="w-3 h-3"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                    ></path>
+                  </svg>
+                  <span>3 min read</span>
+                </div>
+              </div>
+              <h4
+                class="text-base font-bold text-slate-900 mb-3 leading-snug group-hover:text-sky-600 transition-colors"
+              >
+                WIKA Kembali Dipercaya Garap Proyek Rehabilitasi dan Jaringan
+                Irigasi, Dukun...
+              </h4>
+              <p
+                class="text-slate-500 text-xs mb-4 line-clamp-3 leading-relaxed"
+              >
+                Sebagai bagian dari komitmen mendukung ketahanan pangan
+                nasional, WIKA melanjutkan kontribusi pada infrastruktur air.
+              </p>
+              <div class="mt-auto pt-4 border-t border-slate-100">
+                <a
+                  href="https://www.wika.co.id/id/media-dan-informasi/siaran-pers/wika-once-again-entrusted-with-rehabilitation-and-irrigation-network-projects-supporting-national-food-security"
+                  class="inline-flex items-center text-sky-500 text-xs font-semibold hover:text-sky-600 group-hover:translate-x-1 transition-transform"
+                >
+                  Selengkapnya
+                  <svg
+                    class="w-3 h-3 ml-1"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 5l7 7-7 7"
+                    ></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <a
+            href="#"
+            class="inline-block bg-[#00A3E0] hover:bg-[#008CC1] text-white font-medium text-sm px-8 py-3 rounded-md transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+          >
+            Lihat Arsip Berita
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- end Berita & Pembaruan -->
+
+    <!-- Media Sosial -->
+    <section
+      class="bg-hexagon w-full py-16 px-4 md:px-8 relative overflow-hidden"
+    >
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-white via-transparent to-white pointer-events-none"
+      ></div>
+
+      <div class="container mx-auto max-w-6xl relative z-10">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-slate-900">
+            Video Keberlanjutan
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Card 1 -->
+          <div
+            class="relative group rounded-2xl overflow-hidden shadow-xl aspect-video bg-slate-100"
+          >
+            <iframe
+              src="https://drive.google.com/file/d/1pV_dSZjjM8Nm0qwGCjcQEGaahhzfnxX0/preview"
+              width="640"
+              height="480"
+              allow="autoplay"
+              class="w-full h-full"
+            ></iframe>
+          </div>
+
+          <!-- Card 2 -->
+          <div
+            class="relative group rounded-2xl overflow-hidden shadow-xl aspect-video bg-slate-100"
+          >
+            <iframe
+              src="https://drive.google.com/file/d/1fs6GQRkhLGi5CC7k-XSKWMUxwxhjzpCk/preview"
+              width="640"
+              height="480"
+              allow="autoplay"
+              class="w-full h-full"
+            ></iframe>
+          </div>
+
+          <!-- Card 3 -->
+          <div
+            class="relative group rounded-2xl overflow-hidden shadow-xl aspect-video bg-slate-100"
+          >
+            <iframe
+              src="https://drive.google.com/file/d/1erG6bkHIZwUIReYXSeKCCIsAcyUEMvOg/preview"
+              width="640"
+              height="480"
+              allow="autoplay"
+              class="w-full h-full"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Penghargaan -->
+    <section
+      style="
+        background: linear-gradient(
+          180deg,
+          #ffffff 0%,
+          #ffffff 23.14%,
+          rgba(0, 171, 233, 0.3) 87.96%,
+          rgba(0, 171, 233, 0.3) 99.98%
+        );
+      "
+    >
+      <div class="text-center mb-8 px-4 py-8">
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-3">
+          Penghargaan
+        </h2>
+        <p class="text-slate-500 font-light text-sm md:text-base">
+          Pengakuan dunia atas komitmen WIKA terhadap keberlanjutan dan
+          keunggulan di tahun 2025
+        </p>
+      </div>
+
+      <!-- Tabs Navigation -->
+      <div
+        class="flex justify-center gap-8 mb-8 border-b border-gray-200 w-fit mx-auto px-4"
+      >
+        <button
+          onclick="switchAwardTab('2024')"
+          id="tab-2024"
+          class="pb-3 text-slate-500 font-medium hover:text-slate-800 transition-all text-base md:text-lg border-b-2 border-transparent"
+        >
+          Penghargaan 2024
+        </button>
+        <button
+          onclick="switchAwardTab('2025')"
+          id="tab-2025"
+          class="pb-3 text-slate-900 font-bold text-base md:text-lg border-b-2 border-[#00B8DB]"
+        >
+          Penghargaan 2025
+        </button>
+      </div>
+
+      <!-- Tab Content 2024 -->
+      <div id="content-2024" class="w-full hidden animate-fade-in-up">
+        <div class="swiper awardsSwiper awardsSwiper2024">
+          <div class="swiper-wrapper">
+            <!-- Slide 1 -->
+            <!-- Slide 1 -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/1.jpg"
+                class="w-full h-full object-cover"
+                alt="Osh Asia Award"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  2nd Annual Osh Asia's Award
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Penghargaan K3 Tingkat Asia
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/2.jpg"
+                class="w-full h-full object-cover"
+                alt="Safety Leadership"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  Safety Leadership Award
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Pemberi penghargaan: World Safety Organization
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/3.jpg"
+                class="w-full h-full object-cover"
+                alt="CGPI Award"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  CGPI AWARDING Indonesia Trusted Company
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Diberikan oleh CPGI pada 2025
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/4.jpg"
+                class="w-full h-full object-cover"
+                alt="Equity Award"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  Equity Awards 2025
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Human Capital & Performance Awards
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 1 (Duplicate 1) -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/1.jpg"
+                class="w-full h-full object-cover"
+                alt="Osh Asia Award"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  2nd Annual Osh Asia's Award
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Penghargaan K3 Tingkat Asia
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 2 (Duplicate 1) -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/2.jpg"
+                class="w-full h-full object-cover"
+                alt="Safety Leadership"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  Safety Leadership Award
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Pemberi penghargaan: World Safety Organization
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 3 (Duplicate 1) -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/3.jpg"
+                class="w-full h-full object-cover"
+                alt="CGPI Award"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  CGPI AWARDING Indonesia Trusted Company
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Diberikan oleh CPGI pada 2025
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 4 (Duplicate 1) -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/4.jpg"
+                class="w-full h-full object-cover"
+                alt="Equity Award"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  Equity Awards 2025
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Human Capital & Performance Awards
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 1 (Duplicate 2) -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/1.jpg"
+                class="w-full h-full object-cover"
+                alt="Osh Asia Award"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  2nd Annual Osh Asia's Award
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Penghargaan K3 Tingkat Asia
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 2 (Duplicate 2) -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/2.jpg"
+                class="w-full h-full object-cover"
+                alt="Safety Leadership"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  Safety Leadership Award
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Pemberi penghargaan: World Safety Organization
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 3 (Duplicate 2) -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/3.jpg"
+                class="w-full h-full object-cover"
+                alt="CGPI Award"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  CGPI AWARDING Indonesia Trusted Company
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Diberikan oleh CPGI pada 2025
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 4 (Duplicate 2) -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/4.jpg"
+                class="w-full h-full object-cover"
+                alt="Equity Award"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  Equity Awards 2025
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Human Capital & Performance Awards
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content 2025 -->
+      <div id="content-2025" class="w-full animate-fade-in-up pb-16">
+        <div class="swiper awardsSwiper awardsSwiper2025">
+          <div class="swiper-wrapper">
+            <!-- Slide 1 -->
+            <!-- Slide 1 -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/1.jpg"
+                class="w-full h-full object-cover"
+                alt="Osh Asia Award"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  2nd Annual Osh Asia's Award
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Penghargaan K3 Tingkat Asia
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/2.jpg"
+                class="w-full h-full object-cover"
+                alt="Safety Leadership"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  Safety Leadership Award
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Pemberi penghargaan: World Safety Organization
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/3.jpg"
+                class="w-full h-full object-cover"
+                alt="CGPI Award"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  CGPI AWARDING Indonesia Trusted Company
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Diberikan oleh CPGI pada 2025
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/4.jpg"
+                class="w-full h-full object-cover"
+                alt="Equity Award"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  Equity Awards 2025
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Human Capital & Performance Awards
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 1 (Duplicate 1) -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/1.jpg"
+                class="w-full h-full object-cover"
+                alt="Osh Asia Award"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  2nd Annual Osh Asia's Award
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Penghargaan K3 Tingkat Asia
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 2 (Duplicate 1) -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/2.jpg"
+                class="w-full h-full object-cover"
+                alt="Safety Leadership"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  Safety Leadership Award
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Pemberi penghargaan: World Safety Organization
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 3 (Duplicate 1) -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/3.jpg"
+                class="w-full h-full object-cover"
+                alt="CGPI Award"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  CGPI AWARDING Indonesia Trusted Company
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Diberikan oleh CPGI pada 2025
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 4 (Duplicate 1) -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/4.jpg"
+                class="w-full h-full object-cover"
+                alt="Equity Award"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  Equity Awards 2025
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Human Capital & Performance Awards
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 1 (Duplicate 2) -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/1.jpg"
+                class="w-full h-full object-cover"
+                alt="Osh Asia Award"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  2nd Annual Osh Asia's Award
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Penghargaan K3 Tingkat Asia
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 2 (Duplicate 2) -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/2.jpg"
+                class="w-full h-full object-cover"
+                alt="Safety Leadership"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  Safety Leadership Award
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Pemberi penghargaan: World Safety Organization
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 3 (Duplicate 2) -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/3.jpg"
+                class="w-full h-full object-cover"
+                alt="CGPI Award"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  CGPI AWARDING Indonesia Trusted Company
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Diberikan oleh CPGI pada 2025
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 4 (Duplicate 2) -->
+            <div class="swiper-slide relative overflow-hidden rounded-xl">
+              <img
+                src="images/penghargaan/4.jpg"
+                class="w-full h-full object-cover"
+                alt="Equity Award"
+              />
+              <div
+                class="slide-caption absolute bottom-0 inset-x-0 bg-black/60 p-4 text-center z-30 text-white backdrop-blur-sm"
+              >
+                <h3 class="font-bold text-base md:text-lg mb-1 leading-tight">
+                  Equity Awards 2025
+                </h3>
+                <p class="text-xs md:text-sm opacity-90">
+                  Human Capital & Performance Awards
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak Kami -->
+    <section class="py-20 bg-white border-t border-slate-100">
+      <div class="container mx-auto px-4 max-w-6xl">
+        <h2 class="text-3xl font-bold text-center text-slate-900 mb-12">
+          Kontak Kami
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Alamat Kantor -->
+          <div
+            class="bg-slate-50 rounded-2xl p-6 flex items-center transition-transform hover:-translate-y-1 duration-300"
+          >
+            <div
+              class="w-12 h-12 bg-[#E0F2FE] rounded-lg flex items-center justify-center shrink-0 text-slate-700"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                ></path>
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                ></path>
+              </svg>
+            </div>
+            <div class="ml-4">
+              <h3 class="font-bold text-slate-900 text-base mb-1">
+                Alamat Kantor
+              </h3>
+              <p class="text-slate-500 text-sm leading-relaxed">
+                Jl. D.I. Panjaitan Kav. 9, Jakarta 13340, Indonesia
+              </p>
+            </div>
+          </div>
+
+          <!-- Nomor Telefon -->
+          <div
+            class="bg-slate-50 rounded-2xl p-6 flex items-center transition-transform hover:-translate-y-1 duration-300"
+          >
+            <div
+              class="w-12 h-12 bg-[#E0F2FE] rounded-lg flex items-center justify-center shrink-0 text-slate-700"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                ></path>
+              </svg>
+            </div>
+            <div class="ml-4">
+              <h3 class="font-bold text-slate-900 text-base mb-1">
+                Nomor Telefon
+              </h3>
+              <p class="text-slate-500 text-sm leading-relaxed">
+                +62 21 8191 9009
+              </p>
+            </div>
+          </div>
+
+          <!-- Alamat Surel -->
+          <div
+            class="bg-slate-50 rounded-2xl p-6 flex items-center transition-transform hover:-translate-y-1 duration-300"
+          >
+            <div
+              class="w-12 h-12 bg-[#E0F2FE] rounded-lg flex items-center justify-center shrink-0 text-slate-700"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                ></path>
+              </svg>
+            </div>
+            <div class="ml-4">
+              <h3 class="font-bold text-slate-900 text-base mb-1">
+                Alamat Surel
+              </h3>
+              <a
+                href="mailto:adesg@wika.co.id"
+                class="text-slate-500 text-sm leading-relaxed hover:text-sky-600 transition-colors"
+                >adesg@wika.co.id</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+      class="text-white py-16"
+      style="
+        background: linear-gradient(84.31deg, #101828 0.01%, #194993 100.83%);
+      "
+    >
+      <div class="container mx-auto px-6 lg:px-12">
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 mb-12"
+        >
+          <div class="lg:col-span-4 flex flex-col items-start">
+            <div class="mb-6">
+              <img
+                src="images/Wika.png"
+                alt="WIKA Logo"
+                class="h-12 w-auto brightness-0 invert"
+              />
+            </div>
+
+            <p class="text-slate-300 text-sm leading-relaxed mb-8 pr-4">
+              Membangun masa depan yang berkelanjutan melalui konstruksi dan
+              pengembangan infrastruktur yang bertanggung jawab.
+            </p>
+
+            <div class="flex gap-3">
+              <a
+                href="#"
+                class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors"
+              >
+                <svg
+                  class="w-5 h-5 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors"
+              >
+                <svg
+                  class="w-5 h-5 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors"
+              >
+                <svg
+                  class="w-5 h-5 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors"
+              >
+                <svg
+                  class="w-5 h-5 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2">
+            <h3 class="font-bold text-lg mb-6">Tautan Cepat</h3>
+            <ul class="space-y-3 text-sm text-slate-300">
+              <li>
+                <a
+                  href="lingkungan.html"
+                  class="hover:text-white transition-colors"
+                  >Lingkungan</a
+                >
+              </li>
+              <li>
+                <a href="sosial.html" class="hover:text-white transition-colors"
+                  >Sosial</a
+                >
+              </li>
+              <li>
+                <a
+                  href="tata-kelola.html"
+                  class="hover:text-white transition-colors"
+                  >Tata Kelola yang Baik</a
+                >
+              </li>
+              <li>
+                <a
+                  href="komunikasi-publikasi.html"
+                  class="hover:text-white transition-colors"
+                  >Komunikasi & Publikasi</a
+                >
+              </li>
+              <li>
+                <a
+                  href="inovasi-keberlanjutan.html"
+                  class="hover:text-white transition-colors"
+                  >Inovasi Berkelanjutan</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-4">
+            <h3 class="font-bold text-lg mb-6">Sumber Daya ESG</h3>
+            <div class="grid grid-cols-2 gap-4 text-sm text-slate-300">
+              <ul class="space-y-3">
+                <li>
+                  <a href="#" class="hover:text-white transition-colors"
+                    >Pencapaian ESG & Tujuan berkelanjutan</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-white transition-colors"
+                    >Grand Roadmap ESG</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-white transition-colors"
+                    >Strategy ESG 2025</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-white transition-colors"
+                    >Kebijakan WIKA</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-white transition-colors"
+                    >Laporan Keberlanjutan</a
+                  >
+                </li>
+              </ul>
+              <ul class="space-y-3">
+                <li>
+                  <a href="#" class="hover:text-white transition-colors"
+                    >Penghargaan</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-white transition-colors"
+                    >Sertifikasi Internasional 2025</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-white transition-colors"
+                    >Berita & Pembaruan</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-white transition-colors"
+                    >Asosiasi & Keanggotaan</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2">
+            <h3 class="font-bold text-lg mb-6">Hubungi Kami</h3>
+            <div class="flex flex-col space-y-4 text-sm text-slate-300">
+              <div class="flex items-start gap-3">
+                <svg
+                  class="w-5 h-5 mt-0.5 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  ></path>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  ></path>
+                </svg>
+                <span>Jl. D.I. Panjaitan Kav. 9, Jakarta 13340, Indonesia</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <svg
+                  class="w-5 h-5 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                  ></path>
+                </svg>
+                <a
+                  href="tel:+622181919009"
+                  class="hover:text-white transition-colors"
+                  >+62 21 8191 9009</a
+                >
+              </div>
+              <div class="flex items-center gap-3">
+                <svg
+                  class="w-5 h-5 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  ></path>
+                </svg>
+                <a
+                  href="mailto:adesg@wika.co.id"
+                  class="hover:text-white transition-colors"
+                  >adesg@wika.co.id</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-slate-600/50 pt-8 flex flex-col md:flex-row justify-between items-center text-xs md:text-sm text-slate-300"
+        >
+          <p class="mb-4 md:mb-0 text-center md:text-left">
+            &copy; 2025 PT Wijaya Karya (Persero) Tbk. Semua hak dilindungi.
+          </p>
+          <div class="flex gap-6">
+            <a href="#" class="hover:text-white transition-colors"
+              >Kebijakan Privasi</a
+            >
+            <a href="#" class="hover:text-white transition-colors"
+              >Syarat Layanan</a
+            >
+            <a href="#" class="hover:text-white transition-colors"
+              >Kebijakan Cookie</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Swiper Laporan
+        const reportSwiper = new Swiper(".reportSwiper", {
+          slidesPerView: 1,
+          spaceBetween: 30,
+          loop: false,
+          navigation: {
+            nextEl: ".swiper-next-custom",
+            prevEl: ".swiper-prev-custom",
+          },
+          pagination: {
+            el: ".swiper-pagination",
+            clickable: true,
+          },
+          breakpoints: {
+            640: {
+              slidesPerView: 2,
+            },
+            1024: {
+              slidesPerView: 3,
+            },
+          },
+        });
+
+        // Swiper SROI
+        const sroiSwiper = new Swiper(".sroiSwiper", {
+          slidesPerView: 1,
+          spaceBetween: 30,
+          loop: false,
+          navigation: {
+            nextEl: ".swiper-next-sroi",
+            prevEl: ".swiper-prev-sroi",
+          },
+          breakpoints: {
+            640: {
+              slidesPerView: 2,
+            },
+            1024: {
+              slidesPerView: 3,
+            },
+          },
+        });
+
+        // Swiper Tata Kelola
+        const tataKelolaSwiper = new Swiper(".tataKelolaSwiper", {
+          slidesPerView: 1,
+          spaceBetween: 30,
+          loop: false,
+          navigation: {
+            nextEl: ".swiper-next-tatakelola",
+            prevEl: ".swiper-prev-tatakelola",
+          },
+          breakpoints: {
+            640: {
+              slidesPerView: 2,
+            },
+            1024: {
+              slidesPerView: 3,
+            },
+          },
+        });
+
+        // Awards Swiper Config (Match index.html / assets/script.js)
+        const awardSwiperConfig = {
+          effect: "coverflow",
+          grabCursor: true,
+          centeredSlides: true,
+          slidesPerView: "auto",
+          loop: true,
+          loopedSlides: 10,
+          initialSlide: 3,
+          speed: 600,
+          observer: true,
+          observeParents: true,
+          coverflowEffect: {
+            rotate: 0,
+            stretch: 180,
+            depth: 250,
+            modifier: 1,
+            slideShadows: false,
+          },
+          autoplay: {
+            delay: 3000,
+            disableOnInteraction: false,
+          },
+          on: {
+            progress: function (swiper) {
+              swiper.slides.forEach((slide) => {
+                const progress = slide.progress;
+                const absProgress = Math.abs(progress);
+                if (absProgress < 0.5) {
+                  slide.style.opacity = 1;
+                  slide.style.visibility = "visible";
+                } else if (absProgress <= 1.5) {
+                  slide.style.opacity = 0.5;
+                  slide.style.visibility = "visible";
+                } else if (absProgress <= 2.5) {
+                  slide.style.opacity = 0.2;
+                  slide.style.visibility = "visible";
+                } else {
+                  slide.style.opacity = 0;
+                  slide.style.visibility = "hidden";
+                }
+              });
+            },
+            setTransition: function (swiper, transition) {
+              swiper.slides.forEach((slide) => {
+                slide.style.transitionDuration = `${transition}ms`;
+              });
+            },
+          },
+        };
+
+        // Initialize Awards Swipers
+        if (document.querySelector(".awardsSwiper2024")) {
+          window.awardsSwiper2024 = new Swiper(
+            ".awardsSwiper2024",
+            awardSwiperConfig,
+          );
+        }
+        if (document.querySelector(".awardsSwiper2025")) {
+          window.awardsSwiper2025 = new Swiper(
+            ".awardsSwiper2025",
+            awardSwiperConfig,
+          );
+        }
+      });
+
+      // Switch Award Tab Logic (Match index.html / assets/script.js)
+      function switchAwardTab(year) {
+        // Update Tab Buttons
+        document.querySelectorAll('[id^="tab-"]').forEach((btn) => {
+          btn.classList.remove(
+            "text-slate-900",
+            "font-bold",
+            "border-b-2",
+            "border-[#00B8DB]",
+          );
+          btn.classList.add(
+            "text-slate-500",
+            "font-medium",
+            "border-transparent",
+          );
+        });
+
+        const activeTab = document.getElementById(`tab-${year}`);
+        if (activeTab) {
+          activeTab.classList.remove(
+            "text-slate-500",
+            "font-medium",
+            "border-transparent",
+          );
+          activeTab.classList.add(
+            "text-slate-900",
+            "font-bold",
+            "border-b-2",
+            "border-[#00B8DB]",
+          );
+        }
+
+        // Update Tab Content
+        const content2024 = document.getElementById("content-2024");
+        const content2025 = document.getElementById("content-2025");
+        if (content2024) content2024.classList.add("hidden");
+        if (content2025) content2025.classList.add("hidden");
+
+        const targetContent = document.getElementById(`content-${year}`);
+        if (targetContent) targetContent.classList.remove("hidden");
+
+        // Force Swiper Update
+        if (year === "2024" && window.awardsSwiper2024) {
+          window.awardsSwiper2024.update();
+          window.awardsSwiper2024.autoplay.start();
+        }
+        if (year === "2025" && window.awardsSwiper2025) {
+          window.awardsSwiper2025.update();
+          window.awardsSwiper2025.autoplay.start();
+        }
+      }
+    </script>
+
+    <!-- Document Preview Modal -->
+    <div
+      id="doc-preview-modal"
+      class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4"
+    >
+      <!-- Backdrop -->
+      <div
+        class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
+        onclick="closeDocPreviewModal()"
+      ></div>
+
+      <!-- Modal Content -->
+      <div
+        class="relative bg-white w-full max-w-4xl h-[90vh] md:h-[85vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-zoom-in"
+      >
+        <!-- Header -->
+        <div
+          class="flex items-center justify-between p-4 md:p-6 border-b border-gray-100 bg-white z-10"
+        >
+          <h2
+            id="doc-preview-modal-title"
+            class="text-xl md:text-2xl font-bold text-slate-800 text-center flex-1"
+          >
+            Document Title
+          </h2>
+          <button
+            onclick="closeDocPreviewModal()"
+            class="p-2 rounded-full hover:bg-slate-100 text-slate-500 hover:text-red-500 transition-colors focus:outline-none flex items-center gap-2"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+            <span class="text-sm font-medium hidden md:block">Tutup</span>
+          </button>
+        </div>
+
+        <!-- Body (Image/PDF Viewer) -->
+        <div
+          class="flex-1 overflow-y-auto bg-slate-50 p-4 md:p-8 flex justify-center"
+        >
+          <div
+            class="bg-white shadow-lg p-1 md:p-2 max-w-4xl w-full border border-gray-200 h-full flex flex-col items-center justify-center"
+          >
+            <!-- Image Preview -->
+            <img
+              id="doc-preview-modal-image"
+              class="max-w-full max-h-full object-contain"
+              src=""
+              alt="Document Preview"
+            />
+            <!-- PDF Viewer (hidden by default) -->
+            <iframe
+              id="doc-preview-modal-pdf"
+              class="w-full flex-1 min-h-0 hidden"
+              src=""
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div
+          class="p-4 md:p-6 border-t border-gray-100 bg-white z-10 flex justify-center"
+        >
+          <a
+            id="doc-preview-download-btn"
+            href="#"
+            download
+            class="flex items-center gap-2 bg-[#00B8DB] hover:bg-[#00a3c2] text-white font-bold py-2.5 px-8 rounded-lg shadow-lg shadow-cyan-500/30 transition-all transform hover:-translate-y-0.5"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M8 10V2"
+                stroke="white"
+                stroke-width="1.33333"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M14 10V12.6667C14 13.0203 13.8595 13.3594 13.6095 13.6095C13.3594 13.8595 13.0203 14 12.6667 14H3.33333C2.97971 14 2.64057 13.8595 2.39052 13.6095C2.14048 13.3594 2 13.0203 2 12.6667V10"
+                stroke="white"
+                stroke-width="1.33333"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M4.66699 6.6665L8.00033 9.99984L11.3337 6.6665"
+                stroke="white"
+                stroke-width="1.33333"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Unduh
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Document Preview Modal Functions
+      function openDocPreviewModal(title, imageSrc, pdfPath) {
+        const modal = document.getElementById("doc-preview-modal");
+        const modalTitle = document.getElementById("doc-preview-modal-title");
+        const modalImage = document.getElementById("doc-preview-modal-image");
+        const modalPdf = document.getElementById("doc-preview-modal-pdf");
+        const downloadBtn = document.getElementById("doc-preview-download-btn");
+
+        if (modal && modalTitle) {
+          modalTitle.innerText = title;
+
+          // Show Image or PDF based on what's provided
+          if (imageSrc && modalImage) {
+            modalImage.src = imageSrc;
+            modalImage.classList.remove("hidden");
+            if (modalPdf) modalPdf.classList.add("hidden");
+          }
+
+          if (pdfPath && modalPdf) {
+            // If PDF is available, show it instead
+            modalPdf.src = pdfPath;
+            modalPdf.classList.remove("hidden");
+            if (modalImage) modalImage.classList.add("hidden");
+          }
+
+          // Update Download Button - use PDF if available, otherwise image
+          if (downloadBtn) {
+            downloadBtn.href = pdfPath || imageSrc;
+            downloadBtn.setAttribute("download", "");
+          }
+
+          modal.classList.remove("hidden");
+          document.body.style.overflow = "hidden";
+        }
+      }
+
+      function closeDocPreviewModal() {
+        const modal = document.getElementById("doc-preview-modal");
+        const modalImage = document.getElementById("doc-preview-modal-image");
+        const modalPdf = document.getElementById("doc-preview-modal-pdf");
+
+        if (modal) {
+          modal.classList.add("hidden");
+          document.body.style.overflow = "";
+
+          // Reset sources
+          if (modalImage) modalImage.src = "";
+          if (modalPdf) modalPdf.src = "";
+        }
+      }
+
+      // Close modal on Escape key
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeDocPreviewModal();
+        }
+      });
+    </script>
+    <script src="assets/i18n.js"></script>
+  </body>
+</html>

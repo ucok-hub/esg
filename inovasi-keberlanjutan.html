@@ -1,0 +1,2960 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WIKA ESG - Inovasi Berkelanjutan</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- i18next for internationalization -->
+    <script src="https://unpkg.com/i18next/dist/umd/i18next.min.js"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Swiper CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+            colors: {
+              wikaBlue: "#00A9E0",
+              primary: "#10B981", // Emerald like the pill/total
+              btnBlue: "#0EA5E9", // Sky blue like the button
+              chartOrange: "#F97316",
+              chartBlue: "#06B6D4",
+              chartGreen: "#34D399",
+
+              // Menggunakan Hex code yang diambil langsung dari Gambar Asli (Pink Dominan)
+              "brand-pink": "#E91E63", // Untuk Pill Header (sesuai gambar)
+              "brand-dark": "#1F2937", // Text gelap
+
+              // Warna Chart & Elemen sesuai gambar
+              "graph-orange": "#FF5722", // Kantor Pusat
+              "graph-blue": "#03A9F4", // Kantor Proyek / Biru Info
+              "graph-green": "#4CAF50", // Total / Hijau Footer
+
+              "topic-pink": "#EC4899", // Pink untuk pill header
+              "topic-blue": "#00AEEF", // Biru untuk tombol Action
+              "status-green": "#10B981", // Hijau untuk border/text success
+              "status-bg-green": "#ECFDF5", // Hijau muda background
+              "icon-purple": "#D946EF", // Ungu untuk icon dokumen
+              "text-main": "#333333",
+              "text-muted": "#6B7280",
+
+              "bio-pill": "#00C49A", // Hijau Tosca cerah untuk Pill Header
+              "bio-btn": "#0EA5E9", // Biru cerah untuk Tombol
+              "bio-bg-start": "#F0FDF4", // Gradient background start
+              "bio-bg-end": "#DCFCE7", // Gradient background end
+              "bio-overlay": "rgba(23, 37, 84, 0.8)",
+
+              "emisi-bg": "#FFFFFF",
+              "emisi-text": "#374151",
+              "emisi-heading": "#111827",
+
+              // Warna Chart Spesifik Scope 1 & 2
+              "scope-orange": "#FF6B00",
+              "scope-cyan": "#00B5E2",
+              "scope-green": "#4CAF50",
+              "scope-navy": "#3F51B5",
+
+              // Warna Chart Spesifik Scope 3
+              "scope3-orange": "#FF5722",
+              "scope3-blue": "#03A9F4",
+              "scope3-green": "#4CAF50",
+              "scope3-navy": "#3949AB",
+              "scope3-light": "#9FA8DA",
+
+              "tooltip-bg": "#555555",
+            },
+            boxShadow: {
+              card: "0 4px 20px rgba(0, 0, 0, 0.05)",
+              soft: "0 10px 40px -10px rgba(0,0,0,0.08)",
+              report: "0 4px 25px rgba(0, 0, 0, 0.08)",
+            },
+            fontSize: {
+              xxs: "0.6rem",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+
+      .bg-orange-custom {
+        background-color: #fd7e14;
+      }
+
+      .text-orange-custom {
+        color: #fd7e14;
+      }
+
+      .bg-blue-custom {
+        background-color: #0ea5e9;
+      }
+
+      .bg-green-custom {
+        background-color: #22c55e;
+      }
+
+      .text-green-custom {
+        color: #22c55e;
+      }
+
+      /* Custom scrollbar hiding for clean look if needed */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* Custom grid for the chart bars */
+      .chart-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        height: 100%;
+        align-items: end;
+      }
+
+      /* Custom scrollbar for better visual if needed */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #ccc;
+        border-radius: 4px;
+      }
+
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* Custom styles untuk detail chart yang presisi */
+      .chart-grid-line {
+        border-top: 1px solid #e5e7eb;
+        width: 100%;
+        position: absolute;
+        left: 0;
+      }
+
+      .chart-bar {
+        transition: height 0.3s ease;
+      }
+
+      /* Segitiga kecil untuk tooltip */
+      .tooltip-arrow::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        margin-left: -5px;
+        border-width: 5px;
+        border-style: solid;
+        border-color: #555555 transparent transparent transparent;
+      }
+    </style>
+  </head>
+
+  <body class="bg-white" data-i18n-title-page="innovation.pageTitle">
+    <!-- Header Section -->
+    <header
+      class="bg-white fixed w-full top-0 z-50 shadow-sm transition-all duration-300"
+    >
+      <div
+        class="max-w-[1536px] mx-auto px-4 sm:px-6 xl:px-[140px] h-20 flex items-center justify-between"
+      >
+        <a href="index.html" class="flex items-center gap-4">
+          <img
+            src="images/Wika.png"
+            alt="WIKA Logo"
+            class="h-10 w-auto object-contain"
+          />
+          <div class="h-8 w-px bg-gray-300 mx-1"></div>
+          <img
+            src="images/esg-logo.png"
+            alt="ESG"
+            class="h-10 w-auto object-contain"
+          />
+        </a>
+
+        <nav
+          class="hidden lg:flex items-center gap-8 text-[15px] font-medium text-gray-600"
+        >
+          <a
+            href="lingkungan.html"
+            class="hover:text-wikaBlue transition-colors"
+            data-i18n="nav.environment"
+            >Lingkungan</a
+          >
+          <a
+            href="sosial.html"
+            class="hover:text-wikaBlue transition-colors"
+            data-i18n="nav.social"
+            >Sosial</a
+          >
+          <a
+            href="tata-kelola.html"
+            class="hover:text-wikaBlue transition-colors"
+            data-i18n="nav.governance"
+            >Tata Kelola Perusahaan yang Baik</a
+          >
+          <a
+            href="komunikasi-publikasi.html"
+            class="hover:text-wikaBlue transition-colors"
+            data-i18n="nav.communication"
+            >Komunikasi & Publikasi</a
+          >
+          <a
+            href="inovasi-keberlanjutan.html"
+            class="gap-2 bg-blue-50 text-blue-500 px-4 py-2 rounded-lg font-medium text-sm transition-colors"
+            data-i18n="nav.innovation"
+            >Inovasi Berkelanjutan</a
+          >
+        </nav>
+
+        <div class="flex items-center gap-4">
+          <div class="relative group">
+            <button
+              id="lang-menu-button"
+              class="flex items-center gap-2 border border-gray-200 rounded-full px-4 py-1.5 hover:bg-gray-50 transition-colors"
+            >
+              <span id="current-flag" class="flex items-center">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-6 rounded-sm shadow-sm"
+                  viewBox="0 0 640 480"
+                >
+                  <g fill-rule="evenodd" stroke-width="1pt">
+                    <path fill="#e11d2d" d="M0 0h640v240H0z" />
+                    <path fill="#fff" d="M0 240h640v240H0z" />
+                  </g>
+                </svg>
+              </span>
+              <span
+                id="current-lang"
+                class="text-sm font-semibold text-gray-700"
+                >ID</span
+              >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="2"
+                stroke="currentColor"
+                class="w-4 h-4 text-gray-400"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M19.5 8.25l-7.5 7.5-7.5-7.5"
+                />
+              </svg>
+            </button>
+
+            <div
+              class="absolute right-0 mt-2 w-40 bg-white border border-gray-100 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 p-1"
+            >
+              <!-- English Option -->
+              <a
+                href="javascript:void(0)"
+                onclick="setLanguage('en')"
+                id="opt-en"
+                class="flex items-center gap-3 px-4 py-2 text-sm hover:bg-gray-50 text-gray-700 rounded-lg transition-colors"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 60 30"
+                  class="h-3 w-5 rounded-sm shadow-sm shrink-0"
+                >
+                  <clipPath id="s">
+                    <path d="M0,0v30h60v-30z" />
+                  </clipPath>
+                  <clipPath id="t">
+                    <path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z" />
+                  </clipPath>
+                  <g clip-path="url(#s)">
+                    <path d="M0,0v30h60v-30z" fill="#012169" />
+                    <path
+                      d="M0,0l60,30m0-30l-60,30"
+                      stroke="#fff"
+                      stroke-width="6"
+                    />
+                    <path
+                      d="M0,0l60,30m0-30l-60,30"
+                      clip-path="url(#t)"
+                      stroke="#C8102E"
+                      stroke-width="4"
+                    />
+                    <path
+                      d="M30,0v30m-30-15h60"
+                      stroke="#fff"
+                      stroke-width="10"
+                    />
+                    <path
+                      d="M30,0v30m-30-15h60"
+                      stroke="#C8102E"
+                      stroke-width="6"
+                    />
+                  </g>
+                </svg>
+                English
+              </a>
+
+              <!-- Indonesia Option (Hidden by default) -->
+              <a
+                href="javascript:void(0)"
+                onclick="setLanguage('id')"
+                id="opt-id"
+                class="hidden flex items-center gap-3 px-4 py-2 text-sm hover:bg-gray-50 text-gray-700 rounded-lg transition-colors"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-3 w-5 rounded-sm shadow-sm shrink-0"
+                  viewBox="0 0 640 480"
+                >
+                  <g fill-rule="evenodd" stroke-width="1pt">
+                    <path fill="#e11d2d" d="M0 0h640v240H0z" />
+                    <path fill="#fff" d="M0 240h640v240H0z" />
+                  </g>
+                </svg>
+                Indonesia
+              </a>
+            </div>
+          </div>
+
+          <!-- Hamburger Button (Mobile) -->
+          <button
+            id="mobile-menu-btn"
+            class="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-200"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div
+        id="mobile-menu"
+        class="hidden lg:hidden absolute top-20 left-0 w-full bg-white shadow-lg border-t border-gray-100 z-40"
+      >
+        <nav class="flex flex-col p-6 space-y-4 font-medium text-gray-600">
+          <a
+            href="lingkungan.html"
+            class="hover:text-wika-blue transition-colors block py-2 border-b border-gray-50"
+            data-i18n="nav.environment"
+            >Lingkungan</a
+          >
+          <a
+            href="sosial.html"
+            class="hover:text-wika-blue transition-colors block py-2 border-b border-gray-50"
+            data-i18n="nav.social"
+            >Sosial</a
+          >
+          <a
+            href="tata-kelola.html"
+            class="hover:text-wika-blue transition-colors block py-2 border-b border-gray-50"
+            data-i18n="nav.governance"
+            >Tata Kelola Perusahaan yang Baik</a
+          >
+          <a
+            href="komunikasi-publikasi.html"
+            class="hover:text-wika-blue transition-colors block py-2 border-b border-gray-50"
+            data-i18n="nav.communication"
+            >Komunikasi & Publikasi</a
+          >
+          <a
+            href="inovasi-keberlanjutan.html"
+            class="bg-blue-50 text-blue-500 px-4 py-2 rounded-lg font-bold transition-colors block border-b border-gray-50"
+            data-i18n="nav.innovation"
+            >Inovasi Berkelanjutan</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section: Implementasi Inovasi Berkelanjutan -->
+    <section
+      class="relative h-[400px] md:h-[450px] bg-cover bg-center"
+      style="
+        background-image: url(&quot;images/inovasi-berkelanjutan/hero-image.jpeg&quot;);
+      "
+    >
+      <!-- Dark Overlay -->
+      <div class="absolute inset-0" style="background: #10182899"></div>
+
+      <div
+        class="relative z-10 h-full max-w-[1440px] mx-auto px-6 flex flex-col items-center justify-center text-center text-white pt-20"
+      >
+        <h1
+          class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight leading-tight"
+        >
+          Implementasi Inovasi Berkelanjutan
+        </h1>
+
+        <p
+          class="max-w-4xl text-sm md:text-base text-gray-200 font-light leading-relaxed"
+        >
+          WIKA mengimplementasikan inovasi berkelanjutan secara terstruktur
+          untuk meningkatkan efisiensi dan kualitas dari segi operasional.
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Content: Konstruksi Bangunan Hijau -->
+    <main
+      class="w-full relative overflow-hidden py-16 md:py-20 px-4 sm:px-6 lg:px-8"
+      style="
+        background: linear-gradient(
+          156.37deg,
+          #f9fafb 15.24%,
+          rgba(255, 255, 255, 0.5) 50.03%,
+          rgba(0, 201, 80, 0.4) 84.81%
+        );
+      "
+    >
+      <div class="max-w-6xl mx-auto relative z-10">
+        <!-- Section Header -->
+        <div class="text-center mb-10">
+          <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">
+            Konstruksi Bangunan Hijau
+          </h2>
+          <p
+            class="max-w-4xl mx-auto text-sm md:text-base text-slate-600 leading-relaxed"
+          >
+            WIKA secara konsisten mengintegrasikan prinsip keberlanjutan dalam
+            strategi bisnis melalui pengembangan inovasi ramah lingkungan dan
+            penguatan portofolio berkelanjutan sebagai komitmen jangka panjang
+            terhadap pembangunan berkelanjutan dan inisiatif global.
+          </p>
+        </div>
+
+        <!-- CTA Button -->
+        <div class="flex justify-center mb-12">
+          <button
+            onclick="openRevenueModal()"
+            class="inline-flex items-center gap-2 bg-[#00ABE9] hover:bg-[#0094cc] text-white font-semibold px-6 py-3 rounded-full transition-all shadow-lg hover:shadow-xl group"
+          >
+            <span>Pelajari Pendapatan Berkelanjutan WIKA</span>
+            <svg
+              class="w-5 h-5 group-hover:translate-x-1 transition-transform"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13 7l5 5m0 0l-5 5m5-5H6"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Revenue Table Modal -->
+        <div id="revenueModal" class="fixed inset-0 z-[100] hidden">
+          <!-- Backdrop -->
+          <div
+            class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+            onclick="closeRevenueModal()"
+          ></div>
+
+          <!-- Modal Container -->
+          <div
+            class="relative z-10 flex items-center justify-center min-h-screen p-4"
+          >
+            <div
+              class="bg-white rounded-3xl w-full max-w-6xl max-h-[90vh] flex flex-col shadow-2xl transform transition-all scale-100 p-6 md:p-8"
+            >
+              <!-- Header -->
+              <div class="flex items-center justify-between mb-8">
+                <div class="flex items-center gap-4">
+                  <div
+                    class="w-12 h-12 bg-[#00C853] rounded-xl flex items-center justify-center shadow-sm"
+                  >
+                    <svg
+                      class="w-6 h-6 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                      />
+                    </svg>
+                  </div>
+                  <h2 class="text-xl md:text-2xl font-bold text-slate-800">
+                    Pendapatan Berkelanjutan WIKA
+                  </h2>
+                </div>
+                <button
+                  onclick="closeRevenueModal()"
+                  class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors"
+                >
+                  <svg
+                    class="w-6 h-6"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Table Content -->
+              <div
+                class="flex-1 overflow-auto bg-[#F8FAFC] rounded-2xl p-6 border border-slate-100"
+              >
+                <table class="w-full text-sm md:text-base text-left">
+                  <thead>
+                    <tr>
+                      <th
+                        class="pb-6 pt-2 pl-4 font-bold text-slate-900 text-lg"
+                      >
+                        Inovasi Berkelanjutan
+                      </th>
+                      <th
+                        class="pb-6 pt-2 text-center text-slate-500 font-semibold"
+                        colspan="4"
+                      >
+                        Revenue (Rp Juta)
+                      </th>
+                    </tr>
+                    <tr class="text-slate-900 border-b border-transparent">
+                      <th class="pb-4 pl-4 font-normal"></th>
+                      <th class="pb-4 text-right font-bold w-1/6">
+                        Tahun 2021
+                      </th>
+                      <th class="pb-4 text-right font-bold w-1/6">
+                        Tahun 2022
+                      </th>
+                      <th class="pb-4 text-right font-bold w-1/6">
+                        Tahun 2023
+                      </th>
+                      <th class="pb-4 text-right font-bold w-1/6 pr-4">
+                        Tahun 2024
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="text-slate-700">
+                    <!-- Section 1 -->
+                    <tr class="bg-[#C8F7DA]">
+                      <td
+                        colspan="5"
+                        class="py-3 pl-4 font-bold text-slate-900"
+                      >
+                        Konstruksi
+                      </td>
+                    </tr>
+                    <tr
+                      class="bg-white border-b border-slate-50 hover:bg-slate-50 transition-colors"
+                    >
+                      <td class="py-4 pl-4">Konstruksi Bangunan Hijau</td>
+                      <td class="py-4 text-right">-</td>
+                      <td class="py-4 text-right">67.444,00</td>
+                      <td class="py-4 text-right">955.312,51</td>
+                      <td class="py-4 text-right pr-4">1.446.196,21</td>
+                    </tr>
+
+                    <!-- Section 2 -->
+                    <tr class="bg-[#C8F7DA]">
+                      <td
+                        colspan="5"
+                        class="py-3 pl-4 font-bold text-slate-900 mt-4 block md:table-cell"
+                      >
+                        Produk Berkelanjutan
+                      </td>
+                    </tr>
+                    <tr
+                      class="bg-white border-b border-slate-50 hover:bg-slate-50 transition-colors"
+                    >
+                      <td class="py-4 pl-4">Modular Industri</td>
+                      <td class="py-4 text-right">38.961,64</td>
+                      <td class="py-4 text-right">226.504,49</td>
+                      <td class="py-4 text-right">127.385,41</td>
+                      <td class="py-4 text-right pr-4">237.349,04</td>
+                    </tr>
+                    <tr
+                      class="bg-white hover:bg-slate-50 transition-colors align-top"
+                    >
+                      <td class="py-4 pl-4 pr-4">
+                        <div class="mb-1">
+                          Produk Beton Pracetak Ramah Lingkungan, meliputi:
+                        </div>
+                        <ul
+                          class="list-disc pl-5 text-slate-600 space-y-0.5 text-sm"
+                        >
+                          <li>PC Piles</li>
+                          <li>PC Poles</li>
+                          <li>Bridge</li>
+                          <li>Precast Railway</li>
+                          <li>Retaining Wall</li>
+                          <li>Precast Marine</li>
+                          <li>Precast Hydro</li>
+                          <li>Precast Building</li>
+                          <li>Produk Precast Lainnya</li>
+                        </ul>
+                      </td>
+                      <td class="py-4 text-right align-middle">3.696.345,00</td>
+                      <td class="py-4 text-right align-middle">5.586.190,00</td>
+                      <td class="py-4 text-right align-middle">3.742.110,00</td>
+                      <td class="py-4 text-right pr-4 align-middle">
+                        4.251.821,00
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Footer Total -->
+              <div
+                class="mt-4 rounded-xl bg-[#00C853] text-white p-4 flex items-center justify-between shadow-lg"
+              >
+                <span class="font-bold text-lg pl-2">Total</span>
+                <div
+                  class="flex gap-8 md:gap-16 lg:gap-24 text-right font-bold text-sm md:text-base"
+                >
+                  <span class="w-24">3.735.306,64</span>
+                  <span class="w-24 hidden md:inline">5.880.138,49</span>
+                  <span class="w-24 hidden lg:inline">4.824.807,91</span>
+                  <span class="w-24 pr-4">5.935.366,26</span>
+                </div>
+              </div>
+
+              <!-- Bottom Bar -->
+              <div class="flex justify-center mt-6">
+                <div class="w-3/4 h-2 rounded-full bg-[#86efac]"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <script>
+          function openRevenueModal() {
+            const modal = document.getElementById("revenueModal");
+            if (modal) {
+              modal.classList.remove("hidden");
+              document.body.style.overflow = "hidden";
+
+              // Add entrance animation
+              const container = modal.querySelector('div[class*="transform"]');
+              container.classList.remove("scale-95", "opacity-0");
+              container.classList.add("scale-100", "opacity-100");
+            }
+          }
+
+          function closeRevenueModal() {
+            const modal = document.getElementById("revenueModal");
+            if (modal) {
+              modal.classList.add("hidden");
+              document.body.style.overflow = "auto";
+            }
+          }
+
+          // Close on Escape
+          document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+              closeRevenueModal();
+            }
+          });
+        </script>
+
+        <!-- Content Grid: Carousel Left, Text Right -->
+        <div
+          class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start"
+        >
+          <!-- Left: Image Carousel -->
+          <div class="relative">
+            <div
+              class="swiper greenBuildingSwiper rounded-2xl overflow-hidden shadow-2xl"
+            >
+              <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide">
+                  <div class="relative aspect-[4/3]">
+                    <img
+                      src="images/inovasi-berkelanjutan/kantor-presiden-nusantara2.jpeg"
+                      class="w-full h-full object-cover"
+                      alt="Kantor Presiden Nusantara"
+                    />
+                    <!-- Caption Overlay -->
+                    <div
+                      class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent p-4 pt-16"
+                    >
+                      <h4 class="text-white font-semibold text-center mb-3">
+                        Kantor Presiden Nusantara
+                      </h4>
+                      <div class="flex justify-center">
+                        <button
+                          onclick="openImageModal(13)"
+                          class="inline-block bg-[#00ABE9] hover:bg-[#0094cc] text-white text-xs font-medium px-4 py-2 rounded-full transition-colors"
+                        >
+                          Detail gambar
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- New Slide: Gedung Istana Negara -->
+                <div class="swiper-slide">
+                  <div class="relative aspect-[4/3]">
+                    <img
+                      src="images/inovasi-berkelanjutan/gedung-istana-negara1.jpeg"
+                      class="w-full h-full object-cover"
+                      alt="Gedung Istana Negara dan Lapangan Upacara IKN"
+                    />
+                    <div
+                      class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent p-4 pt-16"
+                    >
+                      <h4 class="text-white font-semibold text-center mb-3">
+                        Gedung Istana Negara dan Lapangan Upacara IKN
+                      </h4>
+                      <div class="flex justify-center">
+                        <button
+                          onclick="openImageModal(10)"
+                          class="inline-block bg-[#00ABE9] hover:bg-[#0094cc] text-white text-xs font-medium px-4 py-2 rounded-full transition-colors"
+                        >
+                          Detail gambar
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Slide: Rumah Sakit Ibu dan Anak RSUP Persahabatan -->
+                <div class="swiper-slide">
+                  <div class="relative aspect-[4/3]">
+                    <img
+                      src="images/inovasi-berkelanjutan/rs-ibuanak1.jpeg"
+                      class="w-full h-full object-cover"
+                      alt="Rumah Sakit Ibu dan Anak RSUP Persahabatan"
+                    />
+                    <div
+                      class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent p-4 pt-16"
+                    >
+                      <h4 class="text-white font-semibold text-center mb-3">
+                        Rumah Sakit Ibu dan Anak RSUP Persahabatan
+                      </h4>
+                      <div class="flex justify-center">
+                        <button
+                          onclick="openImageModal(11)"
+                          class="inline-block bg-[#00ABE9] hover:bg-[#0094cc] text-white text-xs font-medium px-4 py-2 rounded-full transition-colors"
+                        >
+                          Detail gambar
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Navigation & Pagination (inside image, bottom right) -->
+              <!-- Navigation & Pagination (inside image, bottom right) -->
+              <div
+                class="absolute bottom-6 right-6 z-20 flex items-center gap-2 drop-shadow-md"
+              >
+                <button
+                  class="greenBuilding-prev text-white hover:text-white/80 transition-colors focus:outline-none"
+                >
+                  <svg
+                    class="w-6 h-6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M15 19l-7-7 7-7"
+                    />
+                  </svg>
+                </button>
+                <div
+                  class="greenBuilding-pagination text-white font-bold text-base select-none px-1 font-sans"
+                ></div>
+                <button
+                  class="greenBuilding-next text-white hover:text-white/80 transition-colors focus:outline-none"
+                >
+                  <svg
+                    class="w-6 h-6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Text Content -->
+          <div
+            class="space-y-5 text-sm md:text-base text-slate-700 leading-relaxed"
+          >
+            <p>
+              Sebagai implementasi keberlanjutan operasional, WIKA secara
+              konsisten meningkatkan portofolio bangunan yang terklasifikasi
+              sebagai bangunan hijau.
+            </p>
+
+            <p>
+              Dalam pelaksanaannya, WIKA mendukung pemenuhan persyaratan pemilik
+              proyek serta kepatuhan terhadap ketentuan dan standar sertifikasi
+              yang berlaku.
+            </p>
+
+            <p>
+              Bangunan hijau WIKA disertifikasi berdasarkan skema nasional dan
+              internasional yang diakui, antara lain Greenship dari Green
+              Building Council Indonesia dan Bangunan Gedung Hijau dari
+              Kementerian Pekerjaan Umum.
+            </p>
+
+            <!-- Table Share of Certified Buildings Portfolio -->
+            <div
+              class="mt-6 overflow-hidden rounded-lg shadow-md border border-gray-200"
+            >
+              <table class="w-full text-sm md:text-base">
+                <thead>
+                  <tr class="bg-[#00ABE9] text-white">
+                    <th
+                      colspan="4"
+                      class="py-3 px-4 text-center font-bold border-b border-white/20"
+                    >
+                      Share of Certified Buildings Portfolio (%)
+                    </th>
+                  </tr>
+                  <tr class="bg-[#00ABE9] text-white">
+                    <th
+                      class="py-3 px-2 text-center font-semibold border-r border-white/20 w-1/4"
+                    >
+                      2021
+                    </th>
+                    <th
+                      class="py-3 px-2 text-center font-semibold border-r border-white/20 w-1/4"
+                    >
+                      2022
+                    </th>
+                    <th
+                      class="py-3 px-2 text-center font-semibold border-r border-white/20 w-1/4"
+                    >
+                      2023
+                    </th>
+                    <th class="py-3 px-2 text-center font-semibold w-1/4">
+                      2024
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="bg-white">
+                  <tr>
+                    <td
+                      class="py-4 px-2 text-center font-bold text-slate-800 border-r border-gray-100"
+                    >
+                      0,00%
+                    </td>
+                    <td
+                      class="py-4 px-2 text-center font-bold text-slate-800 border-r border-gray-100"
+                    >
+                      1,22%
+                    </td>
+                    <td
+                      class="py-4 px-2 text-center font-bold text-slate-800 border-r border-gray-100"
+                    >
+                      5,00%
+                    </td>
+                    <td class="py-4 px-2 text-center font-bold text-slate-800">
+                      11,36%
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daftar Proyek Section -->
+        <div class="mt-24">
+          <h3
+            class="text-2xl md:text-3xl font-bold text-center text-slate-800 mb-12"
+          >
+            Daftar Proyek Bangunan Hijau Lainnya
+          </h3>
+
+          <div class="space-y-20">
+            <!-- Project 1: Gedung Financial Center Mandiri (Carousel) -->
+            <div
+              class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start"
+            >
+              <!-- Left: Carousel -->
+              <div class="relative">
+                <div
+                  class="swiper projectSwiper rounded-2xl overflow-hidden shadow-xl"
+                >
+                  <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                      <div class="relative aspect-[4/3]">
+                        <img
+                          src="images/inovasi-berkelanjutan/Gedung Financial Center Mandiri di Pantai Indah Kapuk 2.jpeg"
+                          class="w-full h-full object-cover"
+                          alt="Gedung Financial Center Mandiri"
+                        />
+                        <div
+                          class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-6 pt-20 pb-20"
+                        >
+                          <p class="text-white text-sm font-medium text-center">
+                            Gedung Financial Center Mandiri di Pantai Indah
+                            Kapuk 2
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Navigation Minimalis -->
+                <div
+                  class="absolute bottom-6 right-6 z-20 flex items-center gap-2 drop-shadow-md"
+                >
+                  <button
+                    class="project-prev text-white hover:text-white/80 transition-colors focus:outline-none"
+                  >
+                    <svg
+                      class="w-6 h-6"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M15 19l-7-7 7-7"
+                      />
+                    </svg>
+                  </button>
+                  <div
+                    class="project-pagination text-white font-bold text-base select-none px-1 font-sans"
+                  ></div>
+                  <button
+                    class="project-next text-white hover:text-white/80 transition-colors focus:outline-none"
+                  >
+                    <svg
+                      class="w-6 h-6"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M9 5l7 7-7 7"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right: Content -->
+              <div class="space-y-4">
+                <h4 class="text-xl font-bold text-slate-800">
+                  Gedung Financial Center Mandiri di Pantai Indah Kapuk 2
+                </h4>
+                <p class="text-xs text-slate-500 font-medium tracking-wide">
+                  PIK, Jakarta Utara • 2025 - 2027
+                </p>
+
+                <div class="text-sm text-slate-600 leading-relaxed space-y-4">
+                  <p>
+                    Proyek Mandiri PIK 2 memiliki area lansekap vegetasi yang
+                    terbebas dari bangunan sebagai ruang terbuka hijau (RTH),
+                    pengembangan tapak yang berkelanjutan melalui pemilihan
+                    lokasi di kawasan kota mandiri Pantai Indah Kapuk yang telah
+                    mengakomodir terhadap fasilitas umum, transportasi publik,
+                    dan jaringan pedestrian. Sistem manajemen air hujan
+                    menerapkan konsep zero run-off melalui kolam detensi yang
+                    dimanfaatkan sebagai sumber alternatif.
+                  </p>
+                  <p>
+                    Efisiensi Penerapan energi menjadi diadaptasi dengan
+                    penerapan analisis energi bangunan menggunakan simulasi
+                    (EnergyPlus dan Ecotect) untuk mengoptimalkan desain
+                    selubung bangunan, nilai OTTV, WWR, dan pencahayaan alami.
+                    Sistem tata udara juga sudah menggunakan chiller dengan part
+                    load paling efisien dan menggunakan refrigerant non CFC.
+                    Penggunaan energi terbarukan dengan solar panel pada 2 atap
+                    untuk menopang beban pencahayaan dan telah dilengkapi sensor
+                    cahaya pada penerangan siang hari.
+                  </p>
+                </div>
+
+                <div class="pt-4">
+                  <p class="text-xs font-bold text-slate-700 mb-2">
+                    Jenis Sertifikasi Proyek:
+                  </p>
+                  <div class="flex items-center gap-3">
+                    <img
+                      src="images/inovasi-berkelanjutan/Green Building Council Indonesia.png"
+                      class="w-10 h-10 object-contain"
+                      alt="GBCI Logo"
+                    />
+                    <div>
+                      <p class="text-sm font-bold text-slate-800">Platinum</p>
+                      <p class="text-xs text-slate-600">
+                        Green Building Council Indonesia
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 2: RS PON (Static) -->
+            <div
+              class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start"
+            >
+              <!-- Left: Image -->
+              <div
+                class="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-xl group"
+              >
+                <img
+                  src="images/inovasi-berkelanjutan/Rumah Sakit Pusat Otak Nasional - Jakarta.jpeg"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  alt="Rumah Sakit Pusat Otak Nasional"
+                />
+                <div
+                  class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-6 pt-20"
+                >
+                  <p class="text-white text-sm font-medium text-center">
+                    Rumah Sakit Pusat Otak Nasional - Jakarta
+                  </p>
+                  <p class="text-white/60 text-xs text-center mt-0.5">
+                    Rumah Sakit Pusat Otak Nasional - Jakarta
+                  </p>
+                </div>
+              </div>
+
+              <!-- Right: Content -->
+              <div class="space-y-4">
+                <h4 class="text-xl font-bold text-slate-800">
+                  Rumah Sakit Pusat Otak Nasional Prof. Dr. dr. Mahar Mardjono
+                  Jakarta
+                </h4>
+                <p class="text-xs text-slate-500 font-medium tracking-wide">
+                  MT Haryono St No.Kav.11, Cawang, Kramat Jati, East Jakarta
+                  City • 2023-2024
+                </p>
+
+                <div class="text-sm text-slate-600 leading-relaxed space-y-4">
+                  <p>
+                    Proyek Rumah Sakit Pusat Otak Nasional (RS PON) Jakarta,
+                    penerapan prinsip Green Building dan ESG diintegrasikan
+                    sejak tahap perencanaan hingga pelaksanaan konstruksi.
+                    Proyek ini menitikberatkan pada efisiensi sumber daya,
+                    keberlanjutan lingkungan, serta penciptaan lingkungan
+                    penyembuhan (healing environment) yang aman dan nyaman bagi
+                    pengguna.
+                  </p>
+                </div>
+
+                <div class="pt-4">
+                  <p class="text-xs font-bold text-slate-700 mb-2">
+                    Jenis Sertifikasi Proyek:
+                  </p>
+                  <div class="flex items-center gap-3">
+                    <img
+                      src="images/inovasi-berkelanjutan/Bangunan Gedung Hijau.png"
+                      class="w-10 h-10 object-contain"
+                      alt="BGH Logo"
+                    />
+                    <div>
+                      <p class="text-sm font-bold text-slate-800">
+                        Bangunan Gedung Hijau
+                      </p>
+                      <p class="text-xs text-slate-600">Madya</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 3: RSJPD Harapan Kita (Static) -->
+            <div
+              class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start"
+            >
+              <!-- Left: Image -->
+              <div
+                class="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-xl group"
+              >
+                <img
+                  src="images/inovasi-berkelanjutan/RSJPD Harapan Kita - Tokushukai.jpeg"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  alt="RSJPD Harapan Kita"
+                />
+                <div
+                  class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-6 pt-20"
+                >
+                  <p class="text-white text-sm font-medium text-center">
+                    RSJPD Harapan Kita - Tokushukai
+                  </p>
+                </div>
+              </div>
+
+              <!-- Right: Content -->
+              <div class="space-y-4">
+                <h4 class="text-xl font-bold text-slate-800">
+                  RSJPD Harapan Kita - Tokushukai
+                </h4>
+                <p class="text-xs text-slate-500 font-medium tracking-wide">
+                  Kec. Palmerah, Kota Jakarta Barat, Daerah Khusus Ibukota
+                  Jakarta • 2024-2026
+                </p>
+
+                <div class="text-sm text-slate-600 leading-relaxed space-y-4">
+                  <p>
+                    Proyek Rumah Sakit Pusat Otak Nasional (RS PON) Jakarta,
+                    penerapan prinsip Green Building dan ESG diintegrasikan
+                    sejak tahap perencanaan hingga pelaksanaan konstruksi.
+                    Proyek ini menitikberatkan pada efisiensi sumber daya,
+                    keberlanjutan lingkungan, serta penciptaan lingkungan
+                    penyembuhan (healing environment) yang aman dan nyaman bagi
+                    pengguna.
+                  </p>
+                </div>
+
+                <div class="pt-4">
+                  <p class="text-xs font-bold text-slate-700 mb-2">
+                    Jenis Sertifikasi Proyek:
+                  </p>
+                  <div class="flex items-center gap-3">
+                    <img
+                      src="images/inovasi-berkelanjutan/Bangunan Gedung Hijau.png"
+                      class="w-10 h-10 object-contain"
+                      alt="BGH Logo"
+                    />
+                    <div>
+                      <p class="text-sm font-bold text-slate-800">
+                        Bangunan Gedung Hijau
+                      </p>
+                      <p class="text-xs text-slate-600">Madya</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scripts for Project Swiper -->
+        <script>
+          document.addEventListener("DOMContentLoaded", function () {
+            // Project Swiper (Wait for library to load)
+            const initProjectSwiper = () => {
+              if (
+                document.querySelector(".projectSwiper") &&
+                typeof Swiper !== "undefined"
+              ) {
+                new Swiper(".projectSwiper", {
+                  slidesPerView: 1,
+                  spaceBetween: 0,
+                  loop: true,
+                  speed: 600,
+                  navigation: {
+                    nextEl: ".project-next",
+                    prevEl: ".project-prev",
+                  },
+                  pagination: {
+                    el: ".project-pagination",
+                    type: "fraction",
+                  },
+                });
+              } else {
+                setTimeout(initProjectSwiper, 100);
+              }
+            };
+            initProjectSwiper();
+          });
+        </script>
+      </div>
+      <img
+        src="images/inovasi-berkelanjutan/bg-icon.png"
+        class="absolute bottom-0 right-0 z-0 pointer-events-none max-w-[30%] opacity-80"
+        alt="Background Icon"
+      />
+    </main>
+
+    <!-- Portfolio Berkelanjutan Section -->
+    <div class="w-full bg-[#102d5e] py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-bold text-white text-center mb-12">
+          Portfolio Berkelanjutan
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+          <!-- Left: WIKA Gedung -->
+          <div class="space-y-6">
+            <!-- Carousel Card -->
+            <div
+              class="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl group"
+            >
+              <div class="swiper portfolioSwiper1 w-full h-full">
+                <div class="swiper-wrapper">
+                  <!-- Slide 1 -->
+                  <div class="swiper-slide relative">
+                    <img
+                      src="images/inovasi-berkelanjutan/WIKA Gedung - Modular Industri.jpeg"
+                      class="w-full h-full object-cover"
+                      alt="WIKA Gedung - Modular Industri"
+                    />
+                    <!-- Overlay -->
+                    <div
+                      class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+                    >
+                      <div
+                        class="absolute bottom-0 inset-x-0 p-6 flex flex-col items-center justify-end h-full pb-16"
+                      >
+                        <p
+                          class="text-white font-bold text-center mb-4 text-shadow-sm"
+                        >
+                          WIKA Gedung - Modular Industri
+                        </p>
+                        <button
+                          onclick="openImageModal(7)"
+                          class="bg-[#0ea5e9] hover:bg-[#0284c7] text-white text-xs font-bold px-6 py-2 rounded-full transition-colors shadow-lg"
+                        >
+                          Detail gambar
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Nav -->
+                <div
+                  class="absolute bottom-4 right-4 z-20 flex items-center gap-2"
+                >
+                  <button class="port1-prev text-white hover:text-white/80">
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M15 19l-7-7 7-7"
+                      />
+                    </svg>
+                  </button>
+                  <div class="port1-pag text-white text-xs font-bold"></div>
+                  <button class="port1-next text-white hover:text-white/80">
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9 5l7 7-7 7"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- Description -->
+            <p class="text-white/90 text-sm leading-relaxed text-justify">
+              WIKA Gedung melalui Unit Bisnis Sistem Konstruksi Modular
+              berkomitmen menghadirkan inovasi berkelanjutan untuk mendukung
+              pengurangan emisi karbon dan pencapaian Emisi Nol Bersih. Salah
+              satu inovasi unggulan adalah sistem konstruksi modular PPVC
+              (Prefabricated Prefinished Volumetric Construction), di mana
+              komponen bangunan dirakit di luar lokasi sebelum dipasang di
+              proyek. Metode ini meningkatkan efisiensi waktu dan biaya,
+              sekaligus mengurangi limbah konstruksi dan emisi karbon, sehingga
+              menjadi strategi penting dalam pembangunan berkelanjutan di
+              industri konstruksi.
+            </p>
+          </div>
+
+          <!-- Right: WIKA Beton -->
+          <div class="space-y-6">
+            <!-- Carousel Card -->
+            <div
+              class="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl group"
+            >
+              <div class="swiper portfolioSwiper2 w-full h-full">
+                <div class="swiper-wrapper">
+                  <!-- Slide 1 -->
+                  <div class="swiper-slide relative">
+                    <img
+                      src="images/inovasi-berkelanjutan/WIKA Beton - Inovasi Material dan Proses Produksi.jpeg"
+                      class="w-full h-full object-cover"
+                      alt="WIKA Beton - Inovasi Material"
+                    />
+                    <!-- Overlay -->
+                    <div
+                      class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+                    >
+                      <div
+                        class="absolute bottom-0 inset-x-0 p-6 flex flex-col items-center justify-end h-full pb-16"
+                      >
+                        <p
+                          class="text-white font-bold text-center mb-4 text-shadow-sm"
+                        >
+                          WIKA Beton - Inovasi Material dan Proses Produksi
+                        </p>
+                        <button
+                          onclick="openImageModal(8)"
+                          class="bg-[#0ea5e9] hover:bg-[#0284c7] text-white text-xs font-bold px-6 py-2 rounded-full transition-colors shadow-lg"
+                        >
+                          Detail gambar
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="swiper-slide relative">
+                    <img
+                      src="images/inovasi-berkelanjutan/sumur-resapan.png"
+                      class="w-full h-full object-cover"
+                      alt="Sumur Resapan"
+                    />
+                    <div
+                      class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+                    >
+                      <div
+                        class="absolute bottom-0 inset-x-0 p-6 flex flex-col items-center justify-end h-full pb-16"
+                      >
+                        <p
+                          class="text-white font-bold text-center mb-4 text-shadow-sm"
+                        >
+                          Sumur Resapan
+                        </p>
+                        <button
+                          onclick="openImageModal(12)"
+                          class="bg-[#0ea5e9] hover:bg-[#0284c7] text-white text-xs font-bold px-6 py-2 rounded-full transition-colors shadow-lg"
+                        >
+                          Detail gambar
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Nav -->
+                <div
+                  class="absolute bottom-4 right-4 z-20 flex items-center gap-2"
+                >
+                  <button class="port2-prev text-white hover:text-white/80">
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M15 19l-7-7 7-7"
+                      />
+                    </svg>
+                  </button>
+                  <div class="port2-pag text-white text-xs font-bold"></div>
+                  <button class="port2-next text-white hover:text-white/80">
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9 5l7 7-7 7"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- Description -->
+            <p class="text-white/90 text-sm leading-relaxed text-justify">
+              WIKA Beton, sebagai salah satu anak usaha WIKA Group, memiliki
+              berbagai produk berkelanjutan seperti PC Spun Piles
+              (tersertifikasi EPD dan GSE), beton porous, geopolimer, modular
+              sabo dam, tetrapod, serta rumah pracetak. Produk-produk tersebut
+              diproduksi dengan menerapkan Green Manufacturing Process melalui
+              penggunaan material ramah lingkungan seperti semen PCC, fly ash,
+              GGBFS, dan material substitusi lainnya untuk menekan emisi CO2,
+              selama proses manufaktur. Selain itu, beberapa pabrik telah
+              memanfaatkan energi terbarukan berupa panel surya guna mengurangi
+              ketergantungan pada energi konvensional.
+            </p>
+            <div class="pt-2">
+              <button
+                onclick="openPdfModal()"
+                class="inline-block bg-[#0ea5e9] hover:bg-[#0284c7] text-white text-sm font-bold px-6 py-3 rounded-md transition-colors shadow-lg"
+              >
+                Lihat Daftar Produk Keberlanjutan
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Portfolio Swiper 1 (WIKA Gedung)
+        const initPortfolio1 = () => {
+          if (document.querySelector(".portfolioSwiper1")) {
+            new Swiper(".portfolioSwiper1", {
+              slidesPerView: 1,
+              spaceBetween: 0,
+              loop: true,
+              navigation: { nextEl: ".port1-next", prevEl: ".port1-prev" },
+              pagination: { el: ".port1-pag", type: "fraction" },
+            });
+          } else {
+            setTimeout(initPortfolio1, 100);
+          }
+        };
+        initPortfolio1();
+
+        // Portfolio Swiper 2 (WIKA Beton)
+        const initPortfolio2 = () => {
+          if (document.querySelector(".portfolioSwiper2")) {
+            new Swiper(".portfolioSwiper2", {
+              slidesPerView: 1,
+              spaceBetween: 0,
+              loop: true,
+              navigation: { nextEl: ".port2-next", prevEl: ".port2-prev" },
+              pagination: { el: ".port2-pag", type: "fraction" },
+            });
+          } else {
+            setTimeout(initPortfolio2, 100);
+          }
+        };
+        initPortfolio2();
+      });
+    </script>
+
+    <!-- PDF Modal -->
+    <div id="pdfModal" class="fixed inset-0 z-[100] hidden">
+      <!-- Backdrop -->
+      <div
+        class="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        onclick="closePdfModal()"
+      ></div>
+
+      <!-- Modal Container -->
+      <div
+        class="relative z-10 flex items-center justify-center min-h-screen p-4"
+      >
+        <div
+          class="bg-white rounded-2xl overflow-hidden w-full max-w-5xl max-h-[90vh] flex flex-col shadow-2xl"
+        >
+          <!-- Header -->
+          <div
+            class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-gradient-to-r from-[#102d5e] to-[#1e4a8a]"
+          >
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center"
+              >
+                <svg
+                  class="w-5 h-5 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                  />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-bold text-lg">
+                  Daftar Produk Keberlanjutan
+                </h3>
+                <p class="text-white/70 text-sm">
+                  WIKA Beton Sustainable Product
+                </p>
+              </div>
+            </div>
+            <button
+              onclick="closePdfModal()"
+              class="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <!-- PDF Viewer -->
+          <div
+            class="flex-1 overflow-hidden bg-slate-100"
+            style="min-height: 60vh"
+          >
+            <iframe
+              id="pdfViewer"
+              src=""
+              class="w-full h-full"
+              style="min-height: 60vh"
+              frameborder="0"
+            >
+            </iframe>
+          </div>
+
+          <!-- Footer with Download Button -->
+          <div
+            class="flex items-center justify-between px-6 py-4 border-t border-slate-200 bg-slate-50"
+          >
+            <p class="text-sm text-slate-600">
+              <svg
+                class="w-4 h-4 inline-block mr-1 text-slate-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+              Klik tombol di samping untuk mengunduh dokumen
+            </p>
+            <a
+              href="images/inovasi-berkelanjutan/WIKA Beton Sustainable Product.pdf"
+              download="WIKA Beton Sustainable Product.pdf"
+              class="inline-flex items-center gap-2 bg-[#0ea5e9] hover:bg-[#0284c7] text-white font-bold px-6 py-3 rounded-lg transition-colors shadow-lg"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                />
+              </svg>
+              Download PDF
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // PDF Modal Functions
+      function openPdfModal() {
+        const modal = document.getElementById("pdfModal");
+        const pdfViewer = document.getElementById("pdfViewer");
+        pdfViewer.src =
+          "images/inovasi-berkelanjutan/WIKA Beton Sustainable Product.pdf";
+        modal.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closePdfModal() {
+        const modal = document.getElementById("pdfModal");
+        const pdfViewer = document.getElementById("pdfViewer");
+        modal.classList.add("hidden");
+        pdfViewer.src = "";
+        document.body.style.overflow = "";
+      }
+
+      // Close modal on Escape key
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closePdfModal();
+        }
+      });
+    </script>
+
+    <!-- Detail Image Modal -->
+    <div id="imageDetailModal" class="fixed inset-0 z-[100] hidden">
+      <!-- Backdrop -->
+      <div
+        class="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        onclick="closeImageModal()"
+      ></div>
+
+      <!-- Modal Container -->
+      <div
+        class="relative z-10 flex items-center justify-center min-h-screen p-4"
+      >
+        <div
+          class="bg-white rounded-2xl overflow-hidden w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl"
+        >
+          <!-- Fixed Header: Image Swiper -->
+          <div class="relative flex-shrink-0 h-64 md:h-80 bg-slate-100">
+            <div class="swiper modalImageSwiper w-full h-full">
+              <div class="swiper-wrapper" id="modalImageWrapper">
+                <!-- Slides will be injected here -->
+              </div>
+              <!-- Navigation -->
+              <div
+                class="absolute inset-y-0 left-0 z-20 flex items-center pl-2"
+              >
+                <button
+                  class="modal-prev w-10 h-10 rounded-full bg-white/30 backdrop-blur-sm hover:bg-white/50 text-white flex items-center justify-center transition-all focus:outline-none"
+                >
+                  <svg
+                    class="w-6 h-6"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 19l-7-7 7-7"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div
+                class="absolute inset-y-0 right-0 z-20 flex items-center pr-2"
+              >
+                <button
+                  class="modal-next w-10 h-10 rounded-full bg-white/30 backdrop-blur-sm hover:bg-white/50 text-white flex items-center justify-center transition-all focus:outline-none"
+                >
+                  <svg
+                    class="w-6 h-6"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <!-- Pagination -->
+              <div
+                class="modal-pagination absolute bottom-4 left-0 right-0 flex justify-center z-20 gap-2"
+              ></div>
+            </div>
+
+            <!-- Close Button -->
+            <button
+              onclick="closeImageModal()"
+              class="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-600 flex items-center justify-center transition-colors shadow-lg"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Scrollable Content -->
+          <div class="flex-1 overflow-y-auto p-6">
+            <h2
+              id="modalTitle"
+              class="text-2xl md:text-3xl font-bold text-slate-800 mb-2"
+            ></h2>
+            <p id="modalLocation" class="text-sm text-slate-500 mb-4"></p>
+
+            <p
+              id="modalDescription"
+              class="text-slate-700 text-sm md:text-base leading-relaxed mb-6"
+            ></p>
+
+            <!-- Certification Badges -->
+            <div
+              id="modalCertificationSection"
+              class="flex items-center gap-4 flex-wrap"
+            >
+              <div class="flex items-center gap-3" id="modalLogos">
+                <!-- Logo 1 -->
+                <div class="w-12 h-12 flex items-center justify-center">
+                  <img
+                    id="modalLogo1"
+                    src="images/inovasi-berkelanjutan/Bangunan Gedung Hijau.png"
+                    class="w-12 h-12 object-contain"
+                    alt="Logo 1"
+                  />
+                </div>
+                <!-- Logo 2 -->
+                <div class="w-12 h-12 flex items-center justify-center">
+                  <img
+                    id="modalLogo2"
+                    src="images/inovasi-berkelanjutan/pu.png"
+                    class="w-12 h-12 object-contain"
+                    alt="Logo 2"
+                  />
+                </div>
+                <!-- Logo 3 (optional) -->
+                <div
+                  id="modalLogo3Container"
+                  class="w-12 h-12 flex items-center justify-center hidden"
+                >
+                  <img
+                    id="modalLogo3"
+                    src=""
+                    class="w-12 h-12 object-contain"
+                    alt="Logo 3"
+                  />
+                </div>
+              </div>
+              <div id="modalCertText" class="text-sm">
+                <p id="modalCertYear" class="font-bold text-slate-800"></p>
+                <p id="modalCertName" class="text-slate-600">
+                  Sertifikasi Bangunan Gedung Hijau (BGH)
+                </p>
+                <p id="modalCertOrg" class="text-slate-500 text-xs">
+                  Kementerian Pekerjaan Umum Republik Indonesia
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fixed Footer -->
+          <div class="flex-shrink-0 bg-white border-t border-slate-100 p-4">
+            <div class="w-full h-2 md:h-3 rounded-full bg-[#86efac]"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Swiper Script for Green Building Carousel -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+      // Modal Data
+      const buildingData = {
+        1: {
+          images: [
+            "images/inovasi-berkelanjutan/pembangunan-berkelanjutan/IMG-20250227-WA0033.jpg",
+            "images/inovasi-berkelanjutan/pembangunan-berkelanjutan/IMG-20250227-WA0035.jpg",
+          ],
+          title: "Refuse-Derived Fuel (RDF) Rorotan",
+          location: "Rorotan, Cilincing, Jakarta Utara",
+          description:
+            "Project RDF Rorotan dikembangkan sebagai alternatif strategis untuk mengurangi volume sampah yang selama ini bergantung pada pembuangan akhir di TPA. Melalui teknologi pengolahan sampah menjadi Refuse Derived Fuel (RDF), proyek ini mengonversi sampah residu menjadi sumber daya bernilai tambah, sehingga mendorong penerapan ekonomi sirkular dan mengurangi beban lingkungan dari timbunan sampah.<br><br>Selain menghasilkan manfaat lingkungan, RDF Rorotan juga menjadi langkah penting dalam memperkuat sistem pengelolaan sampah di Provinsi DKI Jakarta agar lebih terintegrasi, modern, dan berkelanjutan. Inisiatif ini selaras dengan arah kebijakan nasional dan daerah, khususnya dalam upaya pengurangan sampah, pencapaian target net zero emission, serta percepatan implementasi kebijakan Waste to Energy sebagai bagian dari transisi menuju pengelolaan sampah yang lebih efisien dan rendah emisi.",
+          certYear: "2024 - 2025",
+          logos: {
+            logo1: "images/inovasi-berkelanjutan/icon/E_WEB_07.png",
+            logo2: "images/inovasi-berkelanjutan/icon/E_WEB_12.png",
+            certName: "Sustainable Development Goals",
+            certOrg:
+              "SDG 7: Affordable and Clean Energy • SDG 12: Responsible Consumption and Production",
+          },
+          hideCertification: true,
+        },
+        2: {
+          images: [
+            "images/kebijakan-wika/Container-9.png",
+            "images/inovasi-berkelanjutan/Gedung Financial Center Mandiri di Pantai Indah Kapuk 2.jpeg",
+          ],
+          title: "Green Building Project",
+          location: "Jakarta, Indonesia • 2023 - 2024",
+          description:
+            "Proyek konstruksi bangunan hijau yang mengintegrasikan teknologi ramah lingkungan dan sistem pengelolaan energi yang efisien untuk mendukung pembangunan berkelanjutan.",
+          certYear: "Pratama - 2024",
+        },
+        3: {
+          images: [
+            "images/inovasi-berkelanjutan/pembangunan-berkelanjutan/jakarta-sewerage/1.jpeg",
+            "images/inovasi-berkelanjutan/pembangunan-berkelanjutan/jakarta-sewerage/2.jpeg",
+            "images/inovasi-berkelanjutan/pembangunan-berkelanjutan/jakarta-sewerage/3.jpeg",
+            "images/inovasi-berkelanjutan/pembangunan-berkelanjutan/jakarta-sewerage/4.jpeg",
+            "images/inovasi-berkelanjutan/pembangunan-berkelanjutan/jakarta-sewerage/5.jpeg",
+          ],
+          title: "Jakarta Sewerage System",
+          location: "Pluit, Kecamatan Penjaringan, Jakarta Utara",
+          description:
+            "Proyek Jakarta Sewerage System (JSS) merupakan inisiatif strategis untuk memperkuat sistem pengelolaan air limbah domestik di DKI Jakarta guna meningkatkan kualitas lingkungan perairan dan memperluas akses sanitasi yang aman bagi masyarakat. Melalui pembangunan jaringan perpipaan, fasilitas pengolahan air limbah, serta penguatan sistem layanan, JSS membantu mengurangi pembuangan limbah cair yang tidak terolah ke saluran, sungai, dan badan air, sehingga berkontribusi langsung pada perbaikan kualitas air permukaan, kesehatan lingkungan, dan kenyamanan hidup perkotaan.<br><br>Selain meningkatkan layanan sanitasi, JSS juga mendukung agenda NCICD (National Capital Integrated Coastal Development) dengan memperbaiki kualitas air yang bermuara ke wilayah pesisir Jakarta. Dengan berkurangnya beban pencemaran dari hulu (kawasan permukiman dan perkotaan), program pengendalian dan pemulihan lingkungan pesisir menjadi lebih efektif, termasuk dalam menjaga ekosistem perairan serta menekan risiko dampak kesehatan dan lingkungan akibat pencemaran.",
+          certYear: "2023 - 2027",
+          logos: {
+            logo1: "images/inovasi-berkelanjutan/icon/E-WEB-Goal-06.png",
+            logo2: "images/inovasi-berkelanjutan/icon/E-WEB-Goal-11.png",
+            certName: "Sustainable Development Goals",
+            certOrg:
+              "SDG 6: Clean Water and Sanitation • SDG 11: Sustainable Cities and Communities",
+          },
+          hideCertification: true,
+        },
+        4: {
+          images: [
+            "images/kebijakan-wika/Container-2.png",
+            "images/inovasi-berkelanjutan/RSJPD Harapan Kita - Tokushukai.jpeg",
+          ],
+          title: "Eco-Friendly Building",
+          location: "Bandung, Jawa Barat • 2023 - 2024",
+          description:
+            "Gedung dengan desain ramah lingkungan yang mengutamakan efisiensi energi dan pengelolaan air yang berkelanjutan.",
+          certYear: "Utama - 2024",
+        },
+        5: {
+          images: [
+            "images/kebijakan-wika/Container-4.png",
+            "images/inovasi-berkelanjutan/WIKA Gedung - Modular Industri.jpeg",
+          ],
+          title: "Green Infrastructure",
+          location: "Semarang, Jawa Tengah • 2022 - 2024",
+          description:
+            "Infrastruktur hijau yang mendukung pengembangan kota berkelanjutan dengan integrasi ruang terbuka hijau.",
+          certYear: "Pratama - 2024",
+        },
+        6: {
+          images: [
+            "images/inovasi-berkelanjutan/hero-image.jpeg",
+            "images/inovasi-berkelanjutan/WIKA Beton - Inovasi Material dan Proses Produksi.jpeg",
+          ],
+          title: "Sustainable Development",
+          location: "Makassar, Sulawesi Selatan • 2023 - 2025",
+          description:
+            "Pengembangan kawasan berkelanjutan dengan fokus pada efisiensi energi dan pengelolaan lingkungan yang bertanggung jawab.",
+          certYear: "Madya - 2025",
+        },
+        7: {
+          images: [
+            "images/inovasi-berkelanjutan/WIKA Gedung - Modular Industri.jpeg",
+            "images/inovasi-berkelanjutan/modular-industri/Modular Pit Building - Mandalika.jpeg",
+            "images/inovasi-berkelanjutan/modular-industri/RS Modular Tanjung Duren.jpeg",
+          ],
+          title: "WIKA Gedung - Modular Industri",
+          location: "Inovasi Teknologi Konstruksi",
+          description:
+            "WIKA Gedung melalui Unit Bisnis Sistem Konstruksi Modular berkomitmen menghadirkan inovasi berkelanjutan untuk mendukung pengurangan emisi karbon dan pencapaian Emisi Nol Bersih. Salah satu inovasi unggulan adalah sistem konstruksi modular PPVC (Prefabricated Prefinished Volumetric Construction).",
+          certYear: "Modular Construction",
+        },
+        8: {
+          images: [
+            "images/inovasi-berkelanjutan/WIKA Beton - Inovasi Material dan Proses Produksi.jpeg",
+            "images/inovasi-berkelanjutan/inovasi-material/WhatsApp Image 2026-01-27 at 10.01.17 (1).jpeg",
+            "images/inovasi-berkelanjutan/inovasi-material/WhatsApp Image 2026-01-27 at 10.01.18 (1).jpeg",
+            "images/inovasi-berkelanjutan/inovasi-material/WhatsApp Image 2026-01-27 at 10.01.18 (2).jpeg",
+            "images/inovasi-berkelanjutan/inovasi-material/WhatsApp Image 2026-01-27 at 10.01.18.jpeg",
+            "images/inovasi-berkelanjutan/inovasi-material/WhatsApp Image 2026-01-27 at 10.01.19 (1).jpeg",
+            "images/inovasi-berkelanjutan/inovasi-material/WhatsApp Image 2026-01-27 at 10.01.19.jpeg",
+          ],
+          title: "WIKA Beton - Inovasi Material dan Proses Produksi",
+          location: "Inovasi Material Berkelanjutan",
+          description:
+            "WIKA Beton memiliki berbagai produk berkelanjutan seperti PC Spun Piles (tersertifikasi EPD dan GSE), beton porous, geopolimer, modular sabo dam, tetrapod, serta rumah pracetak. Produk-produk tersebut diproduksi dengan menerapkan Green Manufacturing Process.",
+          certYear: "Green Product",
+        },
+        9: {
+          images: [
+            "images/inovasi-berkelanjutan/pembangunan-berkelanjutan/Bendungan Lausimeme/2025-11-24-A.jpg",
+            "images/inovasi-berkelanjutan/pembangunan-berkelanjutan/Bendungan Lausimeme/2025-11-24-B.jpg",
+            "images/inovasi-berkelanjutan/pembangunan-berkelanjutan/Bendungan Lausimeme/2025-11-24-E.jpg",
+            "images/inovasi-berkelanjutan/pembangunan-berkelanjutan/Bendungan Lausimeme/2025-11-25-A.jpg",
+            "images/inovasi-berkelanjutan/pembangunan-berkelanjutan/Bendungan Lausimeme/2025-11-25-C.jpg",
+          ],
+          title: "Bendungan Lausimeme",
+          location: "Kabupaten Deli Serdang, Sumatera Utara",
+          description:
+            "Proyek Bendungan Lausimeme dibangun sebagai infrastruktur strategis untuk memperkuat ketahanan air dan mengurangi risiko bencana hidrometeorologi di wilayah Kota Medan dan sekitarnya. Keberadaan bendungan ini memastikan ketersediaan air baku yang lebih stabil dan kontinyu sehingga kebutuhan air sehari-hari masyarakat dapat terpenuhi secara lebih andal, terutama pada periode kering atau saat fluktuasi debit sungai terjadi.<br><br>Selain fungsi penyediaan air, Bendungan Lausimeme juga berperan penting dalam pengendalian banjir Kota Medan melalui pengaturan aliran dan tampungan air, sehingga puncak debit saat hujan lebat dapat dikelola untuk menurunkan risiko genangan dan kerugian sosial-ekonomi. Dari sisi energi, bendungan ini mendukung transisi energi dengan rencana pemanfaatan pembangkit listrik tenaga air (PLTA) berkapasitas sekitar 2,8 MW, yang dapat menambah pasokan listrik berbasis energi terbarukan.",
+          certYear: "2017 - 2025",
+          logos: {
+            logo1: "images/inovasi-berkelanjutan/icon/E-WEB-Goal-06.png",
+            logo2: "images/inovasi-berkelanjutan/icon/E_WEB_07.png",
+            logo3: "images/inovasi-berkelanjutan/icon/E-WEB-Goal-11.png",
+            certName: "Sustainable Development Goals",
+            certOrg: "SDG 6, 7, 11",
+          },
+          hideCertification: true,
+        },
+        10: {
+          images: [
+            "images/inovasi-berkelanjutan/gedung-istana-negara1.jpeg",
+            "images/inovasi-berkelanjutan/gedung-istana-negara2.jpeg",
+          ],
+          title: "Gedung Istana Negara dan Lapangan Upacara IKN",
+          location:
+            "Kec. Sepaku , Kab. Penajam Paser Utara, Kalimantan Timur • 2022 - 2024",
+          description:
+            "Penerapan keberlanjutan berupa penerapan desain perencanaan dan pelaksanaan mengacu pada sertifikasi BGH Kementrian PU, dimana Proyek Istana Negara dan Lapangan Upacara mengacu ke BGH tingkat UTAMA dimana dalam perencanaan dan pelaksanaan memperhatikan aspek keberlanjutan.",
+          certYear: "Utama - 2024",
+        },
+        11: {
+          images: [
+            "images/inovasi-berkelanjutan/rs-ibuanak1.jpeg",
+            "images/inovasi-berkelanjutan/rs-ibuanak2.jpeg",
+            "images/inovasi-berkelanjutan/rs-ibuanak3.jpeg",
+          ],
+          title: "Rumah Sakit Ibu dan Anak RSUP Persahabatan",
+          location:
+            "Kec. Pulo Gadung, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta",
+          description:
+            "Proyek RSUP Persahabatan menerapkan pengembangan tapak yang berkelanjutan melalui pemilihan lokasi di kawasan perkotaan dengan aksesibilitas tinggi terhadap fasilitas umum, transportasi publik, dan jaringan pedestrian. Desain lansekap menyediakan area hijau yang signifikan, mencakup Green Basic Area dan planter box dalam bangunan, serta penggunaan vegetasi lokal dengan kanopi peneduh untuk meningkatkan mikroklimat dan mengurangi efek urban heat island. Sistem manajemen air hujan menerapkan konsep zero run-off melalui rainwater tank, sumur resapan, dan kolam resapan.",
+          certYear: "Gold - 2024",
+          logos: {
+            logo1:
+              "images/inovasi-berkelanjutan/Green Building Council Indonesia.png",
+            logo2: "images/inovasi-berkelanjutan/logo-rs.png",
+            certName: "Green Building Council Indonesia",
+            certOrg: "GBCI Certification",
+          },
+        },
+        12: {
+          images: ["images/inovasi-berkelanjutan/sumur-resapan.png"],
+          title: "Sumur Resapan (Infiltration Wells)",
+          location: "Inovasi Lingkungan",
+          description:
+            '<p class="mb-4">Infiltration wells are infrastructure that function to collect rainwater and absorb it into the ground.</p><p class="font-semibold mb-2">Benefits:</p><ul class="list-disc pl-5 space-y-1"><li>Collect, store, and increase groundwater reserves.</li><li>Reduce rainwater runoff into drainage channels</li><li>Reduce erosion and withstand seawater intrusion for areas adjacent to coastal areas.</li><li>Prevent land subsidence and reduce groundwater pollution concentrations.</li></ul>',
+          certYear: "Green Infrastructure",
+        },
+        13: {
+          images: [
+            "images/inovasi-berkelanjutan/kantor-presiden-nusantara2.jpeg",
+          ],
+          title: "Kantor Presiden Nusantara",
+          location: "Ibu Kota Nusantara (IKN), Kalimantan Timur",
+          description:
+            "Proyek Kantor Presiden Nusantara merupakan bagian dari pembangunan Ibu Kota Nusantara (IKN) yang menerapkan prinsip-prinsip bangunan hijau dan berkelanjutan. Desain arsitektur mengintegrasikan elemen alam dan teknologi ramah lingkungan untuk menciptakan ruang kerja yang efisien dan nyaman.",
+          certYear: "IKN - 2024",
+        },
+        14: {
+          images: ["images/kebijakan-wika/Container.png"],
+          title: "Sustainable Construction",
+          location: "Indonesia",
+          description:
+            "Konstruksi berkelanjutan yang mengutamakan penggunaan material ramah lingkungan, efisiensi energi, dan pengelolaan limbah konstruksi yang bertanggung jawab.",
+          certYear: "2024",
+        },
+      };
+
+      let modalSwiperInstance = null;
+
+      // Default logos configuration
+      const defaultLogos = {
+        logo1: "images/inovasi-berkelanjutan/Bangunan Gedung Hijau.png",
+        logo2: "images/inovasi-berkelanjutan/pu.png",
+        certName: "Sertifikasi Bangunan Gedung Hijau (BGH)",
+        certOrg: "Kementerian Pekerjaan Umum Republik Indonesia",
+      };
+
+      // Open Modal Function
+      function openImageModal(slideIndex) {
+        const data = buildingData[slideIndex];
+        if (data) {
+          // Set Text Content
+          document.getElementById("modalTitle").textContent = data.title;
+          document.getElementById("modalLocation").textContent = data.location;
+          document.getElementById("modalDescription").innerHTML =
+            data.description;
+          document.getElementById("modalCertYear").textContent = data.certYear;
+
+          // Update logos - use custom logos if defined, otherwise use defaults
+          const logos = data.logos || defaultLogos;
+          document.getElementById("modalLogo1").src = logos.logo1;
+          document.getElementById("modalLogo2").src = logos.logo2;
+          document.getElementById("modalCertName").textContent = logos.certName;
+          document.getElementById("modalCertOrg").textContent = logos.certOrg;
+
+          // Handle optional logo3
+          const logo3Container = document.getElementById("modalLogo3Container");
+          if (logos.logo3) {
+            document.getElementById("modalLogo3").src = logos.logo3;
+            logo3Container.classList.remove("hidden");
+          } else {
+            logo3Container.classList.add("hidden");
+          }
+
+          // Hide or show certification text based on hideCertification property
+          // Keep logos visible and position them on the right if hideCertification is true
+          const certSection = document.getElementById(
+            "modalCertificationSection",
+          );
+          const certText = document.getElementById("modalCertText");
+          const modalLogos = document.getElementById("modalLogos");
+
+          if (data.hideCertification) {
+            certText.style.display = "none";
+            certSection.classList.remove("items-center");
+            certSection.classList.add("justify-end");
+            modalLogos.classList.add("ml-auto");
+          } else {
+            certText.style.display = "block";
+            certSection.classList.add("items-center");
+            certSection.classList.remove("justify-end");
+            modalLogos.classList.remove("ml-auto");
+          }
+
+          // Populate Images
+          const wrapper = document.getElementById("modalImageWrapper");
+          wrapper.innerHTML = ""; // Clear previous slides
+
+          if (Array.isArray(data.images)) {
+            data.images.forEach((imgSrc) => {
+              const slide = document.createElement("div");
+              slide.classList.add("swiper-slide", "bg-slate-200");
+              slide.innerHTML = `<img src="${imgSrc}" class="w-full h-full object-cover" alt="${data.title}">`;
+              wrapper.appendChild(slide);
+            });
+          }
+
+          document
+            .getElementById("imageDetailModal")
+            .classList.remove("hidden");
+          document.body.style.overflow = "hidden";
+
+          // Initialize or Update Swiper
+          if (modalSwiperInstance) {
+            modalSwiperInstance.destroy(true, true);
+            modalSwiperInstance = null;
+          }
+
+          modalSwiperInstance = new Swiper(".modalImageSwiper", {
+            slidesPerView: 1,
+            spaceBetween: 0,
+            loop: data.images.length > 1,
+            speed: 500,
+            effect: "fade",
+            fadeEffect: {
+              crossFade: true,
+            },
+            navigation: {
+              nextEl: ".modal-next",
+              prevEl: ".modal-prev",
+            },
+            pagination: {
+              el: ".modal-pagination",
+              clickable: true,
+              dynamicBullets: true,
+            },
+          });
+        }
+      }
+
+      // Close Modal Function
+      function closeImageModal() {
+        document.getElementById("imageDetailModal").classList.add("hidden");
+        document.body.style.overflow = "auto";
+      }
+
+      // Close on Escape key
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeImageModal();
+        }
+      });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        // Green Building Swiper
+        if (document.querySelector(".greenBuildingSwiper")) {
+          const greenBuildingSwiper = new Swiper(".greenBuildingSwiper", {
+            slidesPerView: 1,
+            spaceBetween: 0,
+            loop: true,
+            speed: 500,
+            navigation: {
+              nextEl: ".greenBuilding-next",
+              prevEl: ".greenBuilding-prev",
+            },
+            pagination: {
+              el: ".greenBuilding-pagination",
+              type: "fraction",
+            },
+          });
+        }
+      });
+    </script>
+
+    <!-- New Hero Section: Pembangunan yang Mendukung Tujuan Keberlanjutan -->
+    <section
+      class="w-full py-16 md:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden"
+      style="
+        background: linear-gradient(
+          156.37deg,
+          #f9fafb 15.24%,
+          rgba(255, 255, 255, 0.5) 50.03%,
+          rgba(0, 201, 80, 0.4) 84.81%
+        );
+      "
+    >
+      <div class="max-w-7xl mx-auto relative z-10">
+        <h2
+          class="text-3xl md:text-5xl font-bold text-slate-900 text-center mb-16 tracking-tight"
+        >
+          Pembangunan yang Mendukung Tujuan Keberlanjutan
+        </h2>
+
+        <div
+          class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start"
+        >
+          <!-- Left: Carousel -->
+          <div
+            class="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] group"
+          >
+            <div class="swiper sustainabilitySwiper w-full h-full">
+              <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide relative">
+                  <img
+                    src="images/inovasi-berkelanjutan/pembangunan-berkelanjutan/IMG-20250227-WA0033.jpg"
+                    class="w-full h-full object-cover"
+                    alt="Refuse-Derived Fuel (RDF) Rorotan"
+                  />
+                  <div
+                    class="absolute bottom-0 inset-x-0 p-8 pt-24 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
+                  >
+                    <p class="text-white text-lg font-medium text-center mb-4">
+                      Refuse-Derived Fuel (RDF) Rorotan
+                    </p>
+                    <div class="flex justify-center">
+                      <button
+                        onclick="openImageModal(1)"
+                        class="bg-[#0ea5e9] hover:bg-[#0284c7] text-white text-xs font-bold px-6 py-2.5 rounded-full transition-colors shadow-lg"
+                      >
+                        Detail gambar
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="swiper-slide relative">
+                  <img
+                    src="images/inovasi-berkelanjutan/pembangunan-berkelanjutan/jakarta-sewerage/1.jpeg"
+                    class="w-full h-full object-cover"
+                    alt="Jakarta Sewerage System"
+                  />
+                  <div
+                    class="absolute bottom-0 inset-x-0 p-8 pt-24 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
+                  >
+                    <p class="text-white text-lg font-medium text-center mb-4">
+                      Jakarta Sewerage System
+                    </p>
+                    <div class="flex justify-center">
+                      <button
+                        onclick="openImageModal(3)"
+                        class="bg-[#0ea5e9] hover:bg-[#0284c7] text-white text-xs font-bold px-6 py-2.5 rounded-full transition-colors shadow-lg"
+                      >
+                        Detail gambar
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="swiper-slide relative">
+                  <img
+                    src="images/inovasi-berkelanjutan/pembangunan-berkelanjutan/Bendungan Lausimeme/2025-11-24-A.jpg"
+                    class="w-full h-full object-cover"
+                    alt="Bendungan Lausimeme"
+                  />
+                  <div
+                    class="absolute bottom-0 inset-x-0 p-8 pt-24 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
+                  >
+                    <p class="text-white text-lg font-medium text-center mb-4">
+                      Bendungan Lausimeme
+                    </p>
+                    <div class="flex justify-center">
+                      <button
+                        onclick="openImageModal(9)"
+                        class="bg-[#0ea5e9] hover:bg-[#0284c7] text-white text-xs font-bold px-6 py-2.5 rounded-full transition-colors shadow-lg"
+                      >
+                        Detail gambar
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Nav -->
+              <div
+                class="absolute bottom-8 right-8 z-20 flex items-center gap-3 text-white"
+              >
+                <button class="sus-prev hover:text-white/70 transition-colors">
+                  <svg
+                    class="w-6 h-6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M15 19l-7-7 7-7"
+                    />
+                  </svg>
+                </button>
+                <div
+                  class="sus-pagination font-bold text-sm tracking-widest"
+                ></div>
+                <button class="sus-next hover:text-white/70 transition-colors">
+                  <svg
+                    class="w-6 h-6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Content -->
+          <div class="space-y-8 text-slate-700 md:text-lg leading-relaxed">
+            <p class="text-slate-800 font-medium">
+              Sebagai implementasi keberlanjutan operasional, WIKA secara
+              konsisten meningkatkan portofolio bangunan yang terklasifikasi
+              sebagai bangunan hijau.
+            </p>
+            <p>
+              Dalam pelaksanaannya, WIKA mendukung pemenuhan persyaratan pemilik
+              proyek serta kepatuhan terhadap ketentuan dan standar sertifikasi
+              yang berlaku.
+            </p>
+            <p class="text-slate-600 text-base">
+              Bangunan hijau WIKA disertifikasi berdasarkan skema nasional dan
+              internasional yang diakui, antara lain Greenship dari Green
+              Building Council Indonesia dan Bangunan Gedung Hijau dari
+              Kementerian Pekerjaan Umum.
+            </p>
+
+            <!-- SDG Icons -->
+            <div class="pt-8">
+              <div
+                class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-[repeat(13,minmax(0,1fr))] gap-1.5 md:gap-2"
+              >
+                <img
+                  src="images/inovasi-berkelanjutan/icon/E-WEB-Goal-01.png"
+                  class="w-full h-auto rounded shadow-sm hover:scale-110 transition-transform"
+                  alt="SDG 1"
+                />
+                <img
+                  src="images/inovasi-berkelanjutan/icon/E-WEB-Goal-02.png"
+                  class="w-full h-auto rounded shadow-sm hover:scale-110 transition-transform"
+                  alt="SDG 2"
+                />
+                <img
+                  src="images/inovasi-berkelanjutan/icon/E_WEB_03.png"
+                  class="w-full h-auto rounded shadow-sm hover:scale-110 transition-transform"
+                  alt="SDG 3"
+                />
+                <img
+                  src="images/inovasi-berkelanjutan/icon/E-WEB-Goal-04.png"
+                  class="w-full h-auto rounded shadow-sm hover:scale-110 transition-transform"
+                  alt="SDG 4"
+                />
+                <img
+                  src="images/inovasi-berkelanjutan/icon/E_WEB_05.png"
+                  class="w-full h-auto rounded shadow-sm hover:scale-110 transition-transform"
+                  alt="SDG 5"
+                />
+                <img
+                  src="images/inovasi-berkelanjutan/icon/E-WEB-Goal-06.png"
+                  class="w-full h-auto rounded shadow-sm hover:scale-110 transition-transform"
+                  alt="SDG 6"
+                />
+                <img
+                  src="images/inovasi-berkelanjutan/icon/E_WEB_07.png"
+                  class="w-full h-auto rounded shadow-sm hover:scale-110 transition-transform"
+                  alt="SDG 7"
+                />
+                <img
+                  src="images/inovasi-berkelanjutan/icon/E_WEB_08.png"
+                  class="w-full h-auto rounded shadow-sm hover:scale-110 transition-transform"
+                  alt="SDG 8"
+                />
+                <img
+                  src="images/inovasi-berkelanjutan/icon/E_WEB_09.png"
+                  class="w-full h-auto rounded shadow-sm hover:scale-110 transition-transform"
+                  alt="SDG 9"
+                />
+                <img
+                  src="images/inovasi-berkelanjutan/icon/E-WEB-Goal-10.png"
+                  class="w-full h-auto rounded shadow-sm hover:scale-110 transition-transform"
+                  alt="SDG 10"
+                />
+                <img
+                  src="images/inovasi-berkelanjutan/icon/E-WEB-Goal-11.png"
+                  class="w-full h-auto rounded shadow-sm hover:scale-110 transition-transform"
+                  alt="SDG 11"
+                />
+                <img
+                  src="images/inovasi-berkelanjutan/icon/E_WEB_12.png"
+                  class="w-full h-auto rounded shadow-sm hover:scale-110 transition-transform"
+                  alt="SDG 12"
+                />
+                <img
+                  src="images/inovasi-berkelanjutan/icon/E-WEB-Goal-13.png"
+                  class="w-full h-auto rounded shadow-sm hover:scale-110 transition-transform"
+                  alt="SDG 13"
+                />
+
+                <img
+                  src="images/inovasi-berkelanjutan/icon/E-WEB-Goal-14.png"
+                  class="w-full h-auto rounded shadow-sm hover:scale-110 transition-transform lg:col-start-[10]"
+                  alt="SDG 14"
+                />
+                <img
+                  src="images/inovasi-berkelanjutan/icon/E-WEB-Goal-15.png"
+                  class="w-full h-auto rounded shadow-sm hover:scale-110 transition-transform"
+                  alt="SDG 15"
+                />
+                <img
+                  src="images/inovasi-berkelanjutan/icon/E-WEB-Goal-16.png"
+                  class="w-full h-auto rounded shadow-sm hover:scale-110 transition-transform"
+                  alt="SDG 16"
+                />
+                <img
+                  src="images/inovasi-berkelanjutan/icon/E_WEB_17.png"
+                  class="w-full h-auto rounded shadow-sm hover:scale-110 transition-transform"
+                  alt="SDG 17"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Init Script Inline -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const initSusSwiper = () => {
+          if (
+            document.querySelector(".sustainabilitySwiper") &&
+            typeof Swiper !== "undefined"
+          ) {
+            new Swiper(".sustainabilitySwiper", {
+              slidesPerView: 1,
+              loop: true,
+              speed: 700,
+              effect: "fade",
+              fadeEffect: { crossFade: true },
+              navigation: { nextEl: ".sus-next", prevEl: ".sus-prev" },
+              pagination: { el: ".sus-pagination", type: "fraction" },
+            });
+          } else {
+            setTimeout(initSusSwiper, 100);
+          }
+        };
+        initSusSwiper();
+      });
+    </script>
+
+    <!-- Footer Section -->
+    <footer
+      class="text-white py-16"
+      style="
+        background: linear-gradient(84.31deg, #101828 0.01%, #194993 100.83%);
+      "
+    >
+      <div class="container mx-auto px-6 lg:px-12">
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 mb-12"
+        >
+          <div class="lg:col-span-4 flex flex-col items-start">
+            <div class="mb-6">
+              <img
+                src="images/Wika.png"
+                alt="WIKA Logo"
+                class="h-12 w-auto brightness-0 invert"
+              />
+            </div>
+
+            <p class="text-slate-300 text-sm leading-relaxed mb-8 pr-4">
+              Membangun masa depan yang berkelanjutan melalui konstruksi dan
+              pengembangan infrastruktur yang bertanggung jawab.
+            </p>
+
+            <div class="flex gap-3">
+              <a
+                href="#"
+                class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors"
+              >
+                <svg
+                  class="w-5 h-5 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors"
+              >
+                <svg
+                  class="w-5 h-5 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors"
+              >
+                <svg
+                  class="w-5 h-5 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors"
+              >
+                <svg
+                  class="w-5 h-5 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2">
+            <h3 class="font-bold text-lg mb-6">Tautan Cepat</h3>
+            <ul class="space-y-3 text-sm text-slate-300">
+              <li>
+                <a
+                  href="lingkungan.html"
+                  class="hover:text-white transition-colors"
+                  >Lingkungan</a
+                >
+              </li>
+              <li>
+                <a href="sosial.html" class="hover:text-white transition-colors"
+                  >Sosial</a
+                >
+              </li>
+              <li>
+                <a
+                  href="tata-kelola.html"
+                  class="hover:text-white transition-colors"
+                  >Tata Kelola yang Baik</a
+                >
+              </li>
+              <li>
+                <a
+                  href="komunikasi-publikasi.html"
+                  class="hover:text-white transition-colors"
+                  >Komunikasi & Publikasi</a
+                >
+              </li>
+              <li>
+                <a
+                  href="inovasi-keberlanjutan.html"
+                  class="hover:text-white transition-colors"
+                  >Inovasi Berkelanjutan</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-4">
+            <h3 class="font-bold text-lg mb-6">Sumber Daya ESG</h3>
+            <div class="grid grid-cols-2 gap-4 text-sm text-slate-300">
+              <ul class="space-y-3">
+                <li>
+                  <a href="#" class="hover:text-white transition-colors"
+                    >Pencapaian ESG & Tujuan berkelanjutan</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-white transition-colors"
+                    >Grand Roadmap ESG</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-white transition-colors"
+                    >Strategy ESG 2025</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-white transition-colors"
+                    >Kebijakan WIKA</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-white transition-colors"
+                    >Laporan Keberlanjutan</a
+                  >
+                </li>
+              </ul>
+              <ul class="space-y-3">
+                <li>
+                  <a href="#" class="hover:text-white transition-colors"
+                    >Penghargaan</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-white transition-colors"
+                    >Sertifikasi Internasional 2025</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-white transition-colors"
+                    >Berita & Pembaruan</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-white transition-colors"
+                    >Asosiasi & Keanggotaan</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2">
+            <h3 class="font-bold text-lg mb-6">Hubungi Kami</h3>
+            <div class="flex flex-col space-y-4 text-sm text-slate-300">
+              <div class="flex items-start gap-3">
+                <svg
+                  class="w-5 h-5 mt-0.5 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  ></path>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  ></path>
+                </svg>
+                <span>Jl. D.I. Panjaitan Kav. 9, Jakarta 13340, Indonesia</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <svg
+                  class="w-5 h-5 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                  ></path>
+                </svg>
+                <a
+                  href="tel:+622181919009"
+                  class="hover:text-white transition-colors"
+                  >+62 21 8191 9009</a
+                >
+              </div>
+              <div class="flex items-center gap-3">
+                <svg
+                  class="w-5 h-5 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  ></path>
+                </svg>
+                <a
+                  href="mailto:adesg@wika.co.id"
+                  class="hover:text-white transition-colors"
+                  >adesg@wika.co.id</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-slate-600/50 pt-8 flex flex-col md:flex-row justify-between items-center text-xs md:text-sm text-slate-300"
+        >
+          <p class="mb-4 md:mb-0 text-center md:text-left">
+            &copy; 2025 PT Wijaya Karya (Persero) Tbk. Semua hak dilindungi.
+          </p>
+          <div class="flex gap-6">
+            <a href="#" class="hover:text-white transition-colors"
+              >Kebijakan Privasi</a
+            >
+            <a href="#" class="hover:text-white transition-colors"
+              >Syarat Layanan</a
+            >
+            <a href="#" class="hover:text-white transition-colors"
+              >Kebijakan Cookie</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Detailed Image Modal -->
+    <div
+      id="detail-image-modal"
+      class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4"
+    >
+      <!-- Backdrop -->
+      <div
+        class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
+        onclick="closeDetailModal()"
+      ></div>
+
+      <!-- Modal Content -->
+      <div
+        class="relative bg-white w-full max-w-4xl max-h-[90vh] rounded-3xl shadow-2xl overflow-hidden flex flex-col animate-zoom-in"
+      >
+        <!-- Close Button -->
+        <button
+          onclick="closeDetailModal()"
+          class="absolute top-4 right-4 z-50 p-2 bg-black/20 hover:bg-black/40 rounded-full text-white transition-colors cursor-pointer"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            ></path>
+          </svg>
+        </button>
+
+        <!-- Scrollable Container -->
+        <div class="overflow-y-auto custom-scrollbar flex-1 bg-white">
+          <!-- Image Slider Section -->
+          <div class="relative w-full aspect-video bg-slate-100 group">
+            <div class="swiper detailModalSwiper w-full h-full">
+              <div class="swiper-wrapper" id="detail-modal-slides">
+                <!-- Slides injected via JS -->
+              </div>
+              <!-- Navigation -->
+              <div
+                class="swiper-button-next !text-white !w-12 !h-12 after:!text-2xl drop-shadow-md hover:bg-white/20 rounded-full transition-colors mr-2"
+              ></div>
+              <div
+                class="swiper-button-prev !text-white !w-12 !h-12 after:!text-2xl drop-shadow-md hover:bg-white/20 rounded-full transition-colors ml-2"
+              ></div>
+              <!-- Pagination -->
+              <div
+                class="swiper-pagination !bottom-6 !text-white drop-shadow-md"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Content Section -->
+          <div class="p-6 md:p-8 lg:p-10">
+            <h2
+              id="detail-modal-title"
+              class="text-2xl md:text-3xl md:text-4xl font-extrabold text-slate-900 mb-2 tracking-tight"
+            ></h2>
+
+            <!-- Metadata -->
+            <div
+              class="flex flex-wrap items-center gap-x-6 gap-y-2 text-slate-500 mb-8 font-medium text-sm md:text-base border-b border-slate-100 pb-6"
+            >
+              <span id="detail-modal-location" class="flex items-center gap-2">
+                <svg
+                  class="w-5 h-5 text-slate-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  ></path>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  ></path>
+                </svg>
+                <span class="text-content"></span>
+              </span>
+              <span class="hidden md:inline text-slate-300">•</span>
+              <span id="detail-modal-year" class="flex items-center gap-2">
+                <svg
+                  class="w-5 h-5 text-slate-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  ></path>
+                </svg>
+                <span class="text-content"></span>
+              </span>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 lg:gap-12">
+              <!-- Text Description -->
+              <div
+                id="detail-modal-desc"
+                class="lg:col-span-2 space-y-5 text-slate-700 leading-relaxed text-justify text-base md:text-lg"
+              >
+                <!-- Paragraphs injected via JS -->
+              </div>
+
+              <!-- Sidebar / Icons -->
+              <div
+                class="lg:col-span-1 pt-8 lg:pt-0 border-t lg:border-t-0 border-slate-100 flex flex-col justify-end items-end lg:items-end"
+              >
+                <p
+                  class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3"
+                >
+                  Sustainable Development Goals
+                </p>
+                <div class="flex gap-3" id="detail-modal-icons">
+                  <!-- Icons injected via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Mobile Menu Toggle Script
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener("click", () => {
+          mobileMenu.classList.toggle("hidden");
+        });
+      }
+
+      // --- Detail Image Modal Logic ---
+      const detailData = {
+        1: {
+          title: "Refuse-Derived Fuel (RDF) Rorotan",
+          location: "Rorotan, Cilincing, Jakarta Utara",
+          year: "2024 - 2025",
+          desc: [
+            "Project RDF Rorotan dikembangkan sebagai alternatif strategis untuk mengurangi volume sampah yang selama ini bergantung pada pembuangan akhir di TPA. Melalui teknologi pengolahan sampah menjadi Refuse Derived Fuel (RDF), proyek ini mengonversi sampah residu menjadi sumber daya bernilai tambah, sehingga mendorong penerapan ekonomi sirkular dan mengurangi beban lingkungan dari timbunan sampah.",
+            "Selain menghasilkan manfaat lingkungan, RDF Rorotan juga menjadi langkah penting dalam memperkuat sistem pengelolaan sampah di Provinsi DKI Jakarta agar lebih terintegrasi, modern, dan berkelanjutan. Inisiatif ini selaras dengan arah kebijakan nasional dan daerah, khususnya dalam upaya pengurangan sampah, pencapaian target net zero emission, serta percepatan implementasi kebijakan Waste to Energy sebagai bagian dari transisi menuju pengelolaan sampah yang lebih efisien dan rendah emisi.",
+          ],
+          images: [
+            "images/inovasi-berkelanjutan/pembangunan-berkelanjutan/IMG-20250227-WA0033.jpg",
+            "images/inovasi-berkelanjutan/pembangunan-berkelanjutan/IMG-20250227-WA0035.jpg",
+          ],
+          sdgs: [
+            "images/inovasi-berkelanjutan/icon/E_WEB_07.png",
+            "images/inovasi-berkelanjutan/icon/E_WEB_12.png",
+          ],
+        },
+      };
+
+      let detailSwiperInstance = null;
+
+      window.openDetailModal = function (id) {
+        const data = detailData[id];
+        if (!data) return;
+
+        // Fill Data
+        document.getElementById("detail-modal-title").innerText = data.title;
+        document
+          .getElementById("detail-modal-location")
+          .querySelector(".text-content").innerText = data.location;
+        document
+          .getElementById("detail-modal-year")
+          .querySelector(".text-content").innerText = data.year;
+
+        // Fill Description
+        const descContainer = document.getElementById("detail-modal-desc");
+        descContainer.innerHTML = "";
+        data.desc.forEach((p) => {
+          const pEl = document.createElement("p");
+          pEl.innerText = p;
+          descContainer.appendChild(pEl);
+        });
+
+        // Fill Icons
+        const iconContainer = document.getElementById("detail-modal-icons");
+        iconContainer.innerHTML = "";
+        data.sdgs.forEach((src) => {
+          const img = document.createElement("img");
+          img.src = src;
+          img.className =
+            "w-10 h-10 md:w-12 md:h-12 rounded shadow-sm hover:scale-110 transition-transform";
+          iconContainer.appendChild(img);
+        });
+
+        // Fill Slides
+        const slideContainer = document.getElementById("detail-modal-slides");
+        slideContainer.innerHTML = "";
+        data.images.forEach((src) => {
+          const slide = document.createElement("div");
+          slide.className = "swiper-slide relative bg-slate-200";
+          slide.innerHTML = `<img src="${src}" class="w-full h-full object-cover" alt="${data.title}">`;
+          slideContainer.appendChild(slide);
+        });
+
+        // Show Modal
+        const modal = document.getElementById("detail-image-modal");
+        modal.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+
+        // Init Swiper (Destroy previous if exists)
+        if (detailSwiperInstance) {
+          detailSwiperInstance.destroy(true, true);
+        }
+
+        // Small timeout to ensure DOM is visible
+        setTimeout(() => {
+          detailSwiperInstance = new Swiper(".detailModalSwiper", {
+            slidesPerView: 1,
+            loop: data.images.length > 1,
+            speed: 600,
+            effect: "fade",
+            fadeEffect: { crossFade: true },
+            navigation: {
+              nextEl: ".swiper-button-next",
+              prevEl: ".swiper-button-prev",
+            },
+            pagination: {
+              el: ".swiper-pagination",
+              clickable: true,
+              dynamicBullets: true,
+            },
+          });
+        }, 50);
+      };
+
+      window.closeDetailModal = function () {
+        const modal = document.getElementById("detail-image-modal");
+        modal.classList.add("hidden");
+        document.body.style.overflow = "";
+      };
+    </script>
+    <script src="assets/i18n.js"></script>
+  </body>
+</html>
