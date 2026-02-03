@@ -2,6 +2,8 @@
 <html lang="id">
 
 <head>
+    <!-- FOUC Prevention - must load first -->
+    <link rel="stylesheet" href="assets/fouc.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WIKA ESG - Tata Kelola Perusahaan yang Baik</title>
@@ -185,7 +187,8 @@
                 </div>
 
                 <div id="section-title-pill"
-                    class="inline-block bg-orange-500 text-white px-6 py-1 rounded-full text-sm font-medium shadow-sm transition-colors duration-300">
+                    class="inline-block bg-orange-500 text-white px-6 py-1 rounded-full text-sm font-medium shadow-sm transition-colors duration-300"
+                    data-i18n="governance.section01Badge">
                     01 — Struktur Dewan Direksi
                 </div>
             </div>
@@ -490,7 +493,7 @@
 
                 <!-- Description Text -->
                 <div class="text-sm md:text-base text-slate-700 space-y-6 leading-relaxed mx-auto text-center">
-                    <p>
+                    <p data-i18n="governance.orgStructureDesc1">
                         Perusahaan menerapkan sistem tata kelola dua tingkat (Two-Tier System), di mana fungsi
                         pengawasan
                         dan
@@ -499,7 +502,7 @@
                         sebagai Management Board. Struktur ini dirancang untuk menjamin independensi, akuntabilitas, dan
                         efektivitas pengambilan keputusan.
                     </p>
-                    <p>
+                    <p data-i18n="governance.orgStructureDesc2">
                         Dewan Komisaris berperan sebagai organ pengawas tertinggi yang memantau kebijakan strategis,
                         kinerja
                         operasional, serta inisiatif pembangunan berkelanjutan. Dewan ini terdiri dari 6 anggota,
@@ -508,7 +511,7 @@
                         atas
                         pengelolaan operasional harian dan pencapaian target bisnis perusahaan.
                     </p>
-                    <p>
+                    <p data-i18n-html="governance.orgStructureDesc3">
                         Direktorat Manajemen <span class="italic">Human Capital</span> & Transformasi memegang peran
                         strategis
                         dalam pengembangan SDM, implementasi teknologi informasi, serta pengawasan dan integrasi kinerja
@@ -610,12 +613,12 @@
             <!-- Independence Section -->
             <div class="">
                 <!-- Title -->
-                <h3 class="text-2xl md:text-3xl font-bold text-slate-800 text-center mb-6">
+                <h3 class="text-2xl md:text-3xl font-bold text-slate-800 text-center mb-6" data-i18n="governance.independentCommissionerTitle">
                     Komisaris Independen untuk Tata Kelola yang Baik
                 </h3>
 
                 <!-- Description -->
-                <p class="text-sm md:text-base text-slate-700 text-center leading-relaxed mb-10 max-w-5xl mx-auto">
+                <p class="text-sm md:text-base text-slate-700 text-center leading-relaxed mb-10 max-w-5xl mx-auto" data-i18n-html="governance.independentCommissionerDesc">
                     <strong class="text-slate-900">Independensi</strong> menjadi pilar utama dalam Tata Kelola yang
                     baik. Dengan <strong class="text-slate-900">4 dari 6 anggota</strong> sebagai <strong
                         class="text-slate-900">Komisaris Independen</strong>, Dewan Komisaris WIKA mematuhi
@@ -697,7 +700,8 @@
             <!-- Section Title Pill -->
             <div class="flex justify-center mb-16 animate-fade-in-up">
                 <div
-                    class="inline-block bg-orange-500 text-white px-6 py-1 rounded-full text-sm font-medium shadow-lg hover:shadow-orange-500/20 transition-all duration-300">
+                    class="inline-block bg-orange-500 text-white px-6 py-1 rounded-full text-sm font-medium shadow-lg hover:shadow-orange-500/20 transition-all duration-300"
+                    data-i18n="governance.section03Badge">
                     03 — Keberagaman Memperkuat Tata Kelola
                 </div>
             </div>
@@ -706,7 +710,7 @@
                 <!-- Text Content -->
                 <div class="space-y-8 animate-fade-in-up">
                     <div class="space-y-6 text-slate-200 leading-relaxed text-sm md:text-base text-justify">
-                        <p>
+                        <p data-i18n-html="governance.diversityDesc1">
                             <span class="font-semibold text-white">PT Wijaya Karya (Persero) Tbk (WIKA)</span>
                             menjunjung tinggi inklusivitas sebagai pilar penting dalam keberlanjutan perusahaan. Kami
                             secara konsisten mengedepankan prinsip keberagaman dalam pembentukan komposisi Dewan
@@ -714,13 +718,13 @@
                             mengacu pada pedoman <span class="text-white">Surat Edaran Otoritas Jasa Keuangan Nomor
                                 32/SEOJK.04/2015</span> tentang Pedoman Tata Kelola Perusahaan Terbuka.
                         </p>
-                        <p>
+                        <p data-i18n="governance.diversityDesc2">
                             Proses penunjukan pimpinan dilakukan melalui mekanisme ketat dan transparan yang berbasis
                             pada meritokrasi dan kapabilitas. Kami memastikan bahwa setiap anggota Dewan dipilih
                             berdasarkan prestasi dan kompetensi, sekaligus menghadirkan kekayaan perspektif yang
                             inklusif.
                         </p>
-                        <p>
+                        <p data-i18n="governance.diversityDesc3">
                             Komposisi Dewan Komisaris dan Direksi WIKA didukung oleh keberagaman yang tidak terbatas
                             pada:
                         </p>
@@ -731,35 +735,35 @@
                         <li class="flex items-center gap-4 group">
                             <span
                                 class="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-orange-500 text-white rounded-full text-sm font-bold shadow-lg shadow-orange-500/30 group-hover:scale-110 transition-transform duration-300">1</span>
-                            <span class="text-slate-200 group-hover:text-white transition-colors">Latar Belakang Budaya
+                            <span class="text-slate-200 group-hover:text-white transition-colors" data-i18n="governance.diversityItem1">Latar Belakang Budaya
                                 dan Etnis</span>
                         </li>
                         <li class="flex items-center gap-4 group">
                             <span
                                 class="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-orange-500 text-white rounded-full text-sm font-bold shadow-lg shadow-orange-500/30 group-hover:scale-110 transition-transform duration-300">2</span>
-                            <span class="text-slate-200 group-hover:text-white transition-colors">Keterampilan,
+                            <span class="text-slate-200 group-hover:text-white transition-colors" data-i18n="governance.diversityItem2">Keterampilan,
                                 Pengalaman, dan Wawasan</span>
                         </li>
                         <li class="flex items-center gap-4 group">
                             <span
                                 class="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-orange-500 text-white rounded-full text-sm font-bold shadow-lg shadow-orange-500/30 group-hover:scale-110 transition-transform duration-300">3</span>
-                            <span class="text-slate-200 group-hover:text-white transition-colors">Gender dan Status
+                            <span class="text-slate-200 group-hover:text-white transition-colors" data-i18n="governance.diversityItem3">Gender dan Status
                                 Perkawinan</span>
                         </li>
                         <li class="flex items-center gap-4 group">
                             <span
                                 class="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-orange-500 text-white rounded-full text-sm font-bold shadow-lg shadow-orange-500/30 group-hover:scale-110 transition-transform duration-300">4</span>
-                            <span class="text-slate-200 group-hover:text-white transition-colors">Agama, Kelompok, dan
+                            <span class="text-slate-200 group-hover:text-white transition-colors" data-i18n="governance.diversityItem4">Agama, Kelompok, dan
                                 Golongan</span>
                         </li>
                         <li class="flex items-center gap-4 group">
                             <span
                                 class="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-orange-500 text-white rounded-full text-sm font-bold shadow-lg shadow-orange-500/30 group-hover:scale-110 transition-transform duration-300">5</span>
-                            <span class="text-slate-200 group-hover:text-white transition-colors">Pilihan Politik</span>
+                            <span class="text-slate-200 group-hover:text-white transition-colors" data-i18n="governance.diversityItem5">Pilihan Politik</span>
                         </li>
                     </ul>
 
-                    <p class="text-slate-200 leading-relaxed text-sm md:text-base text-justify">
+                    <p class="text-slate-200 leading-relaxed text-sm md:text-base text-justify" data-i18n="governance.diversityDesc4">
                         Penentuan jumlah dan pengangkatan Dewan Komisaris serta Direksi ditetapkan oleh RUPS dengan
                         mempertimbangkan kondisi Perusahaan. Penetapan ini mengacu pada peraturan yang berlaku, Surat
                         Edaran Otoritas Jasa Keuangan No. 32/SEOJK.04/2015, Anggaran Dasar Perusahaan, dan Board Manual.
@@ -795,8 +799,8 @@
         <div class="max-w-7xl mx-auto">
             <!-- Section Title -->
             <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Tata Kelola yang Baik</h2>
-                <div class="inline-block bg-orange-500 text-white px-6 py-2 rounded-full text-sm font-medium shadow-md">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6" data-i18n="governance.goodGovernanceTitle">Tata Kelola yang Baik</h2>
+                <div class="inline-block bg-orange-500 text-white px-6 py-2 rounded-full text-sm font-medium shadow-md" data-i18n="governance.materialityBadge">
                     01 — WIKA Menerapkan Penilaian Materialitas
                 </div>
             </div>
@@ -815,7 +819,7 @@
                                 </path>
                             </svg>
                         </div>
-                        <h3 class="text-white font-semibold text-lg">Langkah Penilaian Materialitas</h3>
+                        <h3 class="text-white font-semibold text-lg" data-i18n="governance.materialityStepsTitle">Langkah Penilaian Materialitas</h3>
                     </div>
 
                     <!-- Steps List -->
@@ -827,8 +831,8 @@
                                 1
                             </div>
                             <div>
-                                <h4 class="font-semibold text-slate-800 text-sm mb-1">Langkah 1</h4>
-                                <p class="text-slate-600 text-sm leading-relaxed">Memahami konteks keberlanjutan
+                                <h4 class="font-semibold text-slate-800 text-sm mb-1" data-i18n="governance.materialityStep1Title">Langkah 1</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed" data-i18n="governance.materialityStep1Desc">Memahami konteks keberlanjutan
                                     Perusahaan</p>
                             </div>
                         </div>
@@ -840,8 +844,8 @@
                                 2
                             </div>
                             <div>
-                                <h4 class="font-semibold text-slate-800 text-sm mb-1">Langkah 2</h4>
-                                <p class="text-slate-600 text-sm leading-relaxed">Mengidentifikasi dampak aktual &
+                                <h4 class="font-semibold text-slate-800 text-sm mb-1" data-i18n="governance.materialityStep2Title">Langkah 2</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed" data-i18n="governance.materialityStep2Desc">Mengidentifikasi dampak aktual &
                                     potensial</p>
                             </div>
                         </div>
@@ -853,8 +857,8 @@
                                 3
                             </div>
                             <div>
-                                <h4 class="font-semibold text-slate-800 text-sm mb-1">Langkah 3</h4>
-                                <p class="text-slate-600 text-sm leading-relaxed">Menilai dampak aktual & potensial</p>
+                                <h4 class="font-semibold text-slate-800 text-sm mb-1" data-i18n="governance.materialityStep3Title">Langkah 3</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed" data-i18n="governance.materialityStep3Desc">Menilai dampak aktual & potensial</p>
                             </div>
                         </div>
 
@@ -865,8 +869,8 @@
                                 4
                             </div>
                             <div>
-                                <h4 class="font-semibold text-slate-800 text-sm mb-1">Langkah 4</h4>
-                                <p class="text-slate-600 text-sm leading-relaxed">Memprioritaskan dampak yang paling
+                                <h4 class="font-semibold text-slate-800 text-sm mb-1" data-i18n="governance.materialityStep4Title">Langkah 4</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed" data-i18n="governance.materialityStep4Desc">Memprioritaskan dampak yang paling
                                     signifikan untuk dilaporkan</p>
                             </div>
                         </div>
@@ -1153,12 +1157,12 @@
                 <!-- Subsection Title -->
                 <div class="text-center mb-10">
                     <div
-                        class="inline-block bg-orange-500 text-white px-6 py-2 rounded-full text-sm font-medium shadow-md mb-4">
+                        class="inline-block bg-orange-500 text-white px-6 py-2 rounded-full text-sm font-medium shadow-md mb-4" data-i18n="governance.businessEthicsBadge">
                         02 — Etika Bisnis
                     </div>
-                    <h3 class="text-2xl md:text-3xl font-bold text-slate-900 mb-4">Kebijakan-Kebijakan WIKA Terkait
+                    <h3 class="text-2xl md:text-3xl font-bold text-slate-900 mb-4" data-i18n="governance.businessEthicsTitle">Kebijakan-Kebijakan WIKA Terkait
                         Etika Bisnis Operasionalnya</h3>
-                    <p class="text-slate-600 text-sm md:text-base max-w-4xl mx-auto leading-relaxed">
+                    <p class="text-slate-600 text-sm md:text-base max-w-4xl mx-auto leading-relaxed" data-i18n-html="governance.businessEthicsDesc">
                         WIKA menetapkan <span class="font-semibold">Pedoman Perilaku (<em>Code of Conduct -
                                 CoC</em>)</span> untuk menginternalisasi nilai-nilai, etika bisnis, serta memastikan
                         interaksi yang etis dengan berbagai pemangku kepentingan, sebagai penerapan dari Tata Kelola
@@ -1269,7 +1273,7 @@
                 <!-- Subsection Title -->
                 <div class="text-center mb-10">
                     <div
-                        class="inline-block bg-orange-500 text-white px-6 py-2 rounded-full text-sm font-medium shadow-md">
+                        class="inline-block bg-orange-500 text-white px-6 py-2 rounded-full text-sm font-medium shadow-md" data-i18n="governance.esgOversightBadge">
                         03 — ESG Governance Oversight
                     </div>
                 </div>
@@ -1362,7 +1366,7 @@
         <div class="max-w-7xl mx-auto">
             <!-- Section Title -->
             <div class="text-center mb-12 md:mb-16">
-                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-8">Manajemen Risiko WIKA</h2>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-8" data-i18n="governance.riskManagementTitle">Manajemen Risiko WIKA</h2>
             </div>
 
             <!-- Subsection 01: Struktur Manajemen Risiko -->
@@ -1370,7 +1374,7 @@
                 <!-- Subsection Badge -->
                 <div class="text-center mb-8">
                     <div
-                        class="inline-block bg-violet-500 text-white px-6 py-2.5 rounded-full text-sm font-medium shadow-md">
+                        class="inline-block bg-violet-500 text-white px-6 py-2.5 rounded-full text-sm font-medium shadow-md" data-i18n="governance.riskStructureBadge">
                         01 — Struktur Manajemen Risiko
                     </div>
                 </div>
@@ -1476,7 +1480,7 @@
                 <!-- Subsection Badge -->
                 <div class="text-center mb-10 md:mb-12">
                     <div
-                        class="inline-block bg-violet-500 text-white px-6 py-2.5 rounded-full text-sm font-medium shadow-md">
+                        class="inline-block bg-violet-500 text-white px-6 py-2.5 rounded-full text-sm font-medium shadow-md" data-i18n="governance.threeLinesBadge">
                         02 — Kerangka Manajemen Risiko Model Tiga Lini
                     </div>
                 </div>
@@ -1534,7 +1538,7 @@
                 <!-- Subsection Badge -->
                 <div class="text-center mb-10 md:mb-12">
                     <div
-                        class="inline-block bg-violet-500 text-white px-6 py-2.5 rounded-full text-sm font-medium shadow-md">
+                        class="inline-block bg-violet-500 text-white px-6 py-2.5 rounded-full text-sm font-medium shadow-md" data-i18n="governance.riskCriteriaBadge">
                         03 — Penerapan Kriteria Risiko
                     </div>
                 </div>
@@ -1579,7 +1583,7 @@
                 <!-- Subsection Badge -->
                 <div class="text-center mb-10 md:mb-12">
                     <div
-                        class="inline-block bg-violet-500 text-white px-6 py-2.5 rounded-full text-sm font-medium shadow-md">
+                        class="inline-block bg-violet-500 text-white px-6 py-2.5 rounded-full text-sm font-medium shadow-md" data-i18n="governance.riskStrategyBadge">
                         04 — Strategi Implementasi Risiko WIKA
                     </div>
                 </div>
@@ -1627,7 +1631,7 @@
                 <!-- Subsection Badge -->
                 <div class="text-center mb-10 md:mb-12">
                     <div
-                        class="inline-block bg-violet-500 text-white px-6 py-2.5 rounded-full text-sm font-medium shadow-md">
+                        class="inline-block bg-violet-500 text-white px-6 py-2.5 rounded-full text-sm font-medium shadow-md" data-i18n="governance.riskAuditBadge">
                         05 — Pelaporan Audit Manajemen Risiko
                     </div>
                 </div>
@@ -1725,7 +1729,7 @@
                 <!-- Subsection Badge -->
                 <div class="text-center mb-10 md:mb-12">
                     <div
-                        class="inline-block bg-violet-500 text-white px-6 py-2.5 rounded-full text-sm font-medium shadow-md">
+                        class="inline-block bg-violet-500 text-white px-6 py-2.5 rounded-full text-sm font-medium shadow-md" data-i18n="governance.riskTrainingBadge">
                         06 — Pelatihan Risiko
                     </div>
                 </div>
@@ -1908,7 +1912,7 @@
                 <!-- Subsection Badge -->
                 <div class="text-center mb-10 md:mb-12">
                     <div
-                        class="inline-block bg-violet-500 text-white px-6 py-2.5 rounded-full text-sm font-medium shadow-md">
+                        class="inline-block bg-violet-500 text-white px-6 py-2.5 rounded-full text-sm font-medium shadow-md" data-i18n="governance.emergingRisksBadge">
                         07 — Emerging Risks
                     </div>
                 </div>
@@ -2054,7 +2058,7 @@
 
             <!-- Section Title -->
             <div class="text-center">
-                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-6">
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-6" data-i18n="governance.supplyChainTitle">
                     Manajemen Rantai Pasok
                 </h2>
             </div>
@@ -2064,7 +2068,7 @@
                 <!-- Badge -->
                 <div class="text-center mb-10 md:mb-12">
                     <div
-                        class="inline-block bg-gradient-to-r from-fuchsia-500 to-pink-500 text-white px-8 py-2.5 rounded-full text-sm font-medium shadow-md">
+                        class="inline-block bg-gradient-to-r from-fuchsia-500 to-pink-500 text-white px-8 py-2.5 rounded-full text-sm font-medium shadow-md" data-i18n="governance.supplyChain01Badge">
                         01 — Bertanggung jawab - Transparan - Tangguh
                     </div>
                 </div>

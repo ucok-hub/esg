@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="id">
   <head>
+    <!-- FOUC Prevention - must load first -->
+    <link rel="stylesheet" href="assets/fouc.css" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>WIKA Hero Section Replica</title>
@@ -385,9 +387,9 @@
                   d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
                 ></path>
               </svg>
-              Unduh
+              <span data-i18n="common.download">Unduh</span>
             </a>
-            <span class="text-[10px] text-slate-400">Frekuensi unduh: 0</span>
+            <span class="text-[10px] text-slate-400"><span data-i18n="common.downloadFrequency">Frekuensi unduh:</span> 0</span>
           </div>
 
           <div class="flex flex-col items-center group w-full max-w-[220px]">
@@ -419,9 +421,9 @@
                   d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
                 ></path>
               </svg>
-              Unduh
+              <span data-i18n="common.download">Unduh</span>
             </a>
-            <span class="text-[10px] text-slate-400">Frekuensi unduh: 0</span>
+            <span class="text-[10px] text-slate-400"><span data-i18n="common.downloadFrequency">Frekuensi unduh:</span> 0</span>
           </div>
 
           <div class="flex flex-col items-center group w-full max-w-[220px]">
@@ -453,9 +455,9 @@
                   d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
                 ></path>
               </svg>
-              Unduh
+              <span data-i18n="common.download">Unduh</span>
             </a>
-            <span class="text-[10px] text-slate-400">Frekuensi unduh: 0</span>
+            <span class="text-[10px] text-slate-400"><span data-i18n="common.downloadFrequency">Frekuensi unduh:</span> 0</span>
           </div>
 
           <div class="flex flex-col items-center group w-full max-w-[220px]">
@@ -487,9 +489,9 @@
                   d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
                 ></path>
               </svg>
-              Unduh
+              <span data-i18n="common.download">Unduh</span>
             </a>
-            <span class="text-[10px] text-slate-400">Frekuensi unduh: 0</span>
+            <span class="text-[10px] text-slate-400"><span data-i18n="common.downloadFrequency">Frekuensi unduh:</span> 0</span>
           </div>
         </div>
 
@@ -515,8 +517,8 @@
               </svg>
             </div>
             <div class="text-center md:text-left">
-              <h3 class="text-lg font-bold text-slate-900">Arsip Laporan</h3>
-              <p class="text-slate-500 text-sm">
+              <h3 class="text-lg font-bold text-slate-900" data-i18n="sustainabilityReport.archiveTitle">Arsip Laporan</h3>
+              <p class="text-slate-500 text-sm" data-i18n="sustainabilityReport.archiveDesc">
                 Akses laporan keberlanjutan tahun-tahun sebelumnya.
               </p>
             </div>
@@ -524,6 +526,7 @@
 
           <button
             class="px-6 py-2.5 rounded-lg border border-wikaBlue text-wikaBlue font-semibold text-sm hover:bg-sky-50 transition duration-300 w-full md:w-auto text-center"
+            data-i18n="sustainabilityReport.viewArchive"
           >
             Lihat Arsip
           </button>
@@ -538,10 +541,10 @@
     >
       <div class="max-w-[1100px] mx-auto">
         <div class="text-center mb-16">
-          <h2 class="text-3xl font-bold text-slate-900 mb-2">
+          <h2 class="text-3xl font-bold text-slate-900 mb-2" data-i18n="communication.reportsTitle">
             Laporan-Laporan
           </h2>
-          <p class="text-slate-500 text-sm">
+          <p class="text-slate-500 text-sm" data-i18n="communication.reportsSubtitle">
             Pelaporan transparan tentang perjalanan dan pencapaian keberlanjutan
             kami
           </p>
@@ -549,7 +552,7 @@
 
         <!-- Laporan Lingkungan (Swiper) -->
         <div class="mb-20 relative px-4 md:px-12 group">
-          <h3 class="text-xl font-bold text-center text-slate-800 mb-10">
+          <h3 class="text-xl font-bold text-center text-slate-800 mb-10" data-i18n="communication.environmentReport">
             Laporan Lingkungan
           </h3>
 
@@ -950,7 +953,7 @@
 
         <!-- Laporan Sosial -->
         <div class="mb-20">
-          <h3 class="text-xl font-bold text-center text-slate-800 mb-10">
+          <h3 class="text-xl font-bold text-center text-slate-800 mb-10" data-i18n="communication.socialReport">
             Laporan Sosial
           </h3>
           <div class="flex flex-wrap justify-center gap-8 md:gap-16">
@@ -1547,7 +1550,7 @@
 
         <!-- Laporan Tata Kelola -->
         <div class="mb-20 relative px-4 md:px-12 group">
-          <h3 class="text-xl font-bold text-center text-slate-800 mb-10">
+          <h3 class="text-xl font-bold text-center text-slate-800 mb-10" data-i18n="communication.governanceReport">
             Laporan Tata Kelola
           </h3>
           <div class="swiper tataKelolaSwiper pb-10 px-4">
@@ -2004,10 +2007,10 @@
 
       <div class="container mx-auto max-w-7xl relative z-10">
         <div class="text-center mb-12">
-          <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-3">
+          <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-3" data-i18n="news.title">
             Berita & Pembaruan
           </h2>
-          <p class="text-slate-500 text-sm md:text-base">
+          <p class="text-slate-500 text-sm md:text-base" data-i18n="news.subtitle">
             Publikasi mengenai kegiatan ESG terkini dari WIKA
           </p>
         </div>
@@ -2024,6 +2027,7 @@
             />
             <span
               class="absolute top-6 left-6 bg-orange-500 text-white text-xs font-semibold px-4 py-1.5 rounded-full shadow-lg z-10"
+              data-i18n="news.featured"
             >
               Featured
             </span>
@@ -2067,6 +2071,7 @@
             <div class="mb-4">
               <span
                 class="bg-yellow-400 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wide"
+                data-i18n="news.categoryAwards"
               >
                 Awards
               </span>
@@ -2090,7 +2095,7 @@
               href="https://www.wika.co.id/id/media-dan-informasi/siaran-pers/wika-wins-prestigious-awards-at-ara-2024-and-asrrat-2025-clear-evidence-of-strengthened-corporate-governance"
               class="inline-flex items-center text-sky-500 font-semibold text-sm hover:text-sky-600 transition-colors group"
             >
-              Selengkapnya
+              <span data-i18n="common.readMore">Selengkapnya</span>
               <svg
                 class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform"
                 fill="none"
@@ -2122,6 +2127,7 @@
               />
               <span
                 class="absolute top-4 left-4 bg-purple-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wide z-10"
+                data-i18n="news.categoryGovernance"
               >
                 Tata Kelola
               </span>
@@ -2211,6 +2217,7 @@
               />
               <span
                 class="absolute top-4 left-4 bg-sky-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wide z-10"
+                data-i18n="news.categorySocial"
               >
                 Sosial
               </span>
@@ -2300,6 +2307,7 @@
               />
               <span
                 class="absolute top-4 left-4 bg-emerald-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wide z-10"
+                data-i18n="news.categoryEnvironment"
               >
                 Lingkungan
               </span>
@@ -2389,6 +2397,7 @@
               />
               <span
                 class="absolute top-4 left-4 bg-pink-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wide z-10"
+                data-i18n="news.categoryEconomy"
               >
                 Ekonomi
               </span>
@@ -2471,6 +2480,7 @@
           <a
             href="#"
             class="inline-block bg-[#00A3E0] hover:bg-[#008CC1] text-white font-medium text-sm px-8 py-3 rounded-md transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+            data-i18n="news.viewNewsArchive"
           >
             Lihat Arsip Berita
           </a>
@@ -2489,7 +2499,7 @@
 
       <div class="container mx-auto max-w-6xl relative z-10">
         <div class="text-center mb-12">
-          <h2 class="text-3xl md:text-4xl font-bold text-slate-900">
+          <h2 class="text-3xl md:text-4xl font-bold text-slate-900" data-i18n="communication.sustainabilityVideo">
             Video Keberlanjutan
           </h2>
         </div>
@@ -2550,10 +2560,10 @@
       "
     >
       <div class="text-center mb-8 px-4 py-8">
-        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-3">
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-3" data-i18n="awards.title">
           Penghargaan
         </h2>
-        <p class="text-slate-500 font-light text-sm md:text-base">
+        <p class="text-slate-500 font-light text-sm md:text-base" data-i18n="awards.subtitle">
           Pengakuan dunia atas komitmen WIKA terhadap keberlanjutan dan
           keunggulan di tahun 2025
         </p>
@@ -2567,6 +2577,7 @@
           onclick="switchAwardTab('2024')"
           id="tab-2024"
           class="pb-3 text-slate-500 font-medium hover:text-slate-800 transition-all text-base md:text-lg border-b-2 border-transparent"
+          data-i18n="awards.awards2024"
         >
           Penghargaan 2024
         </button>
@@ -2574,6 +2585,7 @@
           onclick="switchAwardTab('2025')"
           id="tab-2025"
           class="pb-3 text-slate-900 font-bold text-base md:text-lg border-b-2 border-[#00B8DB]"
+          data-i18n="awards.awards2025"
         >
           Penghargaan 2025
         </button>
@@ -3055,7 +3067,7 @@
     <!-- Kontak Kami -->
     <section class="py-20 bg-white border-t border-slate-100">
       <div class="container mx-auto px-4 max-w-6xl">
-        <h2 class="text-3xl font-bold text-center text-slate-900 mb-12">
+        <h2 class="text-3xl font-bold text-center text-slate-900 mb-12" data-i18n="common.contact">
           Kontak Kami
         </h2>
 
@@ -3088,10 +3100,10 @@
               </svg>
             </div>
             <div class="ml-4">
-              <h3 class="font-bold text-slate-900 text-base mb-1">
+              <h3 class="font-bold text-slate-900 text-base mb-1" data-i18n="communication.officeAddress">
                 Alamat Kantor
               </h3>
-              <p class="text-slate-500 text-sm leading-relaxed">
+              <p class="text-slate-500 text-sm leading-relaxed" data-i18n="footer.address">
                 Jl. D.I. Panjaitan Kav. 9, Jakarta 13340, Indonesia
               </p>
             </div>
@@ -3119,7 +3131,7 @@
               </svg>
             </div>
             <div class="ml-4">
-              <h3 class="font-bold text-slate-900 text-base mb-1">
+              <h3 class="font-bold text-slate-900 text-base mb-1" data-i18n="communication.phoneNumber">
                 Nomor Telefon
               </h3>
               <p class="text-slate-500 text-sm leading-relaxed">
@@ -3150,7 +3162,7 @@
               </svg>
             </div>
             <div class="ml-4">
-              <h3 class="font-bold text-slate-900 text-base mb-1">
+              <h3 class="font-bold text-slate-900 text-base mb-1" data-i18n="communication.emailAddress">
                 Alamat Surel
               </h3>
               <a

@@ -1,0 +1,24 @@
+/**
+ * FOUC Prevention (Flash of Untranslated Content)
+ * This stylesheet must be loaded as early as possible in the <head>
+ * to hide translatable elements until i18n translations are applied.
+ */
+
+/* Hide translatable elements initially */
+[data-i18n],
+[data-i18n-placeholder],
+[data-i18n-title],
+[data-i18n-alt],
+[data-i18n-aria-label] {
+    visibility: hidden;
+}
+
+/* Reveal elements after translations are applied */
+[data-i18n].i18n-ready,
+[data-i18n-placeholder].i18n-ready,
+[data-i18n-title].i18n-ready,
+[data-i18n-alt].i18n-ready,
+[data-i18n-aria-label].i18n-ready {
+    visibility: visible;
+    transition: opacity 0.15s ease-in;
+}

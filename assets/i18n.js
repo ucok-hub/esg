@@ -12,11 +12,56 @@
  * 3. Default: 'id' (Bahasa Indonesia)
  */
 
-// Translation resources (will be loaded from JSON files)
+// Translation resources (will be loaded lazily from JSON files)
 let translationResources = {
   id: null,
   en: null,
 };
+
+// Regex pattern to detect HTML tags in translations
+const HTML_TAG_REGEX = /<[^>]+>/;
+
+// FOUC prevention: Fallback timeout to reveal content if translations fail
+let foucFallbackTimer = null;
+const FOUC_FALLBACK_TIMEOUT = 300; // ms
+
+/**
+ * Reveal all translatable elements (FOUC prevention)
+ * Called after translations are applied or on fallback timeout
+ */
+function revealTranslations() {
+  // Clear fallback timer if it exists
+  if (foucFallbackTimer) {
+    clearTimeout(foucFallbackTimer);
+    foucFallbackTimer = null;
+  }
+
+  // Reveal all translatable elements by adding i18n-ready class
+  const selectors = [
+    "[data-i18n]",
+    "[data-i18n-placeholder]",
+    "[data-i18n-title]",
+    "[data-i18n-alt]",
+    "[data-i18n-aria-label]"
+  ];
+
+  selectors.forEach(selector => {
+    document.querySelectorAll(selector).forEach(el => {
+      el.classList.add("i18n-ready");
+    });
+  });
+}
+
+/**
+ * Start FOUC fallback timer
+ * Ensures content is revealed even if translations fail to load
+ */
+function startFoucFallbackTimer() {
+  foucFallbackTimer = setTimeout(() => {
+    console.warn("i18n: Fallback timeout triggered - revealing content");
+    revealTranslations();
+  }, FOUC_FALLBACK_TIMEOUT);
+}
 
 /**
  * Get language from URL query parameter
@@ -64,46 +109,63 @@ if (urlLang) {
 }
 
 /**
- * Load translation JSON files
+ * Load a single translation JSON file for a specific language
+ * @param {string} lang - Language code ('id' or 'en')
+ * @returns {Promise<boolean>} Whether loading was successful
  */
-async function loadTranslations() {
+async function loadTranslation(lang) {
+  // Skip if already loaded
+  if (translationResources[lang]) {
+    return true;
+  }
+
   try {
-    const [idResponse, enResponse] = await Promise.all([
-      fetch("assets/locales/id.json"),
-      fetch("assets/locales/en.json"),
-    ]);
-
-    translationResources.id = await idResponse.json();
-    translationResources.en = await enResponse.json();
-
+    const response = await fetch(`assets/locales/${lang}.json`);
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    translationResources[lang] = await response.json();
     return true;
   } catch (error) {
-    console.error("Error loading translations:", error);
+    console.error(`Error loading ${lang} translations:`, error);
     return false;
   }
+}
+
+/**
+ * Load translation for the current language only (lazy loading)
+ * Other languages will be loaded on demand when user switches
+ */
+async function loadTranslations() {
+  return await loadTranslation(currentLanguage);
 }
 
 /**
  * Initialize i18next
  */
 async function initI18n() {
+  // Start FOUC fallback timer in case translations fail
+  startFoucFallbackTimer();
+
   // Wait for translations to load
   const loaded = await loadTranslations();
 
   if (!loaded) {
     console.error("Failed to load translations");
+    // Still reveal content even if translations failed
+    revealTranslations();
     return;
   }
 
-  // Initialize i18next
+  // Initialize i18next with only the current language loaded
+  const initialResources = {};
+  initialResources[currentLanguage] = { translation: translationResources[currentLanguage] };
+
   await i18next.init({
     lng: currentLanguage,
     fallbackLng: "id",
     debug: false,
-    resources: {
-      id: { translation: translationResources.id },
-      en: { translation: translationResources.en },
-    },
+    resources: initialResources,
     interpolation: {
       escapeValue: false, // Allow HTML in translations
     },
@@ -111,6 +173,9 @@ async function initI18n() {
 
   // Apply translations to the page
   applyTranslations();
+
+  // Reveal translated content (FOUC prevention)
+  revealTranslations();
 
   // Preserve language in internal navigation links
   updateLinksWithLanguage();
@@ -122,13 +187,24 @@ async function initI18n() {
 }
 
 /**
- * Change language
+ * Change language with lazy loading support
  * @param {string} lang - Language code ('id' or 'en')
  */
-function changeLanguage(lang) {
+async function changeLanguage(lang) {
   if (!["id", "en"].includes(lang)) {
     console.error("Unsupported language:", lang);
     return;
+  }
+
+  // Lazy-load the translation if not already loaded
+  if (!translationResources[lang]) {
+    const loaded = await loadTranslation(lang);
+    if (!loaded) {
+      console.error(`Failed to load translations for ${lang}`);
+      return;
+    }
+    // Add the newly loaded resource to i18next
+    i18next.addResourceBundle(lang, "translation", translationResources[lang], true, true);
   }
 
   currentLanguage = lang;
@@ -165,7 +241,24 @@ function t(key, options = {}) {
 }
 
 /**
+ * Check if a string contains HTML tags using regex
+ * @param {string} str - String to check
+ * @returns {boolean} True if string contains HTML tags
+ */
+function containsHtmlTags(str) {
+  return HTML_TAG_REGEX.test(str);
+}
+
+/**
  * Apply translations to elements with data-i18n attribute
+ * 
+ * HTML Rendering Logic:
+ * - If element has data-i18n-html attribute (explicit opt-in) → use innerHTML
+ * - If translation contains HTML tags (auto-detected via regex) → use innerHTML  
+ * - Otherwise → use textContent (safe default)
+ * 
+ * This allows JSON translations to include inline HTML like:
+ * "description": "WIKA focuses on <em>sustainable</em> and <b>inclusive</b> development."
  */
 function applyTranslations() {
   // Translate elements with data-i18n attribute (text content)
@@ -191,8 +284,11 @@ function applyTranslations() {
     const translation = t(key, options);
 
     if (translation && translation !== key) {
-      // Check if translation contains HTML
-      if (translation.includes("<") && translation.includes(">")) {
+      // Check if element has explicit data-i18n-html attribute OR translation contains HTML tags
+      const hasHtmlAttribute = element.hasAttribute("data-i18n-html");
+      const hasHtmlContent = containsHtmlTags(translation);
+
+      if (hasHtmlAttribute || hasHtmlContent) {
         element.innerHTML = translation;
       } else {
         element.textContent = translation;
