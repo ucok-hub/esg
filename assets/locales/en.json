@@ -19,7 +19,11 @@
     "governance": "Good Corporate Governance",
     "governanceShort": "Good Governance",
     "communication": "Communication & Publication",
-    "innovation": "Sustainable Innovation"
+    "innovation": "Sustainable Innovation",
+    "backToHome": "Back to Home",
+    "backToSocial": "Back to Social",
+    "backToGovernance": "Back to Governance",
+    "backToEnvironment": "Back to Environment"
   },
   "hero": {
     "mainTitle": "Leading Sustainable Infrastructure for Indonesia and the World",
@@ -59,8 +63,8 @@
   },
   "environment": {
     "pageTitle": "Environmental Commitment",
-    "heroTitle": "Environment",
-    "heroDesc": "WIKA's commitment to environmental preservation through sustainable and environmentally friendly business practices.",
+    "heroTitle": "Sustainable Environmental Commitment",
+    "heroDesc": "Every WIKA operational step is directed towards achieving a sustainable environment. Implementation of real climate action, resource use efficiency, disciplined waste and pollutant management, and biodiversity and ecosystem preservation are some of the strategies pursued.",
     "energyManagement": "Energy Management",
     "emissionManagement": "Emission Management",
     "wasteManagement": "Waste & Pollutants",
@@ -81,11 +85,27 @@
     "scope1": "Scope 1",
     "scope2": "Scope 2",
     "scope3": "Scope 3",
-    "tonCO2eq": "Ton CO₂eq"
+    "tonCO2eq": "Ton CO₂eq",
+    "stats": {
+      "carbonReduction": "Carbon Emission Reduction Scope 1, 2",
+      "carbonReductionValue": "7.5%",
+      "carbonReductionTarget": "target year 2030",
+      "waterConsumption": "Clean Water Consumed",
+      "waterConsumptionValue": "13,649 Megaliters",
+      "waterConsumptionLocation": "at Head Office and Projects",
+      "solarPanel": "Solar Panel Usage",
+      "solarPanelValue": "25,756 kWh",
+      "solarPanelYear": "in 2024",
+      "wasteRecycled": "Liquid Waste Recycled",
+      "wasteRecycledValue": "4,364.8 Liters",
+      "wasteRecycledLocation": "from total waste at head office"
+    },
+    "emissionManagementScope12": "GHG Emission Management Scope 1 & 2",
+    "emissionManagementScope3": "GHG Emission Management Scope 3"
   },
   "social": {
     "pageTitle": "Social Commitment",
-    "heroTitle": "Social",
+    "heroTitle": "WIKA Social Commitment",
     "heroDesc": "WIKA's commitment to community empowerment and corporate social responsibility.",
     "employeeWelfare": "Employee Welfare",
     "humanRights": "Human Rights",
@@ -113,11 +133,14 @@
     "monitoringEvaluation": "Performance Monitoring & Evaluation",
     "laborPractices": "Labor Practices",
     "humanCapitalManagement": "Human Capital Management",
-    "customerRelations": "Customer Relations"
+    "customerRelations": "Customer Relations",
+    "humanCapitalTitle": "Human Capital Management",
+    "humanCapitalSubtitle": "01 — WIKA Human Capital Management in numbers, activities, and achievements",
+    "humanCapitalDesc": "WIKA manages Human Capital as a strategic asset to support <strong>sustainable company performance</strong>. Through an approach that is <strong>structured, inclusive, and competency-based</strong>, WIKA is committed to <strong>creating a fair, safe work environment that supports sustainable employee potential development</strong>."
   },
   "governance": {
     "pageTitle": "Good Corporate Governance",
-    "heroTitle": "Governance",
+    "heroTitle": "Good Corporate Governance",
     "heroDesc": "WIKA's commitment to implementing Good Corporate Governance principles for sustainable business growth and providing added value for all stakeholders.",
     "organizationStructure": "Company Organization Structure",
     "boardOfDirectors": "Board of Directors Structure",
@@ -162,14 +185,31 @@
   },
   "innovation": {
     "pageTitle": "Sustainable Innovation",
-    "heroTitle": "Sustainable Innovation",
-    "heroDesc": "WIKA's innovation in providing sustainable infrastructure solutions.",
+    "heroTitle": "Sustainable Innovation Implementation",
+    "heroDesc": "WIKA implements sustainable innovation in a structured manner to improve efficiency and quality from an operational perspective.",
     "greenTechnology": "Green Technology",
     "sustainableMaterial": "Sustainable Material",
     "smartConstruction": "Smart Construction",
     "modularIndustry": "Modular Industry",
     "sustainableDevelopment": "Sustainable Development",
-    "materialInnovation": "Material Innovation"
+    "materialInnovation": "Material Innovation",
+    "greenBuilding": "Green Building Construction",
+    "greenBuildingDesc": "WIKA consistently integrates sustainability principles into business strategy through environmentally friendly innovation development and strengthening sustainable portfolio as a long-term commitment to sustainable development and global initiatives.",
+    "sustainableRevenue": "WIKA Sustainable Revenue",
+    "learnSustainableRevenue": "Learn about WIKA Sustainable Revenue",
+    "table": {
+      "innovationColumn": "Sustainable Innovation",
+      "revenueColumn": "Revenue (IDR Million)",
+      "year2021": "Year 2021",
+      "year2022": "Year 2022",
+      "year2023": "Year 2023",
+      "year2024": "Year 2024",
+      "construction": "Construction",
+      "greenBuildingConstruction": "Green Building Construction",
+      "sustainableProducts": "Sustainable Products",
+      "modularIndustry": "Modular Industry",
+      "precastProducts": "Eco-Friendly Precast Concrete Products"
+    }
   },
   "hazardIdentification": {
     "pageTitle": "Hazard Identification, Risk Control, and Internal Inspection",
@@ -220,16 +260,16 @@
     "subtitle": "Comprehensive policies that guide our sustainability and governance practices",
     "downloadPolicy": "Download Policy",
     "totalDownloaded": "Total downloaded:",
-    "sustainabilityPolicy": "Sustainability Policy",
-    "biodiversityPolicy": "Biodiversity & Land Restoration Policy",
-    "humanRightsPolicy": "Human Rights Policy",
-    "respectfulWorkplacePolicy": "Respectful Workplace Behavior and Employee Welfare Policy",
-    "ohsePolicy": "OHSE Policy (Occupational Health, Safety, and Environment)",
-    "integratedGovernancePolicy": "Integrated Governance Policy",
-    "riskManagementPolicy": "Risk Management Policy",
-    "antiBriberyPolicy": "Anti-Bribery Management System Policy",
-    "informationSecurityPolicy": "Information Security and Technology Service Management",
-    "dataProtectionPolicy": "Personal Data Protection Policy"
+    "sustainabilityPolicy": "Sustainability Policy (WIKA-HSE-KP-01.04)",
+    "biodiversityPolicy": "Biodiversity & Land Restoration Policy (WIKA-TFO-KP-01.01)",
+    "humanRightsPolicy": "Human Rights Policy (WIKA-TFO-KP-01.01)",
+    "respectfulWorkplacePolicy": "Respectful Workplace Behavior and Employee Welfare Policy (WIKA-HCE-KP-01.01)",
+    "ohsePolicy": "OHSE Policy (Occupational Health, Safety, and Environment) (WIKA-HSE-KP-01.01)",
+    "integratedGovernancePolicy": "Integrated Governance Policy (WIKA-GRC-KP-01.01)",
+    "riskManagementPolicy": "Risk Management Policy (WIKA-GRC-KP-02.01)",
+    "antiBriberyPolicy": "Anti-Bribery Management System Policy (WIKA-GRC-KP-03.01)",
+    "informationSecurityPolicy": "Information Security and Technology Service Management (WIKA-IST-KP-01.01)",
+    "dataProtectionPolicy": "Personal Data Protection Policy (WIKA-GRC-KP-04.01)"
   },
   "sustainabilityReport": {
     "title": "Sustainability Report",
@@ -238,7 +278,8 @@
     "downloadFrequency": "Download frequency:",
     "archiveTitle": "Report Archive",
     "archiveDesc": "Access sustainability reports from previous years.",
-    "viewArchive": "View Archive"
+    "viewArchive": "View Archive",
+    "downloadFrequencyValue": "Download frequency: 0"
   },
   "awards": {
     "title": "Awards",
@@ -268,7 +309,8 @@
     "categoryGovernance": "Governance",
     "categorySocial": "Social",
     "categoryEnvironment": "Environment",
-    "categoryEconomy": "Economy"
+    "categoryEconomy": "Economy",
+    "readFullArticle": "Read Full Article"
   },
   "socialMedia": {
     "title": "Social Media",
@@ -281,12 +323,14 @@
   "footer": {
     "companyName": "PT Wijaya Karya (Persero) Tbk",
     "companyDesc": "Building a sustainable future through responsible construction and infrastructure development.",
+    "tagline": "Building a sustainable future through responsible construction and infrastructure development.",
     "address": "Jl. D.I. Panjaitan Kav. 9, Jakarta 13340, Indonesia",
     "phone": "Phone",
     "fax": "Fax",
     "email": "Email",
     "quickLinks": "Quick Links",
     "esgResources": "ESG Resources",
+    "esgResourcesTitle": "ESG Resources",
     "contactUs": "Contact Us",
     "followUs": "Follow Us",
     "copyright": "© 2025 PT Wijaya Karya (Persero) Tbk. All rights reserved.",
@@ -294,6 +338,7 @@
     "copyrightText": "&copy; {{year}} PT Wijaya Karya (Persero) Tbk. All rights reserved.",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
+    "termsOfUse": "Terms of Use",
     "cookiePolicy": "Cookie Policy",
     "esgAchievementLink": "ESG Achievement & Sustainable Goals",
     "grandRoadmapLink": "Grand Roadmap ESG",
@@ -303,6 +348,17 @@
     "awardsLink": "Awards",
     "certificationsLink": "International Certifications 2025",
     "newsLink": "News & Updates",
-    "associationsLink": "Associations & Memberships"
+    "associationsLink": "Associations & Memberships",
+    "resources": {
+      "esgAchievementsGoals": "ESG Achievement & Sustainable Goals",
+      "grandRoadmap": "Grand Roadmap ESG",
+      "strategy2025": "ESG Strategy 2025",
+      "wikaPolicy": "WIKA Policy",
+      "sustainabilityReport": "Sustainability Report",
+      "awards": "Awards",
+      "internationalCert2025": "International Certifications 2025",
+      "newsUpdates": "News & Updates",
+      "associationsMembership": "Associations & Memberships"
+    }
   }
 }

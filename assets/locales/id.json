@@ -19,7 +19,11 @@
     "governance": "Tata Kelola Perusahaan yang Baik",
     "governanceShort": "Tata Kelola yang Baik",
     "communication": "Komunikasi & Publikasi",
-    "innovation": "Inovasi Berkelanjutan"
+    "innovation": "Inovasi Berkelanjutan",
+    "backToHome": "Kembali ke Beranda",
+    "backToSocial": "Kembali ke Sosial",
+    "backToGovernance": "Kembali ke Tata Kelola",
+    "backToEnvironment": "Kembali ke Lingkungan"
   },
   "hero": {
     "mainTitle": "Memimpin Infrastruktur Berkelanjutan untuk Indonesia dan Dunia",
@@ -59,8 +63,8 @@
   },
   "environment": {
     "pageTitle": "Komitmen Lingkungan",
-    "heroTitle": "Lingkungan",
-    "heroDesc": "Komitmen WIKA dalam menjaga kelestarian lingkungan melalui praktik bisnis yang berkelanjutan dan ramah lingkungan.",
+    "heroTitle": "Komitmen Lingkungan Berkelanjutan",
+    "heroDesc": "Setiap langkah operasional WIKA diarahkan untuk mewujudkan lingkungan berkelanjutan. Pemanfaatan penerapan aksi iklim yang nyata, efisiensi penggunaan sumber daya, pengelolaan limbah dan polutan dengan disiplin, hingga pelestarian biodiversitas dan ekosistem, merupakan beberapa strategi yang ditempuh.",
     "energyManagement": "Energi",
     "emissionManagement": "Pengelolaan Emisi",
     "wasteManagement": "Sampah & Pencemar",
@@ -81,11 +85,27 @@
     "scope1": "Scope 1",
     "scope2": "Scope 2",
     "scope3": "Scope 3",
-    "tonCO2eq": "Ton CO₂eq"
+    "tonCO2eq": "Ton CO₂eq",
+    "stats": {
+      "carbonReduction": "Penurunan Emisi Karbon Cakupan 1, 2",
+      "carbonReductionValue": "7,5%",
+      "carbonReductionTarget": "target tahun 2030",
+      "waterConsumption": "Jumlah Air Bersih Dikonsumsi",
+      "waterConsumptionValue": "13.649 Megaliter",
+      "waterConsumptionLocation": "di Kantor Pusat dan Proyek",
+      "solarPanel": "Penggunaan Panel Surya",
+      "solarPanelValue": "25.756 kWh",
+      "solarPanelYear": "pada 2024",
+      "wasteRecycled": "Limbah Cair Didaur Ulang",
+      "wasteRecycledValue": "4.364,8 Liter",
+      "wasteRecycledLocation": "dari limbah total di kantor pusat"
+    },
+    "emissionManagementScope12": "Manajemen Emisi GRK Cakupan 1 & 2",
+    "emissionManagementScope3": "Manajemen Emisi GRK Cakupan 3"
   },
   "social": {
     "pageTitle": "Komitmen Sosial",
-    "heroTitle": "Sosial",
+    "heroTitle": "Komitmen Sosial WIKA",
     "heroDesc": "Komitmen WIKA dalam pemberdayaan masyarakat dan tanggung jawab sosial perusahaan.",
     "employeeWelfare": "Kesejahteraan Karyawan",
     "humanRights": "Hak Asasi Manusia",
@@ -113,11 +133,14 @@
     "monitoringEvaluation": "Monitoring & Evaluasi Kinerja",
     "laborPractices": "Praktik Ketenagakerjaan",
     "humanCapitalManagement": "Manajemen Modal Manusia",
-    "customerRelations": "Hubungan Pelanggan"
+    "customerRelations": "Hubungan Pelanggan",
+    "humanCapitalTitle": "Manajemen Human Capital",
+    "humanCapitalSubtitle": "01 — Manajemen Human Capital Wika dalam angka, aktivitas, dan pencapaian",
+    "humanCapitalDesc": "WIKA mengelola Human Capital sebagai aset strategis untuk mendukung <strong>keberlanjutan kinerja perusahaan</strong>. Melalui pendekatan yang <strong>terstruktur, inklusif, dan berbasis kompetensi</strong>, WIKA berkomitmen <strong>menciptakan lingkungan kerja yang adil, aman, dan mendukung pengembangan potensi karyawan secara berkelanjutan</strong>."
   },
   "governance": {
     "pageTitle": "Tata Kelola Perusahaan yang Baik",
-    "heroTitle": "Tata Kelola",
+    "heroTitle": "Tata Kelola Perusahaan yang Baik",
     "heroDesc": "Komitmen WIKA dalam menerapkan prinsip-prinsip Tata Kelola Perusahaan yang Baik untuk pertumbuhan bisnis yang berkelanjutan dan memberikan nilai tambah bagi seluruh pemangku kepentingan.",
     "organizationStructure": "Struktur Organisasi Perusahaan",
     "boardOfDirectors": "Struktur Dewan Direksi",
@@ -162,14 +185,31 @@
   },
   "innovation": {
     "pageTitle": "Inovasi Berkelanjutan",
-    "heroTitle": "Inovasi Berkelanjutan",
-    "heroDesc": "Inovasi WIKA dalam menghadirkan solusi infrastruktur yang berkelanjutan.",
+    "heroTitle": "Implementasi Inovasi Berkelanjutan",
+    "heroDesc": "WIKA mengimplementasikan inovasi berkelanjutan secara terstruktur untuk meningkatkan efisiensi dan kualitas dari segi operasional.",
     "greenTechnology": "Teknologi Hijau",
     "sustainableMaterial": "Material Berkelanjutan",
     "smartConstruction": "Konstruksi Cerdas",
     "modularIndustry": "Industri Modular",
     "sustainableDevelopment": "Pembangunan Berkelanjutan",
-    "materialInnovation": "Inovasi Material"
+    "materialInnovation": "Inovasi Material",
+    "greenBuilding": "Konstruksi Bangunan Hijau",
+    "greenBuildingDesc": "WIKA secara konsisten mengintegrasikan prinsip keberlanjutan dalam strategi bisnis melalui pengembangan inovasi ramah lingkungan dan penguatan portofolio berkelanjutan sebagai komitmen jangka panjang terhadap pembangunan berkelanjutan dan inisiatif global.",
+    "sustainableRevenue": "Pendapatan Berkelanjutan WIKA",
+    "learnSustainableRevenue": "Pelajari Pendapatan Berkelanjutan WIKA",
+    "table": {
+      "innovationColumn": "Inovasi Berkelanjutan",
+      "revenueColumn": "Revenue (Rp Juta)",
+      "year2021": "Tahun 2021",
+      "year2022": "Tahun 2022",
+      "year2023": "Tahun 2023",
+      "year2024": "Tahun 2024",
+      "construction": "Konstruksi",
+      "greenBuildingConstruction": "Konstruksi Bangunan Hijau",
+      "sustainableProducts": "Produk Berkelanjutan",
+      "modularIndustry": "Modular Industri",
+      "precastProducts": "Produk Beton Pracetak Ramah Lingkungan"
+    }
   },
   "hazardIdentification": {
     "pageTitle": "Identifikasi Bahaya, Pengendalian Risiko, dan Inspeksi Internal",
@@ -220,16 +260,16 @@
     "subtitle": "Kebijakan komprehensif yang mengarahkan praktik keberlanjutan dan tata kelola kami",
     "downloadPolicy": "Download Policy",
     "totalDownloaded": "Total terunduh:",
-    "sustainabilityPolicy": "Kebijakan Keberlanjutan",
-    "biodiversityPolicy": "Kebijakan Keanekaragaman Hayati & Restorasi Lahan",
-    "humanRightsPolicy": "Kebijakan Hak Asasi Manusia",
-    "respectfulWorkplacePolicy": "Kebijakan Perilaku Saling Menghargai di Tempat Kerja dan Kesejahteraan Pegawai",
-    "ohsePolicy": "Kebijakan K3L (Keselamatan, Kesehatan Kerja, dan Lingkungan)",
-    "integratedGovernancePolicy": "Kebijakan Tata Kelola Terintegrasi",
-    "riskManagementPolicy": "Kebijakan Manajemen Risiko",
-    "antiBriberyPolicy": "Kebijakan Sistem Manajemen Anti Penyuapan",
-    "informationSecurityPolicy": "Pengamanan Informasi dan Manajemen Layanan Teknologi",
-    "dataProtectionPolicy": "Kebijakan Perlindungan Data Pribadi"
+    "sustainabilityPolicy": "Kebijakan Keberlanjutan (WIKA-HSE-KP-01.04)",
+    "biodiversityPolicy": "Kebijakan Keanekaragaman Hayati & Restorasi Lahan (WIKA-TFO-KP-01.01)",
+    "humanRightsPolicy": "Kebijakan Hak Asasi Manusia (WIKA-TFO-KP-01.01)",
+    "respectfulWorkplacePolicy": "Kebijakan Perilaku Saling Menghargai di Tempat Kerja dan Kesejahteraan Pegawai (WIKA-HCE-KP-01.01)",
+    "ohsePolicy": "Kebijakan K3L (WIKA-HSE-KP-01.01)",
+    "integratedGovernancePolicy": "Kebijakan Tata Kelola Terintegrasi (WIKA-GRC-KP-01.01)",
+    "riskManagementPolicy": "Kebijakan Manajemen Risiko (WIKA-GRC-KP-02.01)",
+    "antiBriberyPolicy": "Kebijakan Sistem Manajemen Anti Penyuapan (WIKA-GRC-KP-03.01)",
+    "informationSecurityPolicy": "Pengamanan Informasi dan Manajemen Layanan Teknologi (WIKA-IST-KP-01.01)",
+    "dataProtectionPolicy": "Kebijakan Perlindungan Data Pribadi (WIKA-GRC-KP-04.01)"
   },
   "sustainabilityReport": {
     "title": "Laporan Keberlanjutan",
@@ -238,7 +278,8 @@
     "downloadFrequency": "Frekuensi unduh:",
     "archiveTitle": "Arsip Laporan",
     "archiveDesc": "Akses laporan keberlanjutan tahun-tahun sebelumnya.",
-    "viewArchive": "Lihat Arsip"
+    "viewArchive": "Lihat Arsip",
+    "downloadFrequencyValue": "Frekuensi unduh: 0"
   },
   "awards": {
     "title": "Penghargaan",
@@ -268,7 +309,8 @@
     "categoryGovernance": "Tata Kelola",
     "categorySocial": "Sosial",
     "categoryEnvironment": "Lingkungan",
-    "categoryEconomy": "Ekonomi"
+    "categoryEconomy": "Ekonomi",
+    "readFullArticle": "Selengkapnya"
   },
   "socialMedia": {
     "title": "Media Sosial",
@@ -281,12 +323,14 @@
   "footer": {
     "companyName": "PT Wijaya Karya (Persero) Tbk",
     "companyDesc": "Membangun masa depan yang berkelanjutan melalui konstruksi dan pengembangan infrastruktur yang bertanggung jawab.",
+    "tagline": "Membangun masa depan yang berkelanjutan melalui konstruksi dan pengembangan infrastruktur yang bertanggung jawab.",
     "address": "Jl. D.I. Panjaitan Kav. 9, Jakarta 13340, Indonesia",
     "phone": "Telepon",
     "fax": "Faks",
     "email": "Email",
     "quickLinks": "Tautan Cepat",
     "esgResources": "Sumber Daya ESG",
+    "esgResourcesTitle": "Sumber Daya ESG",
     "contactUs": "Hubungi Kami",
     "followUs": "Ikuti Kami",
     "copyright": "© 2025 PT Wijaya Karya (Persero) Tbk. Semua hak dilindungi.",
@@ -294,6 +338,7 @@
     "copyrightText": "&copy; {{year}} PT Wijaya Karya (Persero) Tbk. Semua hak dilindungi.",
     "privacyPolicy": "Kebijakan Privasi",
     "termsOfService": "Syarat Layanan",
+    "termsOfUse": "Syarat Penggunaan",
     "cookiePolicy": "Kebijakan Cookie",
     "esgAchievementLink": "Pencapaian ESG & Tujuan berkelanjutan",
     "grandRoadmapLink": "Grand Roadmap ESG",
@@ -303,6 +348,17 @@
     "awardsLink": "Penghargaan",
     "certificationsLink": "Sertifikasi Internasional 2025",
     "newsLink": "Berita & Pembaruan",
-    "associationsLink": "Asosiasi & Keanggotaan"
+    "associationsLink": "Asosiasi & Keanggotaan",
+    "resources": {
+      "esgAchievementsGoals": "Pencapaian ESG & Tujuan Berkelanjutan",
+      "grandRoadmap": "Grand Roadmap ESG",
+      "strategy2025": "Strategi ESG 2025",
+      "wikaPolicy": "Kebijakan WIKA",
+      "sustainabilityReport": "Laporan Keberlanjutan",
+      "awards": "Penghargaan",
+      "internationalCert2025": "Sertifikasi Internasional 2025",
+      "newsUpdates": "Berita & Pembaruan",
+      "associationsMembership": "Asosiasi & Keanggotaan"
+    }
   }
 }
