@@ -112,6 +112,9 @@ async function initI18n() {
   // Apply translations to the page
   applyTranslations();
 
+  // Preserve language in internal navigation links
+  updateLinksWithLanguage();
+
   // Update language selector UI
   updateLanguageSelector();
 
@@ -137,6 +140,9 @@ function changeLanguage(lang) {
   i18next.changeLanguage(lang).then(() => {
     applyTranslations();
     updateLanguageSelector();
+
+    // Update internal links to preserve selected language
+    updateLinksWithLanguage();
 
     // Update HTML lang attribute
     document.documentElement.lang = lang;
@@ -165,7 +171,24 @@ function applyTranslations() {
   // Translate elements with data-i18n attribute (text content)
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     const key = element.getAttribute("data-i18n");
-    const translation = t(key);
+    const options = {};
+
+    // Optional interpolation support
+    const year = element.getAttribute("data-i18n-year");
+    if (year) {
+      options.year = year;
+    }
+
+    const optionsJson = element.getAttribute("data-i18n-options");
+    if (optionsJson) {
+      try {
+        Object.assign(options, JSON.parse(optionsJson));
+      } catch (e) {
+        console.warn("Invalid data-i18n-options JSON:", optionsJson, e);
+      }
+    }
+
+    const translation = t(key, options);
 
     if (translation && translation !== key) {
       // Check if translation contains HTML
@@ -334,14 +357,48 @@ window.i18n = {
  */
 function addLanguageToURL(url) {
   try {
-    const urlObj = new URL(url, window.location.origin);
+    // Use full current URL as base to support file:// and relative paths reliably
+    const urlObj = new URL(url, window.location.href);
     urlObj.searchParams.set("lang", currentLanguage);
     return urlObj.toString();
   } catch (e) {
     // If URL parsing fails, just append the parameter
-    const separator = url.includes("?") ? "&" : "?";
-    return `${url}${separator}lang=${currentLanguage}`;
+    const [base, hash = ""] = String(url).split("#");
+    const separator = base.includes("?") ? "&" : "?";
+    const withLang = `${base}${separator}lang=${currentLanguage}`;
+    return hash ? `${withLang}#${hash}` : withLang;
   }
 }
 
 window.i18n.addLanguageToURL = addLanguageToURL;
+
+/**
+ * Rewrite internal HTML links to preserve current language.
+ * - Only touches relative links to .html documents.
+ * - Skips external links, anchors, mailto/tel, and javascript: URLs.
+ */
+function updateLinksWithLanguage() {
+  const linkElements = document.querySelectorAll("a[href]");
+
+  linkElements.forEach((link) => {
+    const href = link.getAttribute("href");
+    if (!href) return;
+
+    const trimmed = href.trim();
+    if (!trimmed) return;
+
+    if (trimmed.startsWith("#")) return;
+    if (trimmed.startsWith("mailto:")) return;
+    if (trimmed.startsWith("tel:")) return;
+    if (trimmed.toLowerCase().startsWith("javascript:")) return;
+    if (/^(https?:)?\/\//i.test(trimmed)) return;
+
+    // Only rewrite links that look like HTML page navigations
+    if (!/\.html(\?|#|$)/i.test(trimmed)) return;
+
+    const updated = addLanguageToURL(trimmed);
+    link.setAttribute("href", updated);
+  });
+}
+
+window.i18n.updateLinksWithLanguage = updateLinksWithLanguage;

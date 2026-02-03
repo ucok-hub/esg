@@ -171,15 +171,30 @@
   },
   "footer": {
     "companyName": "PT Wijaya Karya (Persero) Tbk",
+    "tagline": "Membangun masa depan yang berkelanjutan melalui konstruksi dan pengembangan infrastruktur yang bertanggung jawab.",
     "address": "Jl. D.I. Panjaitan Kav. 9, Jakarta 13340, Indonesia",
     "phone": "Telepon",
     "fax": "Faks",
     "email": "Email",
     "quickLinks": "Tautan Cepat",
+    "esgResourcesTitle": "Sumber Daya ESG",
+    "resources": {
+      "esgAchievementsGoals": "Pencapaian ESG & Tujuan berkelanjutan",
+      "grandRoadmap": "Grand Roadmap ESG",
+      "strategy2025": "Strategy ESG 2025",
+      "wikaPolicy": "Kebijakan WIKA",
+      "sustainabilityReport": "Laporan Keberlanjutan",
+      "awards": "Penghargaan",
+      "internationalCert2025": "Sertifikasi Internasional 2025",
+      "newsUpdates": "Berita & Pembaruan",
+      "associationsMembership": "Asosiasi & Keanggotaan"
+    },
     "followUs": "Ikuti Kami",
     "copyright": "Hak Cipta",
     "allRightsReserved": "Seluruh Hak Dilindungi",
+    "copyrightText": "&copy; {{year}} PT Wijaya Karya (Persero) Tbk. Semua hak dilindungi.",
     "privacyPolicy": "Kebijakan Privasi",
-    "termsOfUse": "Syarat Penggunaan"
+    "termsOfUse": "Syarat Penggunaan",
+    "cookiePolicy": "Kebijakan Cookie"
   }
 }
